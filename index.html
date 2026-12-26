@@ -119,94 +119,89 @@
   .badge-replay { flex: none; font-family: var(--mono); font-size: 11px; font-weight: 600; padding: 4px 9px; border-radius: 999px; color: oklch(0.2 0.05 155); background: var(--green); display: none; animation: lnin .3s ease; }
   .badge-replay.on { display: inline-block; }
 
-  /* Sample travel app inside the browser */
-  .bv { position: relative; height: 440px; overflow: hidden; background: oklch(0.975 0.006 250); color: oklch(0.24 0.02 260); font-family: var(--sans); }
+  /* Sample travel app inside the browser: muted, so it reads as part of the page */
+  .bv { position: relative; height: 440px; overflow: hidden; background: oklch(0.17 0.008 285); color: var(--text); font-family: var(--sans); }
   .view { position: absolute; inset: 0; padding: 16px 20px; opacity: 0; transition: opacity .35s; pointer-events: none; }
   .view.on { opacity: 1; }
   .app-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-  .app-logo { display: flex; align-items: center; gap: 7px; font-weight: 800; font-size: 16px; letter-spacing: -0.4px; }
-  .app-logo i { width: 20px; height: 20px; border-radius: 6px; background: linear-gradient(135deg, oklch(0.62 0.17 255), oklch(0.72 0.15 210)); display: grid; place-items: center; color: white; }
+  .app-logo { display: flex; align-items: center; gap: 7px; font-weight: 700; font-size: 15px; letter-spacing: -0.3px; }
+  .app-logo i { width: 20px; height: 20px; border-radius: 6px; background: oklch(1 0 0 / 0.1); display: grid; place-items: center; color: var(--text-2); }
   .app-logo i svg { width: 12px; height: 12px; }
-  .app-nav { display: flex; align-items: center; gap: 16px; font-size: 12.5px; color: oklch(0.5 0.02 260); }
-  .app-nav b { color: oklch(0.24 0.02 260); font-weight: 600; }
-  .avatar { width: 26px; height: 26px; border-radius: 50%; background: linear-gradient(135deg, oklch(0.8 0.1 40), oklch(0.7 0.13 20)); }
-  .sky { position: relative; border-radius: 16px; padding: 22px 20px 20px; background: linear-gradient(125deg, oklch(0.86 0.08 245) 0%, oklch(0.9 0.06 220) 45%, oklch(0.93 0.06 60) 100%); }
-  .sky::after { content: ""; position: absolute; right: 26px; top: 18px; width: 70px; height: 70px; border-radius: 50%; background: radial-gradient(circle, oklch(0.97 0.08 85), oklch(0.93 0.1 70) 60%, transparent 62%); opacity: .9; }
-  .sky h3 { font-size: 24px; letter-spacing: -0.6px; font-weight: 800; position: relative; z-index: 1; }
-  .sky .sub { font-size: 12.5px; color: oklch(0.42 0.03 250); margin-top: 3px; position: relative; z-index: 1; }
+  .app-nav { display: flex; align-items: center; gap: 16px; font-size: 12.5px; color: var(--muted); }
+  .app-nav b { color: var(--text); font-weight: 600; }
+  .avatar { width: 24px; height: 24px; border-radius: 50%; background: oklch(1 0 0 / 0.14); }
+  .card-s { background: oklch(0.21 0.008 285); border: 1px solid var(--line); }
+  .sky { position: relative; border-radius: 14px; padding: 20px; background: oklch(0.21 0.008 285); border: 1px solid var(--line); }
+  .sky h3 { font-size: 22px; letter-spacing: -0.5px; font-weight: 700; }
+  .sky .sub { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
   .form { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr 0.8fr auto; gap: 8px; margin-top: 16px; }
-  .fld { background: white; border-radius: 12px; padding: 8px 12px; border: 1.5px solid transparent; box-shadow: 0 2px 8px -4px oklch(0.3 0.05 250 / 0.25); position: relative; transition: border-color .2s, box-shadow .2s; min-width: 0; }
-  .fld .lb { font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: oklch(0.55 0.02 260); }
-  .fld .vl { font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 2px; min-height: 20px; white-space: nowrap; overflow: hidden; }
-  .fld .ph { color: oklch(0.65 0.015 260); font-weight: 500; }
-  .fld.focus { border-color: oklch(0.6 0.17 255); box-shadow: 0 0 0 3px oklch(0.6 0.17 255 / 0.18); }
-  .fld .caret { width: 1.5px; height: 16px; background: oklch(0.3 0.02 260); display: none; animation: blink 1s steps(1) infinite; }
+  .fld { background: oklch(0.15 0.008 285); border-radius: 10px; padding: 8px 12px; border: 1px solid var(--line-2); position: relative; transition: border-color .2s, box-shadow .2s; min-width: 0; }
+  .fld .lb { font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); }
+  .fld .vl { font-size: 13.5px; font-weight: 500; display: flex; align-items: center; gap: 2px; min-height: 20px; white-space: nowrap; overflow: hidden; }
+  .fld .ph { color: var(--faint); }
+  .fld.focus { border-color: oklch(1 0 0 / 0.45); box-shadow: 0 0 0 3px oklch(1 0 0 / 0.06); }
+  .fld .caret { width: 1.5px; height: 15px; background: var(--text); display: none; animation: blink 1s steps(1) infinite; }
   .fld.focus .caret { display: block; }
   @keyframes blink { 50% { opacity: 0; } }
-  .go { display: flex; align-items: center; gap: 7px; padding: 0 18px; border-radius: 12px; background: oklch(0.55 0.19 260); color: white; font-weight: 700; font-size: 13.5px; white-space: nowrap; box-shadow: 0 8px 20px -10px oklch(0.55 0.19 260); }
-  .ac { position: absolute; left: 0; width: 250px; top: calc(100% + 6px); background: white; border-radius: 12px; box-shadow: 0 18px 40px -12px oklch(0.3 0.05 250 / 0.35); padding: 6px; opacity: 0; transform: translateY(-4px); transition: opacity .2s, transform .2s; z-index: 4; }
+  .go { display: flex; align-items: center; gap: 7px; padding: 0 16px; border-radius: 10px; background: var(--text); color: var(--bg); font-weight: 600; font-size: 13px; white-space: nowrap; }
+  .ac { position: absolute; left: 0; width: 250px; top: calc(100% + 6px); background: oklch(0.23 0.008 285); border: 1px solid var(--line-2); border-radius: 10px; box-shadow: 0 18px 40px -16px oklch(0 0 0 / 0.7); padding: 5px; opacity: 0; transform: translateY(-4px); transition: opacity .2s, transform .2s; z-index: 4; }
   .ac.on { opacity: 1; transform: none; }
-  .opt { display: flex; align-items: center; gap: 10px; padding: 8px 9px; border-radius: 8px; font-size: 13px; }
-  .opt.hl { background: oklch(0.95 0.03 255); }
-  .opt .pin { width: 26px; height: 26px; border-radius: 8px; background: oklch(0.94 0.03 255); display: grid; place-items: center; color: oklch(0.5 0.17 255); flex: none; }
-  .opt b { font-weight: 700; }
-  .opt small { margin-left: auto; font-family: var(--mono); font-size: 11px; color: oklch(0.55 0.02 260); }
+  .opt { display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-radius: 7px; font-size: 13px; color: var(--text-2); }
+  .opt.hl { background: oklch(1 0 0 / 0.08); color: var(--text); }
+  .opt .pin { width: 24px; height: 24px; border-radius: 7px; background: oklch(1 0 0 / 0.07); display: grid; place-items: center; color: var(--muted); flex: none; }
+  .opt b { font-weight: 700; color: var(--text); }
+  .opt small { margin-left: auto; font-family: var(--mono); font-size: 11px; color: var(--faint); }
   .popular { margin-top: 16px; }
-  .popular .h { font-size: 12.5px; font-weight: 600; color: oklch(0.45 0.02 260); margin-bottom: 9px; }
+  .popular .h { font-size: 12.5px; font-weight: 600; color: var(--muted); margin-bottom: 9px; }
   .dest { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .dcard { border-radius: 12px; overflow: hidden; background: white; box-shadow: 0 2px 8px -4px oklch(0.3 0.05 250 / 0.2); }
-  .dcard .img { height: 62px; }
+  .dcard { border-radius: 12px; overflow: hidden; background: oklch(0.21 0.008 285); border: 1px solid var(--line); }
+  .dcard .img { height: 62px; background: oklch(0.26 0.008 285); }
   .dcard .tx { padding: 8px 10px; display: flex; justify-content: space-between; align-items: baseline; font-size: 12.5px; }
   .dcard .tx b { font-weight: 600; }
-  .dcard .tx span { color: oklch(0.5 0.02 260); font-size: 11.5px; }
-  .d1 { background: linear-gradient(160deg, oklch(0.78 0.12 60), oklch(0.62 0.14 30)); }
-  .d2 { background: linear-gradient(160deg, oklch(0.8 0.1 200), oklch(0.6 0.12 230)); }
-  .d3 { background: linear-gradient(160deg, oklch(0.82 0.1 140), oklch(0.62 0.12 160)); }
+  .dcard .tx span { color: var(--muted); font-size: 11.5px; }
 
-  .rhead { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 12px; background: white; box-shadow: 0 2px 8px -4px oklch(0.3 0.05 250 / 0.2); margin-bottom: 10px; }
-  .route { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; letter-spacing: -0.3px; }
-  .route svg { color: oklch(0.55 0.17 255); }
-  .rhead small { font-size: 12px; color: oklch(0.5 0.02 260); }
+  .rhead { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 12px; background: oklch(0.21 0.008 285); border: 1px solid var(--line); margin-bottom: 10px; }
+  .route { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; letter-spacing: -0.3px; }
+  .route svg { color: var(--muted); }
+  .rhead small { font-size: 12px; color: var(--muted); }
   .chips { display: flex; gap: 6px; margin-bottom: 10px; }
-  .chips span { font-size: 11.5px; font-weight: 600; padding: 5px 10px; border-radius: 999px; background: white; border: 1px solid oklch(0.9 0.01 260); color: oklch(0.4 0.02 260); white-space: nowrap; }
-  .chips span.on { background: oklch(0.94 0.04 255); border-color: oklch(0.8 0.08 255); color: oklch(0.45 0.17 255); }
-  .flt { display: grid; grid-template-columns: 30px 1fr auto auto; gap: 12px; align-items: center; padding: 11px 14px; border-radius: 12px; background: white; margin-bottom: 8px; box-shadow: 0 2px 8px -4px oklch(0.3 0.05 250 / 0.2); }
-  .air { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; color: white; font-size: 10.5px; font-weight: 800; }
-  .a1 { background: linear-gradient(135deg, oklch(0.62 0.17 255), oklch(0.72 0.14 210)); }
-  .a2 { background: linear-gradient(135deg, oklch(0.66 0.16 30), oklch(0.74 0.14 60)); }
-  .a3 { background: linear-gradient(135deg, oklch(0.6 0.12 160), oklch(0.72 0.12 180)); }
-  .flt .tm { font-size: 14.5px; font-weight: 700; letter-spacing: -0.2px; white-space: nowrap; }
-  .flt .du { font-size: 11.5px; color: oklch(0.52 0.02 260); }
-  .flt .du em { font-style: normal; color: oklch(0.5 0.13 155); font-weight: 600; }
-  .flt .pr { font-size: 16px; font-weight: 800; }
-  .flt .view-btn { font-size: 12px; font-weight: 700; padding: 7px 12px; border-radius: 9px; background: oklch(0.94 0.04 255); color: oklch(0.45 0.17 255); }
-  .best { font-size: 10px; font-weight: 700; color: oklch(0.45 0.13 155); background: oklch(0.93 0.07 155); padding: 2px 6px; border-radius: 5px; margin-left: 6px; vertical-align: 2px; }
+  .chips span { font-size: 11.5px; font-weight: 500; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--muted); white-space: nowrap; }
+  .chips span.on { background: oklch(1 0 0 / 0.08); color: var(--text); }
+  .flt { display: grid; grid-template-columns: 30px 1fr auto auto; gap: 12px; align-items: center; padding: 11px 14px; border-radius: 12px; background: oklch(0.21 0.008 285); border: 1px solid var(--line); margin-bottom: 8px; }
+  .air { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; color: var(--text-2); font-size: 10.5px; font-weight: 700; background: oklch(1 0 0 / 0.08); }
+  .flt .tm { font-size: 14px; font-weight: 600; letter-spacing: -0.2px; white-space: nowrap; }
+  .flt .du { font-size: 11.5px; color: var(--muted); }
+  .flt .du em { font-style: normal; color: var(--text-2); }
+  .flt .pr { font-size: 15px; font-weight: 700; }
+  .flt .view-btn { font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line-2); color: var(--text); }
+  .best { font-size: 10px; font-weight: 600; color: var(--muted); border: 1px solid var(--line-2); padding: 1px 6px; border-radius: 5px; margin-left: 6px; vertical-align: 2px; }
 
-  .crumb { font-size: 11.5px; color: oklch(0.55 0.02 260); margin-bottom: 6px; }
-  .det h2 { display: inline-block; font-size: 26px; letter-spacing: -0.7px; line-height: 1.1; font-weight: 800; padding: 2px 6px; margin-left: -6px; border-radius: 8px; transition: box-shadow .3s, background .3s; }
-  .det h2.verify { box-shadow: 0 0 0 2px var(--green-deep); background: oklch(0.8 0.17 155 / 0.16); }
-  .det .when { font-size: 12.5px; color: oklch(0.5 0.02 260); margin-top: 2px; }
-  .leg { margin-top: 14px; padding: 16px 18px; border-radius: 14px; background: white; display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; box-shadow: 0 2px 8px -4px oklch(0.3 0.05 250 / 0.2); }
-  .leg .ap b { display: block; font-size: 20px; font-weight: 800; letter-spacing: -0.3px; }
-  .leg .ap span { font-size: 11.5px; color: oklch(0.52 0.02 260); white-space: nowrap; }
+  .crumb { font-size: 11.5px; color: var(--faint); margin-bottom: 6px; }
+  .det h2 { display: inline-block; font-size: 24px; letter-spacing: -0.6px; line-height: 1.1; font-weight: 700; padding: 2px 6px; margin-left: -6px; border-radius: 8px; transition: box-shadow .3s, background .3s; }
+  .det h2.verify { box-shadow: 0 0 0 1.5px var(--green-deep); background: oklch(0.8 0.17 155 / 0.1); }
+  .det .when { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .leg { margin-top: 14px; padding: 16px 18px; border-radius: 12px; background: oklch(0.21 0.008 285); border: 1px solid var(--line); display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; }
+  .leg .ap b { display: block; font-size: 19px; font-weight: 700; letter-spacing: -0.3px; }
+  .leg .ap span { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
   .leg .ap.r { text-align: right; }
-  .leg .line { position: relative; height: 2px; background: repeating-linear-gradient(90deg, oklch(0.75 0.03 260) 0 6px, transparent 6px 11px); }
-  .leg .line svg { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(90deg); color: oklch(0.55 0.17 255); background: white; padding: 0 4px; box-sizing: content-box; }
-  .leg .line small { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); font-size: 10.5px; color: oklch(0.52 0.02 260); white-space: nowrap; }
+  .leg .line { position: relative; height: 1px; background: repeating-linear-gradient(90deg, var(--line-2) 0 6px, transparent 6px 11px); }
+  .leg .line svg { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(90deg); color: var(--muted); background: oklch(0.21 0.008 285); padding: 0 4px; box-sizing: content-box; }
+  .leg .line small { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); font-size: 10.5px; color: var(--faint); white-space: nowrap; }
   .fares { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
-  .fare { padding: 12px 14px; border-radius: 12px; background: white; border: 1.5px solid oklch(0.92 0.01 260); }
-  .fare.sel { border-color: oklch(0.6 0.17 255); box-shadow: 0 0 0 3px oklch(0.6 0.17 255 / 0.12); }
-  .fare .fn { font-size: 12px; font-weight: 600; color: oklch(0.45 0.02 260); }
-  .fare .fp { font-size: 20px; font-weight: 800; margin-top: 2px; }
-  .fare .fx { font-size: 11px; color: oklch(0.52 0.02 260); margin-top: 2px; }
+  .fare { padding: 12px 14px; border-radius: 12px; background: oklch(0.21 0.008 285); border: 1px solid var(--line); }
+  .fare.sel { border-color: oklch(1 0 0 / 0.35); }
+  .fare .fn { font-size: 12px; font-weight: 500; color: var(--muted); }
+  .fare .fp { font-size: 19px; font-weight: 700; margin-top: 2px; }
+  .fare .fx { font-size: 11px; color: var(--faint); margin-top: 2px; }
   .cont { margin-top: 12px; display: flex; justify-content: flex-end; }
-  .cont span { padding: 9px 18px; border-radius: 10px; background: oklch(0.55 0.19 260); color: white; font-size: 13px; font-weight: 700; }
+  .cont span { padding: 8px 16px; border-radius: 9px; background: var(--text); color: var(--bg); font-size: 13px; font-weight: 600; }
 
   .ripple { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; border: 2px solid var(--violet-strong); pointer-events: none; animation: ripple .6s ease-out forwards; z-index: 6; }
   .ripple.g { border-color: var(--green-deep); }
   @keyframes ripple { from { transform: scale(.4); opacity: 1; } to { transform: scale(3.4); opacity: 0; } }
   .cursor { position: absolute; left: 0; top: 0; z-index: 7; pointer-events: none; transition: transform .75s cubic-bezier(.65,.05,.25,1); will-change: transform; }
   .cursor.fast { transition-duration: .38s; }
+  .cursor.flip .tagc { left: auto; right: 6px; }
   .cursor .tagc { position: absolute; left: 16px; top: 18px; font-family: var(--mono); font-size: 10.5px; font-weight: 600; white-space: nowrap; padding: 3px 7px; border-radius: 6px; background: var(--violet-strong); color: white; transition: background .3s; }
   .cursor svg path { fill: var(--violet-strong); transition: fill .3s; }
   .cursor.ghost .tagc { background: var(--green-deep); }
@@ -411,7 +406,6 @@
     .view { padding: 12px 14px; }
     .app-nav span { display: none; }
     .sky { padding: 16px 14px 14px; }
-    .sky::after { display: none; }
     .sky h3 { font-size: 20px; }
     .form { grid-template-columns: 1fr 1fr; }
     .go { justify-content: center; }
@@ -520,9 +514,9 @@
               <div class="popular">
                 <div class="h">Popular from Prague</div>
                 <div class="dest">
-                  <div class="dcard"><div class="img d1"></div><div class="tx"><b>Barcelona</b><span>from €84</span></div></div>
-                  <div class="dcard"><div class="img d2"></div><div class="tx"><b>Lisbon</b><span>from €98</span></div></div>
-                  <div class="dcard"><div class="img d3"></div><div class="tx"><b>Dublin</b><span>from €76</span></div></div>
+                  <div class="dcard"><div class="img"></div><div class="tx"><b>Barcelona</b><span>from €84</span></div></div>
+                  <div class="dcard"><div class="img"></div><div class="tx"><b>Lisbon</b><span>from €98</span></div></div>
+                  <div class="dcard"><div class="img"></div><div class="tx"><b>Dublin</b><span>from €76</span></div></div>
                 </div>
               </div>
             </div>
@@ -533,9 +527,9 @@
               </div>
               <div class="rhead"><div class="route">PRG <svg width="16" height="16" style="transform: rotate(90deg)"><use href="#plane"/></svg> LIS</div><small>Fri 14 Mar, 1 adult</small></div>
               <div class="chips"><span class="on">Any stops</span><span>Direct only</span><span>Sort by price</span></div>
-              <div class="flt" data-flight><span class="air a1">TG</span><div><div class="tm">07:15 → 10:40<span class="best">fastest</span></div><div class="du">3h 25m, <em>direct</em></div></div><span class="pr">€129</span><span class="view-btn">View</span></div>
-              <div class="flt"><span class="air a2">SL</span><div><div class="tm">11:50 → 15:20</div><div class="du">3h 30m, <em>direct</em></div></div><span class="pr">€164</span><span class="view-btn">View</span></div>
-              <div class="flt"><span class="air a3">NV</span><div><div class="tm">18:30 → 23:55</div><div class="du">5h 25m, 1 stop in Madrid</div></div><span class="pr">€98</span><span class="view-btn">View</span></div>
+              <div class="flt" data-flight><span class="air">TG</span><div><div class="tm">07:15 → 10:40<span class="best">fastest</span></div><div class="du">3h 25m, <em>direct</em></div></div><span class="pr">€129</span><span class="view-btn">View</span></div>
+              <div class="flt"><span class="air">SL</span><div><div class="tm">11:50 → 15:20</div><div class="du">3h 30m, <em>direct</em></div></div><span class="pr">€164</span><span class="view-btn">View</span></div>
+              <div class="flt"><span class="air">NV</span><div><div class="tm">18:30 → 23:55</div><div class="du">5h 25m, 1 stop in Madrid</div></div><span class="pr">€98</span><span class="view-btn">View</span></div>
             </div>
             <div class="view det" data-view="detail">
               <div class="app-top">
@@ -862,7 +856,13 @@
       var a = bv.getBoundingClientRect(), b = el.getBoundingClientRect();
       return { x: b.left - a.left + (dx == null ? b.width / 2 : dx), y: b.top - a.top + (dy == null ? b.height / 2 : dy) };
     }
-    function moveTo(el, dx, dy) { var p = point(el, dx, dy); cursor.style.transform = 'translate(' + p.x + 'px,' + p.y + 'px)'; return p; }
+    function moveTo(el, dx, dy) {
+      var p = point(el, dx, dy);
+      cursor.style.transform = 'translate(' + p.x + 'px,' + p.y + 'px)';
+      // Near the right edge the label goes to the cursor's left, so it is never cut off.
+      cursor.classList.toggle('flip', p.x > bv.clientWidth - 110);
+      return p;
+    }
     function ripple(p, green) {
       var r = document.createElement('span');
       r.className = 'ripple' + (green ? ' g' : '');
