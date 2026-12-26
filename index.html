@@ -10,14 +10,13 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://appwalk.dev">
 <meta name="theme-color" content="#0b0b12">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0b12'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%23a78bfa'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&display=swap">
 <style>
   :root {
     --bg: oklch(0.14 0.012 285);
-    --bg-2: oklch(0.165 0.014 285);
     --panel: oklch(0.19 0.016 285 / 0.72);
     --panel-solid: oklch(0.19 0.016 285);
     --line: oklch(1 0 0 / 0.08);
@@ -40,28 +39,20 @@
 
   * { box-sizing: border-box; }
   html { color-scheme: dark; scroll-behavior: smooth; }
-  body {
-    margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans);
-    -webkit-font-smoothing: antialiased; overflow-x: hidden; line-height: 1.5;
-  }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; line-height: 1.5; }
   a { color: inherit; text-decoration: none; }
   h1, h2, h3, p { margin: 0; }
   button { font: inherit; color: inherit; }
   code, pre { font-family: var(--mono); }
   ::selection { background: color-mix(in oklch, var(--violet) 45%, transparent); }
-
   .wrap { max-width: 1200px; margin: 0 auto; padding: 0 28px; }
 
   /* Ambient background */
   .ambient { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
   .ambient::before {
     content: ""; position: absolute; inset: 0;
-    background-image:
-      linear-gradient(var(--line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--line) 1px, transparent 1px);
-    background-size: 56px 56px;
-    mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, black 30%, transparent 75%);
-    opacity: 0.55;
+    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 56px 56px; mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, black 30%, transparent 75%); opacity: 0.55;
   }
   .blob { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.5; }
   .blob.b1 { width: 620px; height: 620px; left: -160px; top: -260px; background: oklch(0.5 0.2 295); animation: drift 22s ease-in-out infinite alternate; }
@@ -69,35 +60,23 @@
   .blob.b3 { width: 480px; height: 480px; left: 35%; top: 520px; background: oklch(0.45 0.13 160); opacity: 0.16; animation: drift 30s ease-in-out infinite alternate; }
   @keyframes drift { from { transform: translate(0, 0) scale(1); } to { transform: translate(60px, 40px) scale(1.12); } }
 
+  /* Logo */
+  .logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; letter-spacing: -0.4px; }
+  .logo svg { width: 28px; height: 28px; flex: none; filter: drop-shadow(0 4px 14px oklch(0.64 0.21 295 / 0.55)); }
+
   /* Nav */
-  .nav {
-    position: sticky; top: 0; z-index: 50;
-    backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%);
-    background: oklch(0.14 0.012 285 / 0.6); border-bottom: 1px solid transparent; transition: border-color .3s;
-  }
+  .nav { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%); background: oklch(0.14 0.012 285 / 0.6); border-bottom: 1px solid transparent; transition: border-color .3s; }
   .nav.scrolled { border-bottom-color: var(--line); }
   .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 66px; gap: 20px; }
-  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; letter-spacing: -0.4px; }
-  .logo-mark { width: 11px; height: 11px; background: var(--violet); box-shadow: 0 0 18px var(--violet); }
   .nav-links { display: flex; align-items: center; gap: 26px; font-size: 14.5px; color: var(--text-2); }
   .nav-links a:hover { color: var(--text); }
   .nav-right { display: flex; align-items: center; gap: 10px; }
-  .chip-link {
-    display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 12px; border-radius: 10px;
-    border: 1px solid var(--line-2); font-size: 13.5px; color: var(--text-2); transition: border-color .2s, color .2s;
-  }
+  .chip-link { display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line-2); font-size: 13.5px; color: var(--text-2); transition: border-color .2s, color .2s; }
   .chip-link:hover { color: var(--text); border-color: oklch(1 0 0 / 0.28); }
   .chip-link .count { font-family: var(--mono); font-size: 12px; color: var(--muted); }
-  .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 20px;
-    border-radius: 12px; font-weight: 600; font-size: 15px; border: none; cursor: pointer; white-space: nowrap;
-    transition: transform .15s, box-shadow .2s, background .2s;
-  }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 12px; font-weight: 600; font-size: 15px; border: none; cursor: pointer; white-space: nowrap; transition: transform .15s, box-shadow .2s, background .2s; }
   .btn:active { transform: translateY(1px); }
-  .btn-primary {
-    background: linear-gradient(180deg, oklch(0.76 0.16 295), var(--violet-strong)); color: oklch(0.15 0.02 295);
-    box-shadow: 0 8px 30px -8px oklch(0.64 0.21 295 / 0.7), inset 0 1px 0 oklch(1 0 0 / 0.35);
-  }
+  .btn-primary { background: linear-gradient(180deg, oklch(0.76 0.16 295), var(--violet-strong)); color: oklch(0.15 0.02 295); box-shadow: 0 8px 30px -8px oklch(0.64 0.21 295 / 0.7), inset 0 1px 0 oklch(1 0 0 / 0.35); }
   .btn-primary:hover { box-shadow: 0 10px 40px -6px oklch(0.64 0.21 295 / 0.9), inset 0 1px 0 oklch(1 0 0 / 0.35); }
   .btn-ghost { background: oklch(1 0 0 / 0.05); color: var(--text); border: 1px solid var(--line-2); }
   .btn-ghost:hover { background: oklch(1 0 0 / 0.09); }
@@ -105,39 +84,21 @@
 
   /* Hero */
   .hero { padding: 56px 0 40px; text-align: center; }
-  .pill {
-    display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 8px; border-radius: 999px;
-    background: oklch(1 0 0 / 0.04); border: 1px solid var(--line-2); font-size: 13px; color: var(--text-2);
-  }
-  .pill .tag {
-    font-family: var(--mono); font-size: 11.5px; font-weight: 600; color: oklch(0.15 0.02 295);
-    background: var(--violet); padding: 2px 8px; border-radius: 999px;
-  }
-  .hero h1 {
-    margin: 22px auto 0; max-width: 940px; font-size: clamp(40px, 6.4vw, 76px); line-height: 1.02;
-    letter-spacing: -0.045em; font-weight: 800;
-  }
-  .grad {
-    background: linear-gradient(92deg, var(--violet) 0%, var(--pink) 45%, var(--green) 100%);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-    background-size: 200% 100%; animation: sheen 8s ease-in-out infinite alternate;
-  }
+  .pill { display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 6px; border-radius: 999px; background: oklch(1 0 0 / 0.04); border: 1px solid var(--line-2); font-size: 13px; color: var(--text-2); transition: border-color .2s, background .2s; }
+  .pill:hover { border-color: oklch(1 0 0 / 0.28); background: oklch(1 0 0 / 0.07); }
+  .pill .tag { font-family: var(--mono); font-size: 11.5px; font-weight: 600; color: oklch(0.15 0.02 295); background: var(--violet); padding: 3px 9px; border-radius: 999px; }
+  .pill .arr { color: var(--muted); transition: transform .2s; }
+  .pill:hover .arr { transform: translateX(2px); }
+  .hero h1 { margin: 22px auto 0; max-width: 940px; font-size: clamp(40px, 6.4vw, 76px); line-height: 1.02; letter-spacing: -0.045em; font-weight: 800; }
+  .grad { background: linear-gradient(92deg, var(--violet) 0%, var(--pink) 45%, var(--green) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; background-size: 200% 100%; animation: sheen 8s ease-in-out infinite alternate; }
   @keyframes sheen { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
   .hero .lead { margin: 20px auto 0; max-width: 660px; font-size: clamp(17px, 2vw, 20px); color: var(--text-2); line-height: 1.6; }
   .hero-cta { margin-top: 30px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
-  .cmd {
-    display: flex; align-items: center; gap: 12px; max-width: 100%; padding: 7px 7px 7px 18px; border-radius: 14px;
-    background: oklch(0.11 0.012 285 / 0.85); border: 1px solid var(--line-2);
-    box-shadow: 0 20px 60px -30px oklch(0.64 0.21 295 / 0.6);
-  }
+  .cmd { display: flex; align-items: center; gap: 12px; max-width: 100%; padding: 7px 7px 7px 18px; border-radius: 14px; background: oklch(0.11 0.012 285 / 0.85); border: 1px solid var(--line-2); box-shadow: 0 20px 60px -30px oklch(0.64 0.21 295 / 0.6); }
   .cmd code { flex: 1; min-width: 0; font-size: 14px; color: var(--text-2); white-space: nowrap; overflow-x: auto; scrollbar-width: none; }
   .cmd code::-webkit-scrollbar { display: none; }
   .cmd .p { color: var(--violet); margin-right: 8px; user-select: none; }
-  .copy {
-    flex: none; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 9px;
-    border: 1px solid var(--line-2); background: oklch(1 0 0 / 0.06); cursor: pointer; font-size: 13px; font-weight: 600;
-    transition: background .2s;
-  }
+  .copy { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 9px; border: 1px solid var(--line-2); background: oklch(1 0 0 / 0.06); cursor: pointer; font-size: 13px; font-weight: 600; transition: background .2s; }
   .copy:hover { background: oklch(1 0 0 / 0.12); }
   .copy.done { color: var(--green); border-color: color-mix(in oklch, var(--green) 50%, transparent); }
   .hero-links { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
@@ -145,16 +106,9 @@
 
   /* Demo stage */
   .stage-wrap { margin-top: 48px; position: relative; }
-  .stage-wrap::before {
-    content: ""; position: absolute; inset: 8% 6% -4%; z-index: -1; border-radius: 40px;
-    background: radial-gradient(ellipse at 50% 30%, oklch(0.6 0.2 295 / 0.35), transparent 70%); filter: blur(40px);
-  }
+  .stage-wrap::before { content: ""; position: absolute; inset: 8% 6% -4%; z-index: -1; border-radius: 40px; background: radial-gradient(ellipse at 50% 30%, oklch(0.6 0.2 295 / 0.35), transparent 70%); filter: blur(40px); }
   .phases { display: flex; justify-content: center; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
-  .phase {
-    position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px;
-    border-radius: 999px; border: 1px solid var(--line-2); font-size: 13px; color: var(--muted); background: oklch(1 0 0 / 0.03);
-    transition: color .3s, border-color .3s;
-  }
+  .phase { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line-2); font-size: 13px; color: var(--muted); background: oklch(1 0 0 / 0.03); transition: color .3s, border-color .3s; }
   .phase .n { font-family: var(--mono); font-size: 11px; opacity: .7; }
   .phase .bar { position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: var(--violet); transition: width .3s linear; }
   .phase.on { color: var(--text); border-color: color-mix(in oklch, var(--violet) 55%, transparent); }
@@ -162,117 +116,128 @@
   .phase.done .bar { width: 100%; background: var(--green-deep); }
   .phase[data-phase="replay"].on { border-color: color-mix(in oklch, var(--green) 55%, transparent); }
   .phase[data-phase="replay"] .bar { background: var(--green); }
-
-  .stage {
-    display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; text-align: left;
-    padding: 16px; border-radius: 26px; background: oklch(1 0 0 / 0.03); border: 1px solid var(--line);
-  }
-  .win {
-    border-radius: 16px; overflow: hidden; border: 1px solid var(--line-2); background: var(--panel-solid);
-    box-shadow: 0 40px 80px -40px oklch(0 0 0 / 0.8); display: flex; flex-direction: column; min-width: 0;
-  }
+  .stage { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; text-align: left; padding: 16px; border-radius: 26px; background: oklch(1 0 0 / 0.03); border: 1px solid var(--line); }
+  .win { border-radius: 16px; overflow: hidden; border: 1px solid var(--line-2); background: var(--panel-solid); box-shadow: 0 40px 80px -40px oklch(0 0 0 / 0.8); display: flex; flex-direction: column; min-width: 0; }
   .win-bar { display: flex; align-items: center; gap: 12px; height: 42px; padding: 0 14px; border-bottom: 1px solid var(--line); flex: none; }
   .dots { display: flex; gap: 7px; flex: none; }
   .dots i { width: 10px; height: 10px; border-radius: 50%; background: oklch(1 0 0 / 0.14); display: block; }
-  .addr {
-    flex: 1; min-width: 0; height: 26px; border-radius: 8px; background: oklch(1 0 0 / 0.06); display: flex; align-items: center;
-    gap: 8px; padding: 0 10px; font-family: var(--mono); font-size: 12px; color: var(--text-2); overflow: hidden; white-space: nowrap;
-  }
+  .addr { flex: 1; min-width: 0; height: 26px; border-radius: 8px; background: oklch(1 0 0 / 0.06); display: flex; align-items: center; gap: 8px; padding: 0 10px; font-family: var(--mono); font-size: 12px; color: var(--text-2); overflow: hidden; white-space: nowrap; }
   .addr svg { flex: none; color: var(--green); }
-  .badge-replay {
-    flex: none; font-family: var(--mono); font-size: 11px; font-weight: 600; padding: 4px 9px; border-radius: 999px;
-    color: oklch(0.2 0.05 155); background: var(--green); display: none; animation: lnin .3s ease;
-  }
+  .addr span { overflow: hidden; text-overflow: ellipsis; }
+  .badge-replay { flex: none; font-family: var(--mono); font-size: 11px; font-weight: 600; padding: 4px 9px; border-radius: 999px; color: oklch(0.2 0.05 155); background: var(--green); display: none; animation: lnin .3s ease; }
   .badge-replay.on { display: inline-block; }
 
-  /* Mock app inside the browser */
-  .bv { position: relative; height: 430px; overflow: hidden; background: oklch(0.985 0.006 80); color: oklch(0.22 0.01 60); font-family: var(--sans); }
-  .view { position: absolute; inset: 0; padding: 18px 22px; opacity: 0; transition: opacity .35s; pointer-events: none; }
+  /* Sample travel app inside the browser */
+  .bv { position: relative; height: 440px; overflow: hidden; background: oklch(0.975 0.006 250); color: oklch(0.24 0.02 260); font-family: var(--sans); }
+  .view { position: absolute; inset: 0; padding: 16px 20px; opacity: 0; transition: opacity .35s; pointer-events: none; }
   .view.on { opacity: 1; }
-  .shop-top { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
-  .shop-logo { font-weight: 800; letter-spacing: -0.5px; font-size: 17px; white-space: nowrap; }
-  .shop-logo span { color: oklch(0.55 0.13 45); }
-  .search {
-    flex: 1; height: 36px; border-radius: 10px; border: 1.5px solid oklch(0.88 0.01 70); background: white;
-    display: flex; align-items: center; gap: 8px; padding: 0 12px; font-size: 13.5px; color: oklch(0.6 0.01 60); transition: border-color .2s, box-shadow .2s;
-  }
-  .search.focus { border-color: oklch(0.6 0.15 295); box-shadow: 0 0 0 3px oklch(0.6 0.15 295 / 0.18); }
-  .search .typed { color: oklch(0.22 0.01 60); }
-  .search .caret { width: 1.5px; height: 16px; background: oklch(0.3 0.01 60); display: none; animation: blink 1s steps(1) infinite; }
-  .search.focus .caret { display: block; }
+  .app-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .app-logo { display: flex; align-items: center; gap: 7px; font-weight: 800; font-size: 16px; letter-spacing: -0.4px; }
+  .app-logo i { width: 20px; height: 20px; border-radius: 6px; background: linear-gradient(135deg, oklch(0.62 0.17 255), oklch(0.72 0.15 210)); display: grid; place-items: center; color: white; }
+  .app-logo i svg { width: 12px; height: 12px; }
+  .app-nav { display: flex; align-items: center; gap: 16px; font-size: 12.5px; color: oklch(0.5 0.02 260); }
+  .app-nav b { color: oklch(0.24 0.02 260); font-weight: 600; }
+  .avatar { width: 26px; height: 26px; border-radius: 50%; background: linear-gradient(135deg, oklch(0.8 0.1 40), oklch(0.7 0.13 20)); }
+  .sky { position: relative; border-radius: 16px; padding: 22px 20px 20px; background: linear-gradient(125deg, oklch(0.86 0.08 245) 0%, oklch(0.9 0.06 220) 45%, oklch(0.93 0.06 60) 100%); }
+  .sky::after { content: ""; position: absolute; right: 26px; top: 18px; width: 70px; height: 70px; border-radius: 50%; background: radial-gradient(circle, oklch(0.97 0.08 85), oklch(0.93 0.1 70) 60%, transparent 62%); opacity: .9; }
+  .sky h3 { font-size: 24px; letter-spacing: -0.6px; font-weight: 800; position: relative; z-index: 1; }
+  .sky .sub { font-size: 12.5px; color: oklch(0.42 0.03 250); margin-top: 3px; position: relative; z-index: 1; }
+  .form { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr 0.8fr auto; gap: 8px; margin-top: 16px; }
+  .fld { background: white; border-radius: 12px; padding: 8px 12px; border: 1.5px solid transparent; box-shadow: 0 2px 8px -4px oklch(0.3 0.05 250 / 0.25); position: relative; transition: border-color .2s, box-shadow .2s; min-width: 0; }
+  .fld .lb { font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: oklch(0.55 0.02 260); }
+  .fld .vl { font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 2px; min-height: 20px; white-space: nowrap; overflow: hidden; }
+  .fld .ph { color: oklch(0.65 0.015 260); font-weight: 500; }
+  .fld.focus { border-color: oklch(0.6 0.17 255); box-shadow: 0 0 0 3px oklch(0.6 0.17 255 / 0.18); }
+  .fld .caret { width: 1.5px; height: 16px; background: oklch(0.3 0.02 260); display: none; animation: blink 1s steps(1) infinite; }
+  .fld.focus .caret { display: block; }
   @keyframes blink { 50% { opacity: 0; } }
-  .cart-ic { width: 36px; height: 36px; border-radius: 10px; border: 1.5px solid oklch(0.88 0.01 70); display: grid; place-items: center; flex: none; }
-  .shop-h { font-size: 13px; font-weight: 600; color: oklch(0.5 0.01 60); margin-bottom: 12px; }
-  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-  .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; max-width: 70%; }
-  .card { border-radius: 12px; background: white; border: 1px solid oklch(0.92 0.008 70); padding: 10px; }
-  .card .img { aspect-ratio: 1.15; border-radius: 8px; margin-bottom: 9px; position: relative; overflow: hidden; }
-  .card .img::after { content: ""; position: absolute; inset: 22% 26%; border-radius: 50% 50% 14px 14px; background: oklch(1 0 0 / 0.45); }
-  .card .nm { font-size: 12.5px; font-weight: 600; line-height: 1.3; }
-  .card .pr { font-size: 12px; color: oklch(0.5 0.01 60); margin-top: 2px; }
-  .i1 { background: linear-gradient(135deg, oklch(0.78 0.11 55), oklch(0.66 0.13 40)); }
-  .i2 { background: linear-gradient(135deg, oklch(0.5 0.02 260), oklch(0.36 0.02 260)); }
-  .i3 { background: linear-gradient(135deg, oklch(0.86 0.04 210), oklch(0.72 0.06 220)); }
-  .i4 { background: linear-gradient(135deg, oklch(0.88 0.04 100), oklch(0.78 0.06 90)); }
-  .i5 { background: linear-gradient(135deg, oklch(0.9 0.03 230), oklch(0.8 0.04 240)); }
-  .prod { display: grid; grid-template-columns: 1fr 1.1fr; gap: 24px; margin-top: 4px; }
-  .prod .img { aspect-ratio: 1; border-radius: 14px; position: relative; }
-  .prod .img::after { content: ""; position: absolute; inset: 24% 26%; border-radius: 50% 50% 18px 18px; background: oklch(1 0 0 / 0.45); }
-  .crumb { font-size: 11.5px; color: oklch(0.58 0.01 60); margin-bottom: 8px; }
-  .prod h2 { display: inline-block; font-size: 26px; letter-spacing: -0.6px; line-height: 1.1; padding: 2px 4px; margin-left: -4px; border-radius: 6px; transition: box-shadow .3s, background .3s; }
-  .prod h2.verify { box-shadow: 0 0 0 2px var(--green-deep); background: oklch(0.8 0.17 155 / 0.14); }
-  .prod .price { font-size: 20px; font-weight: 700; margin-top: 10px; }
-  .stock { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: oklch(0.45 0.12 155); margin-top: 8px; }
-  .stock::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: oklch(0.6 0.15 155); }
-  .prod p { font-size: 12.5px; line-height: 1.55; color: oklch(0.45 0.01 60); margin-top: 12px; }
-  .add { margin-top: 16px; display: inline-flex; height: 38px; align-items: center; padding: 0 18px; border-radius: 10px; background: oklch(0.25 0.01 60); color: white; font-size: 13px; font-weight: 600; }
+  .go { display: flex; align-items: center; gap: 7px; padding: 0 18px; border-radius: 12px; background: oklch(0.55 0.19 260); color: white; font-weight: 700; font-size: 13.5px; white-space: nowrap; box-shadow: 0 8px 20px -10px oklch(0.55 0.19 260); }
+  .ac { position: absolute; left: 0; width: 250px; top: calc(100% + 6px); background: white; border-radius: 12px; box-shadow: 0 18px 40px -12px oklch(0.3 0.05 250 / 0.35); padding: 6px; opacity: 0; transform: translateY(-4px); transition: opacity .2s, transform .2s; z-index: 4; }
+  .ac.on { opacity: 1; transform: none; }
+  .opt { display: flex; align-items: center; gap: 10px; padding: 8px 9px; border-radius: 8px; font-size: 13px; }
+  .opt.hl { background: oklch(0.95 0.03 255); }
+  .opt .pin { width: 26px; height: 26px; border-radius: 8px; background: oklch(0.94 0.03 255); display: grid; place-items: center; color: oklch(0.5 0.17 255); flex: none; }
+  .opt b { font-weight: 700; }
+  .opt small { margin-left: auto; font-family: var(--mono); font-size: 11px; color: oklch(0.55 0.02 260); }
+  .popular { margin-top: 16px; }
+  .popular .h { font-size: 12.5px; font-weight: 600; color: oklch(0.45 0.02 260); margin-bottom: 9px; }
+  .dest { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .dcard { border-radius: 12px; overflow: hidden; background: white; box-shadow: 0 2px 8px -4px oklch(0.3 0.05 250 / 0.2); }
+  .dcard .img { height: 62px; }
+  .dcard .tx { padding: 8px 10px; display: flex; justify-content: space-between; align-items: baseline; font-size: 12.5px; }
+  .dcard .tx b { font-weight: 600; }
+  .dcard .tx span { color: oklch(0.5 0.02 260); font-size: 11.5px; }
+  .d1 { background: linear-gradient(160deg, oklch(0.78 0.12 60), oklch(0.62 0.14 30)); }
+  .d2 { background: linear-gradient(160deg, oklch(0.8 0.1 200), oklch(0.6 0.12 230)); }
+  .d3 { background: linear-gradient(160deg, oklch(0.82 0.1 140), oklch(0.62 0.12 160)); }
+
+  .rhead { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 12px; background: white; box-shadow: 0 2px 8px -4px oklch(0.3 0.05 250 / 0.2); margin-bottom: 10px; }
+  .route { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; letter-spacing: -0.3px; }
+  .route svg { color: oklch(0.55 0.17 255); }
+  .rhead small { font-size: 12px; color: oklch(0.5 0.02 260); }
+  .chips { display: flex; gap: 6px; margin-bottom: 10px; }
+  .chips span { font-size: 11.5px; font-weight: 600; padding: 5px 10px; border-radius: 999px; background: white; border: 1px solid oklch(0.9 0.01 260); color: oklch(0.4 0.02 260); white-space: nowrap; }
+  .chips span.on { background: oklch(0.94 0.04 255); border-color: oklch(0.8 0.08 255); color: oklch(0.45 0.17 255); }
+  .flt { display: grid; grid-template-columns: 30px 1fr auto auto; gap: 12px; align-items: center; padding: 11px 14px; border-radius: 12px; background: white; margin-bottom: 8px; box-shadow: 0 2px 8px -4px oklch(0.3 0.05 250 / 0.2); }
+  .air { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; color: white; font-size: 10.5px; font-weight: 800; }
+  .a1 { background: linear-gradient(135deg, oklch(0.62 0.17 255), oklch(0.72 0.14 210)); }
+  .a2 { background: linear-gradient(135deg, oklch(0.66 0.16 30), oklch(0.74 0.14 60)); }
+  .a3 { background: linear-gradient(135deg, oklch(0.6 0.12 160), oklch(0.72 0.12 180)); }
+  .flt .tm { font-size: 14.5px; font-weight: 700; letter-spacing: -0.2px; white-space: nowrap; }
+  .flt .du { font-size: 11.5px; color: oklch(0.52 0.02 260); }
+  .flt .du em { font-style: normal; color: oklch(0.5 0.13 155); font-weight: 600; }
+  .flt .pr { font-size: 16px; font-weight: 800; }
+  .flt .view-btn { font-size: 12px; font-weight: 700; padding: 7px 12px; border-radius: 9px; background: oklch(0.94 0.04 255); color: oklch(0.45 0.17 255); }
+  .best { font-size: 10px; font-weight: 700; color: oklch(0.45 0.13 155); background: oklch(0.93 0.07 155); padding: 2px 6px; border-radius: 5px; margin-left: 6px; vertical-align: 2px; }
+
+  .crumb { font-size: 11.5px; color: oklch(0.55 0.02 260); margin-bottom: 6px; }
+  .det h2 { display: inline-block; font-size: 26px; letter-spacing: -0.7px; line-height: 1.1; font-weight: 800; padding: 2px 6px; margin-left: -6px; border-radius: 8px; transition: box-shadow .3s, background .3s; }
+  .det h2.verify { box-shadow: 0 0 0 2px var(--green-deep); background: oklch(0.8 0.17 155 / 0.16); }
+  .det .when { font-size: 12.5px; color: oklch(0.5 0.02 260); margin-top: 2px; }
+  .leg { margin-top: 14px; padding: 16px 18px; border-radius: 14px; background: white; display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; box-shadow: 0 2px 8px -4px oklch(0.3 0.05 250 / 0.2); }
+  .leg .ap b { display: block; font-size: 20px; font-weight: 800; letter-spacing: -0.3px; }
+  .leg .ap span { font-size: 11.5px; color: oklch(0.52 0.02 260); white-space: nowrap; }
+  .leg .ap.r { text-align: right; }
+  .leg .line { position: relative; height: 2px; background: repeating-linear-gradient(90deg, oklch(0.75 0.03 260) 0 6px, transparent 6px 11px); }
+  .leg .line svg { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(90deg); color: oklch(0.55 0.17 255); background: white; padding: 0 4px; box-sizing: content-box; }
+  .leg .line small { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); font-size: 10.5px; color: oklch(0.52 0.02 260); white-space: nowrap; }
+  .fares { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+  .fare { padding: 12px 14px; border-radius: 12px; background: white; border: 1.5px solid oklch(0.92 0.01 260); }
+  .fare.sel { border-color: oklch(0.6 0.17 255); box-shadow: 0 0 0 3px oklch(0.6 0.17 255 / 0.12); }
+  .fare .fn { font-size: 12px; font-weight: 600; color: oklch(0.45 0.02 260); }
+  .fare .fp { font-size: 20px; font-weight: 800; margin-top: 2px; }
+  .fare .fx { font-size: 11px; color: oklch(0.52 0.02 260); margin-top: 2px; }
+  .cont { margin-top: 12px; display: flex; justify-content: flex-end; }
+  .cont span { padding: 9px 18px; border-radius: 10px; background: oklch(0.55 0.19 260); color: white; font-size: 13px; font-weight: 700; }
+
   .ripple { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; border: 2px solid var(--violet-strong); pointer-events: none; animation: ripple .6s ease-out forwards; z-index: 6; }
   .ripple.g { border-color: var(--green-deep); }
   @keyframes ripple { from { transform: scale(.4); opacity: 1; } to { transform: scale(3.4); opacity: 0; } }
-  .key {
-    position: absolute; z-index: 6; font-family: var(--mono); font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 7px;
-    background: oklch(0.25 0.02 285); color: white; box-shadow: 0 6px 20px -6px oklch(0 0 0 / 0.5); animation: pop .9s ease forwards; pointer-events: none;
-  }
-  @keyframes pop { 0% { opacity: 0; transform: translateY(6px); } 15%, 75% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-6px); } }
-
   .cursor { position: absolute; left: 0; top: 0; z-index: 7; pointer-events: none; transition: transform .75s cubic-bezier(.65,.05,.25,1); will-change: transform; }
   .cursor.fast { transition-duration: .38s; }
-  .cursor .tagc {
-    position: absolute; left: 16px; top: 18px; font-family: var(--mono); font-size: 10.5px; font-weight: 600; white-space: nowrap;
-    padding: 3px 7px; border-radius: 6px; background: var(--violet-strong); color: white; transition: background .3s;
-  }
+  .cursor .tagc { position: absolute; left: 16px; top: 18px; font-family: var(--mono); font-size: 10.5px; font-weight: 600; white-space: nowrap; padding: 3px 7px; border-radius: 6px; background: var(--violet-strong); color: white; transition: background .3s; }
   .cursor svg path { fill: var(--violet-strong); transition: fill .3s; }
   .cursor.ghost .tagc { background: var(--green-deep); }
   .cursor.ghost svg path { fill: var(--green-deep); }
-
-  .replay-list {
-    position: absolute; right: 14px; bottom: 14px; z-index: 5; width: 240px; padding: 12px; border-radius: 12px;
-    background: oklch(0.2 0.02 285 / 0.94); color: var(--text); font-family: var(--mono); font-size: 11.5px;
-    box-shadow: 0 20px 40px -20px oklch(0 0 0 / 0.6); opacity: 0; transform: translateY(8px); transition: opacity .3s, transform .3s;
-  }
+  .replay-list { position: absolute; right: 14px; bottom: 14px; z-index: 5; width: 250px; padding: 12px; border-radius: 12px; background: oklch(0.2 0.02 285 / 0.95); color: var(--text); font-family: var(--mono); font-size: 11.5px; box-shadow: 0 20px 40px -20px oklch(0 0 0 / 0.6); opacity: 0; transform: translateY(8px); transition: opacity .3s, transform .3s; }
   .replay-list.on { opacity: 1; transform: none; }
-  .replay-list .h { color: var(--green); margin-bottom: 8px; font-weight: 600; }
-  .replay-list .r { display: flex; gap: 8px; align-items: center; padding: 3px 0; color: var(--muted); }
+  .replay-list .h { color: var(--green); font-weight: 600; }
+  .replay-list .h2 { color: var(--muted); margin-bottom: 8px; }
+  .replay-list .r { display: flex; gap: 8px; align-items: center; padding: 2px 0; color: var(--muted); }
   .replay-list .r .s { width: 14px; text-align: center; flex: none; }
   .replay-list .r.ok { color: var(--text); }
   .replay-list .r.ok .s { color: var(--green); }
 
   .side { display: flex; flex-direction: column; min-width: 0; }
   .tabs { display: flex; gap: 4px; height: 42px; align-items: center; padding: 0 8px; border-bottom: 1px solid var(--line); flex: none; }
-  .tab {
-    display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 12px; border-radius: 8px; border: none; background: none;
-    cursor: pointer; font-family: var(--mono); font-size: 12px; color: var(--muted); transition: background .2s, color .2s;
-  }
+  .tab { display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 12px; border-radius: 8px; border: none; background: none; cursor: pointer; font-family: var(--mono); font-size: 12px; color: var(--muted); transition: background .2s, color .2s; }
   .tab:hover { color: var(--text-2); }
   .tab.on { background: oklch(1 0 0 / 0.07); color: var(--text); }
   .tab .ok-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); display: none; }
   .tab.ready .ok-dot { display: block; }
   .pane { flex: 1; min-height: 0; display: none; }
   .pane.on { display: block; }
-  .term {
-    height: 430px; overflow: hidden; padding: 14px 16px; font-family: var(--mono); font-size: 12px; line-height: 1.75; color: var(--text-2);
-    display: flex; flex-direction: column; justify-content: flex-end;
-  }
+  .term { height: 440px; overflow: hidden; padding: 14px 16px; font-family: var(--mono); font-size: 12px; line-height: 1.75; color: var(--text-2); display: flex; flex-direction: column; justify-content: flex-end; }
   .term .ln { white-space: pre-wrap; word-break: break-word; animation: lnin .25s ease; }
   @keyframes lnin { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
   .ln.cmdl { color: var(--text); }
@@ -280,29 +245,26 @@
   .ln.dim { color: var(--muted); }
   .ln.ok { color: var(--green); }
   .ln.acc { color: var(--violet); }
-  .ln.warn { color: var(--amber); }
-  .ln.bad { color: var(--red); }
   .ln .who { color: var(--faint); }
-  .code { height: 430px; overflow: auto; margin: 0; padding: 14px 16px; font-size: 11.6px; line-height: 1.75; color: var(--text-2); white-space: pre; }
+  .code { height: 440px; overflow: auto; margin: 0; padding: 14px 16px; font-size: 11.6px; line-height: 1.75; color: var(--text-2); white-space: pre; }
   .code .ln { display: block; animation: lnin .25s ease; }
   .t-k { color: var(--violet); }
   .t-s { color: var(--green); }
   .t-f { color: oklch(0.8 0.11 230); }
-  .t-c { color: var(--faint); }
-  .toast {
-    position: absolute; left: 50%; bottom: -18px; transform: translate(-50%, 10px); opacity: 0; z-index: 8;
-    display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 999px; white-space: nowrap;
-    background: oklch(0.24 0.04 155); border: 1px solid color-mix(in oklch, var(--green) 45%, transparent); color: var(--text);
-    font-size: 13.5px; font-weight: 500; box-shadow: 0 20px 50px -20px oklch(0.62 0.15 155 / 0.8); transition: opacity .4s, transform .4s;
-  }
+  .toast { position: absolute; left: 50%; bottom: -18px; transform: translate(-50%, 10px); opacity: 0; z-index: 8; display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 999px; white-space: nowrap; background: oklch(0.24 0.04 155); border: 1px solid color-mix(in oklch, var(--green) 45%, transparent); color: var(--text); font-size: 13.5px; font-weight: 500; box-shadow: 0 20px 50px -20px oklch(0.62 0.15 155 / 0.8); transition: opacity .4s, transform .4s; }
   .toast.on { opacity: 1; transform: translate(-50%, 0); }
   .toast b { color: var(--green); }
 
   /* Providers */
-  .providers { padding: 70px 0 10px; text-align: center; }
-  .providers .lbl { font-size: 13px; color: var(--faint); letter-spacing: .02em; }
-  .prov-row { margin-top: 18px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 40px; font-size: 19px; font-weight: 600; color: var(--muted); letter-spacing: -0.3px; }
-  .prov-row span small { font-size: 12px; font-weight: 500; color: var(--faint); margin-left: 6px; font-family: var(--mono); }
+  .providers { padding: 90px 0 10px; }
+  .providers .lbl { text-align: center; font-size: 14px; color: var(--muted); }
+  .prov { margin-top: 22px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .pv { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 16px; border: 1px solid var(--line); background: var(--panel); backdrop-filter: blur(10px); transition: border-color .2s, transform .2s; min-width: 0; }
+  .pv:hover { border-color: var(--line-2); transform: translateY(-2px); }
+  .pv-ic { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-weight: 800; font-size: 17px; color: white; box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.25); }
+  .pv b { display: block; font-size: 15px; font-weight: 600; }
+  .pv code { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pv > div { min-width: 0; }
 
   /* Sections */
   section.sec { padding: 120px 0; position: relative; }
@@ -312,7 +274,6 @@
   .sec-head h2 { margin-top: 16px; font-size: clamp(32px, 4.6vw, 54px); line-height: 1.06; letter-spacing: -0.035em; font-weight: 800; }
   .sec-head p { margin-top: 18px; font-size: 18px; color: var(--text-2); line-height: 1.6; }
   .muted-span { color: var(--muted); }
-
   .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
   .reveal.in { opacity: 1; transform: none; }
 
@@ -325,10 +286,7 @@
   .tp p { font-size: 14.5px; color: var(--muted); margin-top: 3px; line-height: 1.55; }
   .funnel { border-radius: var(--radius); border: 1px solid var(--line-2); background: var(--panel); backdrop-filter: blur(10px); overflow: hidden; }
   .funnel-head { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 12px; color: var(--muted); }
-  .frow {
-    display: grid; grid-template-columns: 22px 1fr auto; gap: 14px; align-items: center; padding: 15px 20px; border-bottom: 1px solid var(--line);
-    opacity: 0; transform: translateX(-12px); transition: opacity .5s, transform .5s, background .4s;
-  }
+  .frow { display: grid; grid-template-columns: 22px 1fr auto; gap: 14px; align-items: center; padding: 15px 20px; border-bottom: 1px solid var(--line); opacity: 0; transform: translateX(-12px); transition: opacity .5s, transform .5s; }
   .frow.shown { opacity: 1; transform: none; }
   .frow .idx { font-family: var(--mono); font-size: 12px; color: var(--faint); }
   .frow .nm { font-size: 15px; font-weight: 500; }
@@ -365,10 +323,7 @@
   .fchip:hover { color: var(--text); }
   .fchip.on { background: var(--text); color: var(--bg); border-color: var(--text); }
   .pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 10px; }
-  .pcard {
-    text-align: left; padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: oklch(1 0 0 / 0.025); cursor: pointer;
-    transition: border-color .2s, background .2s, transform .2s, opacity .3s;
-  }
+  .pcard { text-align: left; padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: oklch(1 0 0 / 0.025); cursor: pointer; transition: border-color .2s, background .2s, transform .2s; }
   .pcard:hover { border-color: var(--line-2); background: oklch(1 0 0 / 0.05); transform: translateY(-2px); }
   .pcard.on { border-color: color-mix(in oklch, var(--violet) 60%, transparent); background: oklch(0.72 0.17 295 / 0.08); }
   .pcard.challenge.on { border-color: color-mix(in oklch, var(--amber) 60%, transparent); background: oklch(0.82 0.14 80 / 0.07); }
@@ -391,23 +346,10 @@
   .lane-head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11.5px; color: var(--faint); margin-bottom: 12px; }
   .track { position: relative; height: 290px; overflow: hidden; border-radius: 12px; background: oklch(0.12 0.012 285 / 0.7); }
   .track::before { content: ""; position: absolute; inset: 0 0 40px; background: repeating-linear-gradient(180deg, transparent 0 49px, var(--line) 49px 50px); }
-  .shield {
-    position: absolute; top: 0; bottom: 0; left: 58%; width: 2px; z-index: 2;
-    background: linear-gradient(180deg, transparent, var(--violet), transparent); box-shadow: 0 0 24px var(--violet);
-  }
-  .shield-lbl {
-    position: absolute; bottom: 10px; left: 58%; transform: translateX(-50%); z-index: 3; font-family: var(--mono); font-size: 10.5px; font-weight: 600;
-    padding: 4px 9px; border-radius: 999px; background: oklch(0.25 0.06 295); color: var(--violet); border: 1px solid oklch(0.72 0.17 295 / 0.4); white-space: nowrap;
-  }
-  .app-zone {
-    position: absolute; top: 0; bottom: 0; right: 0; width: 22%; z-index: 1; display: grid; place-items: center;
-    border-left: 1px dashed var(--line-2); font-family: var(--mono); font-size: 11px; color: var(--faint); background: oklch(0.8 0.17 155 / 0.03);
-  }
-  .rq {
-    position: absolute; left: 0; z-index: 4; height: 30px; display: inline-flex; align-items: center; gap: 7px; padding: 0 11px; border-radius: 8px;
-    font-family: var(--mono); font-size: 11.5px; white-space: nowrap; background: oklch(0.26 0.02 285); border: 1px solid var(--line-2); color: var(--text-2);
-    transition: background .25s, border-color .25s, color .25s;
-  }
+  .shield { position: absolute; top: 0; bottom: 0; left: 58%; width: 2px; z-index: 2; background: linear-gradient(180deg, transparent, var(--violet), transparent); box-shadow: 0 0 24px var(--violet); }
+  .shield-lbl { position: absolute; bottom: 10px; left: 58%; transform: translateX(-50%); z-index: 3; font-family: var(--mono); font-size: 10.5px; font-weight: 600; padding: 4px 9px; border-radius: 999px; background: oklch(0.25 0.06 295); color: var(--violet); border: 1px solid oklch(0.72 0.17 295 / 0.4); white-space: nowrap; }
+  .app-zone { position: absolute; top: 0; bottom: 0; right: 0; width: 22%; z-index: 1; display: grid; place-items: center; border-left: 1px dashed var(--line-2); font-family: var(--mono); font-size: 11px; color: var(--faint); background: oklch(0.8 0.17 155 / 0.03); }
+  .rq { position: absolute; left: 0; z-index: 4; height: 30px; display: inline-flex; align-items: center; gap: 7px; padding: 0 11px; border-radius: 8px; font-family: var(--mono); font-size: 11.5px; white-space: nowrap; background: oklch(0.26 0.02 285); border: 1px solid var(--line-2); color: var(--text-2); transition: background .25s, border-color .25s, color .25s; }
   .rq .m { font-weight: 600; }
   .rq.safe .m { color: var(--green); }
   .rq.unsafe .m { color: var(--amber); }
@@ -424,35 +366,18 @@
   /* Output */
   .out { margin-top: 56px; border-radius: 22px; border: 1px solid var(--line-2); background: var(--panel); backdrop-filter: blur(10px); overflow: hidden; }
   .out-tabs { display: flex; gap: 4px; padding: 10px; border-bottom: 1px solid var(--line); overflow-x: auto; }
-  .otab {
-    flex: none; display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; border-radius: 10px; border: none; background: none;
-    cursor: pointer; font-family: var(--mono); font-size: 13px; color: var(--muted); transition: all .2s;
-  }
+  .otab { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; border-radius: 10px; border: none; background: none; cursor: pointer; font-family: var(--mono); font-size: 13px; color: var(--muted); transition: all .2s; }
   .otab:hover { color: var(--text-2); }
   .otab.on { background: oklch(1 0 0 / 0.07); color: var(--text); }
   .otab .hint { font-family: var(--sans); font-size: 11px; padding: 2px 7px; border-radius: 6px; background: oklch(0.72 0.17 295 / 0.18); color: var(--violet); }
   .opanel { display: none; padding: 26px; }
   .opanel.on { display: block; animation: lnin .35s ease; }
-  .opanel .cap { font-size: 14.5px; color: var(--muted); margin-bottom: 18px; max-width: 720px; line-height: 1.6; }
+  .opanel .cap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 14.5px; color: var(--muted); margin-bottom: 18px; line-height: 1.6; }
+  .opanel .cap a { color: var(--violet); font-weight: 600; white-space: nowrap; }
+  .opanel .cap a:hover { color: var(--text); }
   .opanel pre { margin: 0; padding: 18px; border-radius: 12px; background: oklch(0.12 0.012 285 / 0.8); border: 1px solid var(--line); font-size: 12.5px; line-height: 1.75; overflow-x: auto; color: var(--text-2); }
-  .rep { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: oklch(0.985 0.004 285); color: oklch(0.22 0.01 285); }
-  .rep-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border-bottom: 1px solid oklch(0.92 0.005 285); flex-wrap: wrap; }
-  .rep-top b { font-size: 15px; }
-  .rep-top small { display: block; font-size: 12px; color: oklch(0.5 0.01 285); font-family: var(--mono); margin-top: 2px; }
-  .stamp { font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: oklch(0.9 0.08 155); color: oklch(0.35 0.1 155); }
-  .rep-stats { display: grid; grid-template-columns: repeat(5, 1fr); border-bottom: 1px solid oklch(0.92 0.005 285); }
-  .rs { padding: 16px 20px; border-right: 1px solid oklch(0.92 0.005 285); }
-  .rs:last-child { border-right: none; }
-  .rs .v { font-size: 26px; font-weight: 800; letter-spacing: -0.03em; }
-  .rs .k { font-size: 11.5px; color: oklch(0.5 0.01 285); }
-  .rs.g .v { color: oklch(0.5 0.14 155); }
-  .rep-flows { padding: 8px 20px 14px; }
-  .rf { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid oklch(0.94 0.004 285); font-size: 13.5px; }
-  .rf:last-child { border-bottom: none; }
-  .rf .t { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 6px; white-space: nowrap; }
-  .rf .t.ok { background: oklch(0.92 0.07 155); color: oklch(0.38 0.1 155); }
-  .rf .t.no { background: oklch(0.93 0.05 25); color: oklch(0.45 0.15 25); }
-  .rf .t.fi { background: oklch(0.94 0.06 80); color: oklch(0.45 0.1 70); }
+  .rep-frame { border-radius: 14px; overflow: hidden; border: 1px solid var(--line-2); background: var(--panel-solid); }
+  .rep-frame iframe { display: block; width: 100%; height: 620px; border: 0; background: #eef1f2; }
 
   /* Get started */
   .start { text-align: center; }
@@ -471,6 +396,7 @@
   .foot { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
   .foot-links { display: flex; gap: 24px; flex-wrap: wrap; }
   .foot-links a:hover { color: var(--text); }
+  .foot-meta { display: flex; gap: 18px; flex-wrap: wrap; }
 
   /* Responsive */
   @media (max-width: 1020px) {
@@ -479,33 +405,41 @@
     .trust, .safety { grid-template-columns: 1fr; gap: 40px; }
     .personas { grid-template-columns: 1fr; }
     .pdetail { position: relative; top: 0; }
+    .prov { grid-template-columns: repeat(3, 1fr); }
   }
   @media (max-width: 760px) {
     .nav-links { display: none; }
     .chip-link.gh .lbl { display: none; }
     .wrap { padding: 0 18px; }
-    .hero { padding-top: 56px; }
+    .hero { padding-top: 40px; }
     .cmd { width: 100%; }
     .stage { padding: 8px; border-radius: 20px; }
-    .bv { height: 360px; }
-    .view { padding: 14px; }
-    .grid4 { grid-template-columns: repeat(2, 1fr); }
-    .grid4 .card:nth-child(n+3) { display: none; }
-    .grid2 { max-width: 100%; }
-    .prod { grid-template-columns: 1fr; gap: 12px; }
-    .prod .img { aspect-ratio: 2.2; }
-    .prod p { display: none; }
-    .replay-list { width: 200px; right: 8px; bottom: 8px; }
+    .bv { height: 410px; }
+    .view { padding: 12px 14px; }
+    .app-nav span { display: none; }
+    .sky { padding: 16px 14px 14px; }
+    .sky::after { display: none; }
+    .sky h3 { font-size: 20px; }
+    .form { grid-template-columns: 1fr 1fr; }
+    .go { justify-content: center; }
+    .ac { width: 230px; }
+    .dest { grid-template-columns: repeat(2, 1fr); }
+    .dest .dcard:nth-child(3) { display: none; }
+    .chips span:nth-child(3) { display: none; }
+    .flt { grid-template-columns: 30px 1fr auto; }
+    .flt .pr { display: none; }
+    .leg { padding: 14px; gap: 10px; }
+    .leg .ap b { font-size: 17px; }
+    .fares .fx { display: none; }
+    .replay-list { width: 210px; right: 8px; bottom: 8px; }
     .toast { font-size: 12.5px; bottom: -14px; }
+    .prov { grid-template-columns: 1fr 1fr; }
     section.sec { padding: 84px 0; }
     .sgrid { grid-template-columns: 1fr; }
-    .rep-stats { grid-template-columns: repeat(3, 1fr); }
-    .rs:nth-child(n+4) { display: none; }
-    .rs:nth-child(3) { border-right: none; }
-    .opanel { padding: 16px; }
+    .opanel { padding: 14px; }
+    .rep-frame iframe { height: 520px; }
     .step { grid-template-columns: 1fr; gap: 10px; }
     .ff .v { font-size: 26px; }
-    .shop-logo { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
@@ -516,9 +450,22 @@
 <body>
 <div class="ambient" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
 
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="lg-mark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#ec4899"/></linearGradient>
+    <symbol id="mark" viewBox="0 0 32 32">
+      <rect width="32" height="32" rx="9" fill="url(#lg-mark)"/>
+      <path d="M8 22.5 13.5 15l4.5 4.5L23.5 11" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="8" cy="22.5" r="2.5" fill="#fff"/>
+      <circle cx="23.5" cy="11" r="3.6" fill="#4ade80" stroke="#fff" stroke-width="1.8"/>
+    </symbol>
+    <symbol id="plane" viewBox="0 0 24 24"><path fill="currentColor" d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8.5l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></symbol>
+  </defs>
+</svg>
+
 <nav class="nav" id="nav">
   <div class="wrap nav-inner">
-    <a class="logo" href="#"><span class="logo-mark"></span>appwalk</a>
+    <a class="logo" href="#" aria-label="appwalk home"><svg><use href="#mark"/></svg>appwalk</a>
     <div class="nav-links">
       <a href="#how">How it works</a>
       <a href="#personas">Personas</a>
@@ -527,7 +474,7 @@
     </div>
     <div class="nav-right">
       <a class="chip-link gh" href="https://github.com/kubstack/appwalk" target="_blank" rel="noopener">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.770 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.140v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
         <span class="lbl">GitHub</span><span class="count" id="gh-stars" hidden></span>
       </a>
       <a class="btn btn-primary" href="#start">Get started</a>
@@ -537,7 +484,7 @@
 
 <header class="hero">
   <div class="wrap">
-    <a class="pill reveal" href="https://github.com/kubstack/appwalk/releases" target="_blank" rel="noopener"><span class="tag" id="npm-version">open source</span>Free · MIT · runs on your machine</a>
+    <a class="pill reveal" href="https://www.npmjs.com/package/@kubstack/appwalk" target="_blank" rel="noopener"><span class="tag" id="npm-version">npm</span>Free and open source, on npm<span class="arr">→</span></a>
     <h1 class="reveal">Let AI walk your app.<br><span class="grad">Keep only what replays.</span></h1>
     <p class="lead reveal">appwalk sends an AI through your web app like a real user, replays every journey it finds in a clean browser, and turns the ones that hold up into plain Playwright tests.</p>
     <div class="hero-cta reveal">
@@ -549,7 +496,7 @@
         <a class="btn btn-primary" href="#start">Start in 2 minutes</a>
         <a class="btn btn-ghost" href="https://github.com/kubstack/appwalk/tree/main/docs" target="_blank" rel="noopener">Read the docs</a>
       </div>
-      <div class="hero-note">Node 24+ · OpenAI, Anthropic, Gemini, Grok or a local Ollama model</div>
+      <div class="hero-note">Runs on your machine with Node 24 or newer</div>
     </div>
 
     <div class="stage-wrap reveal" id="how">
@@ -558,65 +505,82 @@
         <span class="phase" data-phase="replay"><span class="n">02</span>Replay verifies<span class="bar"></span></span>
         <span class="phase" data-phase="generate"><span class="n">03</span>Test is written<span class="bar"></span></span>
       </div>
-      <div class="stage" role="img" aria-label="Animated demo: an AI explores a shop, the journey is replayed in a clean session, and a Playwright test is generated.">
+      <div class="stage" role="img" aria-label="Animated demo: an AI searches for a flight in a travel app, the journey is replayed in a clean session, and a Playwright test is generated.">
         <div class="win">
           <div class="win-bar">
             <div class="dots"><i></i><i></i><i></i></div>
-            <div class="addr"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span id="d-url">shop.example/</span></div>
-            <span class="badge-replay" id="d-badge">clean session · no AI</span>
+            <div class="addr"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span id="d-url">trips.example/</span></div>
+            <span class="badge-replay" id="d-badge">clean session, no AI</span>
           </div>
           <div class="bv" id="d-bv">
             <div class="view on" data-view="home">
-              <div class="shop-top">
-                <div class="shop-logo">hearth<span>&amp;</span>co</div>
-                <div class="search" data-search><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="typed"></span><span class="caret"></span><span class="ph">Search products</span></div>
-                <div class="cart-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M6 6 5 3H2"/></svg></div>
+              <div class="app-top">
+                <div class="app-logo"><i><svg><use href="#plane"/></svg></i>trips</div>
+                <div class="app-nav"><b>Flights</b><span>Stays</span><span>My trips</span><div class="avatar"></div></div>
               </div>
-              <div class="shop-h">Popular this week</div>
-              <div class="grid4">
-                <div class="card"><div class="img i1"></div><div class="nm">Copper kettle</div><div class="pr">€89</div></div>
-                <div class="card"><div class="img i2"></div><div class="nm">Cast iron skillet</div><div class="pr">€64</div></div>
-                <div class="card"><div class="img i3"></div><div class="nm">Stoneware mug</div><div class="pr">€18</div></div>
-                <div class="card"><div class="img i4"></div><div class="nm">Linen apron</div><div class="pr">€32</div></div>
+              <div class="sky">
+                <h3>Where to next?</h3>
+                <div class="sub">Fares from 140 airports, updated every minute</div>
+                <div class="form">
+                  <div class="fld"><div class="lb">From</div><div class="vl">Prague (PRG)</div></div>
+                  <div class="fld" data-to><div class="lb">To</div><div class="vl"><span class="typed"></span><span class="caret"></span><span class="ph">City or airport</span></div>
+                    <div class="ac" data-ac>
+                      <div class="opt" data-opt><span class="pin"><svg width="14" height="14"><use href="#plane"/></svg></span><span><b>Lis</b>bon, Portugal</span><small>LIS</small></div>
+                      <div class="opt"><span class="pin"><svg width="14" height="14"><use href="#plane"/></svg></span><span><b>Lis</b>more, Australia</span><small>LSY</small></div>
+                    </div>
+                  </div>
+                  <div class="fld"><div class="lb">Depart</div><div class="vl">Fri 14 Mar</div></div>
+                  <div class="go" data-go><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search flights</div>
+                </div>
               </div>
-            </div>
-            <div class="view" data-view="results">
-              <div class="shop-top">
-                <div class="shop-logo">hearth<span>&amp;</span>co</div>
-                <div class="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="typed">kettle</span></div>
-                <div class="cart-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M6 6 5 3H2"/></svg></div>
-              </div>
-              <div class="shop-h">2 results for “kettle”</div>
-              <div class="grid2">
-                <div class="card" data-target="result"><div class="img i1"></div><div class="nm">Copper kettle</div><div class="pr">€89 · in stock</div></div>
-                <div class="card"><div class="img i5"></div><div class="nm">Glass kettle</div><div class="pr">€49 · in stock</div></div>
-              </div>
-            </div>
-            <div class="view" data-view="product">
-              <div class="shop-top">
-                <div class="shop-logo">hearth<span>&amp;</span>co</div>
-                <div class="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="typed">kettle</span></div>
-                <div class="cart-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M6 6 5 3H2"/></svg></div>
-              </div>
-              <div class="prod">
-                <div class="img i1"></div>
-                <div>
-                  <div class="crumb">Kitchen / Kettles</div>
-                  <h2 data-target="heading">Copper kettle</h2>
-                  <div class="price">€89</div>
-                  <div class="stock">In stock, ships tomorrow</div>
-                  <p>Hand-hammered copper with a brass handle. Whistles when the water boils, holds 1.7 litres.</p>
-                  <div class="add">Add to cart</div>
+              <div class="popular">
+                <div class="h">Popular from Prague</div>
+                <div class="dest">
+                  <div class="dcard"><div class="img d1"></div><div class="tx"><b>Barcelona</b><span>from €84</span></div></div>
+                  <div class="dcard"><div class="img d2"></div><div class="tx"><b>Lisbon</b><span>from €98</span></div></div>
+                  <div class="dcard"><div class="img d3"></div><div class="tx"><b>Dublin</b><span>from €76</span></div></div>
                 </div>
               </div>
             </div>
-            <div class="cursor" id="d-cursor"><svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M2 1.5 18 10l-7 1.6-3.3 7.4z" stroke="white" stroke-width="1.4" stroke-linejoin="round"/></svg><span class="tagc" id="d-tag">AI · noah</span></div>
+            <div class="view" data-view="results">
+              <div class="app-top">
+                <div class="app-logo"><i><svg><use href="#plane"/></svg></i>trips</div>
+                <div class="app-nav"><b>Flights</b><span>Stays</span><span>My trips</span><div class="avatar"></div></div>
+              </div>
+              <div class="rhead"><div class="route">PRG <svg width="16" height="16" style="transform: rotate(90deg)"><use href="#plane"/></svg> LIS</div><small>Fri 14 Mar, 1 adult</small></div>
+              <div class="chips"><span class="on">Any stops</span><span>Direct only</span><span>Sort by price</span></div>
+              <div class="flt" data-flight><span class="air a1">TG</span><div><div class="tm">07:15 → 10:40<span class="best">fastest</span></div><div class="du">3h 25m, <em>direct</em></div></div><span class="pr">€129</span><span class="view-btn">View</span></div>
+              <div class="flt"><span class="air a2">SL</span><div><div class="tm">11:50 → 15:20</div><div class="du">3h 30m, <em>direct</em></div></div><span class="pr">€164</span><span class="view-btn">View</span></div>
+              <div class="flt"><span class="air a3">NV</span><div><div class="tm">18:30 → 23:55</div><div class="du">5h 25m, 1 stop in Madrid</div></div><span class="pr">€98</span><span class="view-btn">View</span></div>
+            </div>
+            <div class="view det" data-view="detail">
+              <div class="app-top">
+                <div class="app-logo"><i><svg><use href="#plane"/></svg></i>trips</div>
+                <div class="app-nav"><b>Flights</b><span>Stays</span><span>My trips</span><div class="avatar"></div></div>
+              </div>
+              <div class="crumb">Flights / PRG to LIS / TG 1305</div>
+              <h2 data-heading>Prague to Lisbon</h2>
+              <div class="when">Friday 14 March, Tagus Air</div>
+              <div class="leg">
+                <div class="ap"><b>07:15</b><span>Prague PRG</span></div>
+                <div class="line"><svg width="16" height="16"><use href="#plane"/></svg><small>3h 25m direct</small></div>
+                <div class="ap r"><b>10:40</b><span>Lisbon LIS</span></div>
+              </div>
+              <div class="fares">
+                <div class="fare sel"><div class="fn">Light</div><div class="fp">€129</div><div class="fx">Cabin bag included</div></div>
+                <div class="fare"><div class="fn">Classic</div><div class="fp">€159</div><div class="fx">Checked bag and seat choice</div></div>
+              </div>
+              <div class="cont"><span>Continue</span></div>
+            </div>
+            <div class="cursor" id="d-cursor"><svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M2 1.5 18 10l-7 1.6-3.3 7.4z" stroke="white" stroke-width="1.4" stroke-linejoin="round"/></svg><span class="tagc" id="d-tag">AI agent</span></div>
             <div class="replay-list" id="d-replay">
-              <div class="h">Replaying flow 1 · Search and open a product</div>
-              <div class="r" data-r="0"><span class="s">·</span>Fill search “kettle”</div>
-              <div class="r" data-r="1"><span class="s">·</span>Press Enter</div>
-              <div class="r" data-r="2"><span class="s">·</span>Click “Copper kettle”</div>
-              <div class="r" data-r="3"><span class="s">·</span>Heading is visible</div>
+              <div class="h">Replaying flow 1</div>
+              <div class="h2">Search a flight and open its fare</div>
+              <div class="r"><span class="s"></span>Fill “To” with Lis</div>
+              <div class="r"><span class="s"></span>Pick Lisbon (LIS)</div>
+              <div class="r"><span class="s"></span>Search flights</div>
+              <div class="r"><span class="s"></span>View flight 07:15</div>
+              <div class="r"><span class="s"></span>Heading is visible</div>
             </div>
           </div>
         </div>
@@ -629,14 +593,20 @@
           <div class="pane" data-dpane="spec"><pre class="code" id="d-code"></pre></div>
         </div>
       </div>
-      <div class="toast" id="d-toast"><b>✓</b> 1 verified Playwright test · runs without AI</div>
+      <div class="toast" id="d-toast"><b>✓</b> 1 verified Playwright test, runs without AI</div>
     </div>
   </div>
 </header>
 
 <div class="providers wrap reveal">
-  <div class="lbl">Bring the model you already use</div>
-  <div class="prov-row"><span>OpenAI</span><span>Anthropic</span><span>Gemini</span><span>Grok</span><span>Ollama<small>local</small></span></div>
+  <div class="lbl">Works with the model you already use</div>
+  <div class="prov">
+    <div class="pv"><span class="pv-ic" style="background: linear-gradient(135deg, oklch(0.62 0.12 170), oklch(0.5 0.1 190))">O</span><div><b>OpenAI</b><code>OPENAI_API_KEY</code></div></div>
+    <div class="pv"><span class="pv-ic" style="background: linear-gradient(135deg, oklch(0.72 0.12 50), oklch(0.6 0.13 35))">A</span><div><b>Anthropic</b><code>ANTHROPIC_API_KEY</code></div></div>
+    <div class="pv"><span class="pv-ic" style="background: linear-gradient(135deg, oklch(0.65 0.17 260), oklch(0.62 0.19 300))">G</span><div><b>Gemini</b><code>GEMINI_API_KEY</code></div></div>
+    <div class="pv"><span class="pv-ic" style="background: linear-gradient(135deg, oklch(0.42 0.01 285), oklch(0.28 0.01 285))">X</span><div><b>Grok</b><code>XAI_API_KEY</code></div></div>
+    <div class="pv"><span class="pv-ic" style="background: linear-gradient(135deg, oklch(0.88 0.01 285), oklch(0.72 0.01 285)); color: oklch(0.2 0.01 285)">L</span><div><b>Ollama</b><code>local, no key</code></div></div>
+  </div>
 </div>
 
 <section class="sec">
@@ -654,11 +624,11 @@
       </div>
     </div>
     <div class="funnel reveal" id="funnel">
-      <div class="funnel-head"><span>run · persona noah</span><span id="f-state">exploring…</span></div>
-      <div class="frow" data-res="ok"><span class="idx">01</span><div><div class="nm">Search and open a product</div><div class="why"></div></div><span class="st">found</span></div>
-      <div class="frow" data-res="ok"><span class="idx">02</span><div><div class="nm">Filter by price and sort</div><div class="why"></div></div><span class="st">found</span></div>
-      <div class="frow" data-res="no" data-why="expected result was not reproduced"><span class="idx">03</span><div><div class="nm">Apply a coupon at checkout</div><div class="why"></div></div><span class="st">found</span></div>
-      <div class="frow" data-res="ok"><span class="idx">04</span><div><div class="nm">Switch the store language</div><div class="why"></div></div><span class="st">found</span></div>
+      <div class="funnel-head"><span>persona noah on trips.example</span><span id="f-state">exploring</span></div>
+      <div class="frow" data-res="ok"><span class="idx">01</span><div><div class="nm">Search a flight and open its fare</div><div class="why"></div></div><span class="st">found</span></div>
+      <div class="frow" data-res="ok"><span class="idx">02</span><div><div class="nm">Filter by stops and sort by price</div><div class="why"></div></div><span class="st">found</span></div>
+      <div class="frow" data-res="no" data-why="replay failed: the safety guard blocked a write it needs"><span class="idx">03</span><div><div class="nm">Apply a promo code</div><div class="why"></div></div><span class="st">found</span></div>
+      <div class="frow" data-res="ok"><span class="idx">04</span><div><div class="nm">Switch the currency to CZK</div><div class="why"></div></div><span class="st">found</span></div>
       <div class="frow" data-res="no" data-why="not replayed: no action succeeded"><span class="idx">05</span><div><div class="nm">Browse the footer links</div><div class="why"></div></div><span class="st">found</span></div>
       <div class="funnel-foot">
         <div class="ff"><div class="v" data-count="found">0</div><div class="k">flows found</div></div>
@@ -716,12 +686,12 @@
       <div class="lane-head"><span>browser</span><span>your app</span></div>
       <div class="track" id="track">
         <div class="shield"></div><div class="shield-lbl">appwalk guard</div>
-        <div class="app-zone">your-app.example</div>
+        <div class="app-zone">trips.example</div>
       </div>
       <div class="legend">
         <span><i style="background: var(--green)"></i>read, passes</span>
         <span><i style="background: var(--red)"></i>write, blocked</span>
-        <span><i style="background: var(--muted)"></i>another site's write: stopped, not counted</span>
+        <span><i style="background: var(--muted)"></i>another site's write, stopped but not counted</span>
       </div>
     </div>
   </div>
@@ -742,34 +712,22 @@
         <button class="otab" type="button" data-otab="evidence">evidence.jsonl</button>
       </div>
       <div class="opanel on" data-opanel="report">
-        <p class="cap">One page per run: what was found, what replay confirmed, what a challenge persona broke, and what the safety guard stopped.</p>
-        <div class="rep">
-          <div class="rep-top"><div><b>shop.example</b><small>run · 3 personas · 2026-12-26</small></div><span class="stamp">3 verified tests generated</span></div>
-          <div class="rep-stats">
-            <div class="rs"><div class="v">5</div><div class="k">flows found</div></div>
-            <div class="rs g"><div class="v">3</div><div class="k">replay-confirmed</div></div>
-            <div class="rs g"><div class="v">3</div><div class="k">tests</div></div>
-            <div class="rs"><div class="v">1</div><div class="k">finding</div></div>
-            <div class="rs"><div class="v">2</div><div class="k">writes blocked</div></div>
-          </div>
-          <div class="rep-flows">
-            <div class="rf"><span>noah · Search and open a product</span><span class="t ok">confirmed</span></div>
-            <div class="rf"><span>noah · Filter by price and sort</span><span class="t ok">confirmed</span></div>
-            <div class="rf"><span>iris · Open another customer's order</span><span class="t fi">finding</span></div>
-            <div class="rf"><span>noah · Apply a coupon at checkout</span><span class="t no">not reproduced</span></div>
-          </div>
+        <div class="cap"><span>A real report from a sample run: two personas, one confirmed finding. Scroll it, switch its tabs, open a persona.</span><a href="sample-report.html" target="_blank" rel="noopener">Open full screen ↗</a></div>
+        <div class="rep-frame">
+          <div class="win-bar"><div class="dots"><i></i><i></i><i></i></div><div class="addr"><span>appwalk-output/2026-12-26T10-04-11-204Z-7f3a9c21/report.html</span></div></div>
+          <iframe src="sample-report.html" title="Sample appwalk report" loading="lazy"></iframe>
         </div>
       </div>
       <div class="opanel" data-opanel="spec">
-        <p class="cap">Generated only for replay-confirmed flows. Locators come from the accessibility tree, so the test reads like the page.</p>
+        <div class="cap"><span>Generated only for replay-confirmed flows. Locators come from the accessibility tree, so the test reads like the page.</span></div>
         <pre id="o-spec"></pre>
       </div>
       <div class="opanel" data-opanel="json">
-        <p class="cap">The same data as the HTML report, for CI and your own tooling. The exit code says whether anything needs a look.</p>
+        <div class="cap"><span>The same data as the HTML report, for CI and your own tooling. The exit code says whether anything needs a look.</span></div>
         <pre id="o-json"></pre>
       </div>
       <div class="opanel" data-opanel="evidence">
-        <p class="cap">One line per step: what the agent did, what the page answered, every request and console message, with secrets redacted.</p>
+        <div class="cap"><span>One line per step: what the agent did, what the page answered, every request and console message, with secrets redacted.</span></div>
         <pre id="o-ev"></pre>
       </div>
     </div>
@@ -798,14 +756,14 @@
 
 <footer>
   <div class="wrap foot">
-    <a class="logo" href="#"><span class="logo-mark"></span>appwalk</a>
+    <a class="logo" href="#" aria-label="appwalk home"><svg><use href="#mark"/></svg>appwalk</a>
     <div class="foot-links">
       <a href="https://github.com/kubstack/appwalk" target="_blank" rel="noopener">GitHub</a>
       <a href="https://www.npmjs.com/package/@kubstack/appwalk" target="_blank" rel="noopener">npm</a>
       <a href="https://github.com/kubstack/appwalk/tree/main/docs" target="_blank" rel="noopener">Docs</a>
       <a href="https://github.com/kubstack/appwalk/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Changelog</a>
     </div>
-    <span>MIT licensed · built by Jakub Mareš</span>
+    <div class="foot-meta"><span>MIT licensed</span><span>Built by Jakub Mareš</span></div>
   </div>
 </footer>
 
@@ -819,27 +777,30 @@
   function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
 
   /* Syntax highlighting for the TypeScript and JSON samples. */
-  var KW = /\b(import|from|async|await|const|true|false|null)\b/g;
-  var FN = /\b(test|expect|getByRole|goto|fill|press|click|toBeVisible|dismissConsentBanner)\b(?=\()/g;
+  var KW = /\b(import|from|async|await|new|true|false|null)\b/g;
+  var FN = /\b(test|expect|getByRole|goto|fill|click|toBeVisible|toHaveURL|RegExp|dismissConsentBanner)\b(?=\()/g;
   function hl(line) {
-    if (/^\s*\/\//.test(line)) return '<span class="t-c">' + esc(line) + '</span>';
     return line.split(/('(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*")/).map(function (part, i) {
       if (i % 2) return '<span class="t-s">' + esc(part) + '</span>';
       return esc(part).replace(KW, '<span class="t-k">$1</span>').replace(FN, '<span class="t-f">$1</span>');
     }).join('');
   }
 
+  // What appwalk generates for the demo flow, as its code generator writes it.
   var SPEC = [
     "import { test, expect } from 'playwright/test';",
+    "",
     "import { dismissConsentBanner } from './consent.js';",
     "",
-    "test('Search and open a product', async ({ page }) => {",
-    "  await page.goto('https://shop.example');",
+    "test('Search a flight and open its fare', async ({ page }) => {",
+    "  await page.goto('https://trips.example');",
     "  await dismissConsentBanner(page);",
-    "  await page.getByRole('searchbox', { name: 'Search products', exact: true }).fill('kettle');",
-    "  await page.getByRole('searchbox', { name: 'Search products', exact: true }).press('Enter');",
-    "  await page.getByRole('link', { name: 'Copper kettle', exact: true }).click();",
-    "  await expect(page.getByRole('heading', { name: 'Copper kettle', exact: true })).toBeVisible();",
+    "  await page.getByRole('combobox', { name: 'To', exact: true }).fill('Lis');",
+    "  await page.getByRole('option', { name: 'Lisbon, Portugal (LIS)', exact: true }).click();",
+    "  await page.getByRole('button', { name: 'Search flights', exact: true }).click();",
+    "  await page.getByRole('link', { name: 'View flight 07:15', exact: true }).click();",
+    "  await expect(page.getByRole('heading', { name: 'Prague to Lisbon', exact: true })).toBeVisible();",
+    "  await expect(page).toHaveURL(new RegExp('^https://trips\\\\.example/flights/tp\\\\d+(?:[.,:]\\\\d+)*(?:[?#]|$)'));",
     "});"
   ];
 
@@ -847,7 +808,6 @@
   var nav = $('#nav');
   function onScroll() { nav.classList.toggle('scrolled', window.scrollY > 8); }
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
-
   fetch('https://registry.npmjs.org/@kubstack/appwalk/latest').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
     if (d && d.version) $('#npm-version').textContent = 'v' + d.version;
   }).catch(function () {});
@@ -860,8 +820,7 @@
   /* Copy buttons */
   $$('[data-copy]').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      var src = btn.parentElement.querySelector('[data-copy-src]');
-      var text = src.textContent;
+      var text = btn.parentElement.querySelector('[data-copy-src]').textContent;
       var done = function () { btn.textContent = 'Copied'; btn.classList.add('done'); setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 1600); };
       if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () {}); else done();
     });
@@ -873,22 +832,18 @@
   }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
   $$('.reveal').forEach(function (el) { io.observe(el); });
 
-  /* Runs `fn` only while `el` is on screen; returns a promise-based gate. */
+  /* A wait that pauses while `el` is off screen or the tab is hidden. */
   function visibilityGate(el) {
     var visible = false, waiters = [];
     new IntersectionObserver(function (entries) {
       visible = entries[0].isIntersecting && !document.hidden;
-      if (visible) { waiters.splice(0).forEach(function (w) { w(); }); }
+      if (visible) waiters.splice(0).forEach(function (w) { w(); });
     }, { threshold: 0.15 }).observe(el);
     document.addEventListener('visibilitychange', function () { if (document.hidden) visible = false; });
     return {
       wait: function (ms) {
-        return sleep(ms).then(function () {
-          if (visible) return;
-          return new Promise(function (r) { waiters.push(r); });
-        });
-      },
-      isVisible: function () { return visible; }
+        return sleep(ms).then(function () { if (!visible) return new Promise(function (r) { waiters.push(r); }); });
+      }
     };
   }
 
@@ -897,20 +852,19 @@
     var stageWrap = $('.stage-wrap');
     var bv = $('#d-bv'), cursor = $('#d-cursor'), tag = $('#d-tag'), term = $('#d-term'), code = $('#d-code');
     var url = $('#d-url'), badge = $('#d-badge'), replay = $('#d-replay'), toast = $('#d-toast');
-    var search = $('[data-search]'), typed = search.querySelector('.typed'), ph = search.querySelector('.ph');
-    var heading = $('[data-target="heading"]'), result = $('[data-target="result"]');
+    var to = $('[data-to]'), typed = to.querySelector('.typed'), ph = to.querySelector('.ph'), ac = $('[data-ac]'), opt = $('[data-opt]');
+    var go = $('[data-go]'), flight = $('[data-flight]'), viewBtn = flight.querySelector('.view-btn'), heading = $('[data-heading]');
     var tabs = $$('[data-dtab]'), panes = $$('[data-dpane]'), specTab = $('[data-dtab="spec"]');
-    var phases = $$('.phase');
+    var phases = $$('.phase'), rows = $$('.r', replay);
     var gate = visibilityGate(stageWrap);
-    var MAX = 14;
+    var MAX = 15;
+    var wait = function (ms) { return gate.wait(ms); };
 
-    function wait(ms) { return gate.wait(ms); }
     function showTab(name) {
       tabs.forEach(function (t) { t.classList.toggle('on', t.dataset.dtab === name); });
       panes.forEach(function (p) { p.classList.toggle('on', p.dataset.dpane === name); });
     }
     tabs.forEach(function (t) { t.addEventListener('click', function () { showTab(t.dataset.dtab); }); });
-
     function view(name) { $$('.view', bv).forEach(function (v) { v.classList.toggle('on', v.dataset.view === name); }); }
     function line(text, cls) {
       var d = document.createElement('div');
@@ -923,115 +877,107 @@
       while (term.children.length > MAX) term.removeChild(term.firstChild);
     }
     function setPhase(name, progress) {
-      var order = ['explore', 'replay', 'generate'];
-      var at = order.indexOf(name);
+      var at = ['explore', 'replay', 'generate'].indexOf(name);
       phases.forEach(function (p, i) {
-        p.classList.toggle('on', i === at);
-        p.classList.toggle('done', i < at);
-        var bar = p.querySelector('.bar');
-        bar.style.width = i < at ? '100%' : i === at ? (progress || 0) + '%' : '0';
+        p.classList.toggle('on', i === at); p.classList.toggle('done', i < at);
+        p.querySelector('.bar').style.width = i < at ? '100%' : i === at ? (progress || 0) + '%' : '0';
       });
     }
     function point(el, dx, dy) {
       var a = bv.getBoundingClientRect(), b = el.getBoundingClientRect();
-      var x = b.left - a.left + (dx == null ? b.width / 2 : dx);
-      var y = b.top - a.top + (dy == null ? b.height / 2 : dy);
-      return { x: x, y: y };
+      return { x: b.left - a.left + (dx == null ? b.width / 2 : dx), y: b.top - a.top + (dy == null ? b.height / 2 : dy) };
     }
-    function moveTo(el, dx, dy) {
-      var p = point(el, dx, dy);
-      cursor.style.transform = 'translate(' + p.x + 'px,' + p.y + 'px)';
-      return p;
-    }
+    function moveTo(el, dx, dy) { var p = point(el, dx, dy); cursor.style.transform = 'translate(' + p.x + 'px,' + p.y + 'px)'; return p; }
     function ripple(p, green) {
       var r = document.createElement('span');
       r.className = 'ripple' + (green ? ' g' : '');
       r.style.left = (p.x + 3) + 'px'; r.style.top = (p.y + 3) + 'px';
       bv.appendChild(r); setTimeout(function () { r.remove(); }, 700);
     }
-    function keyPop(p, label) {
-      var k = document.createElement('span');
-      k.className = 'key'; k.textContent = label;
-      k.style.left = (p.x + 24) + 'px'; k.style.top = (p.y - 30) + 'px';
-      bv.appendChild(k); setTimeout(function () { k.remove(); }, 950);
+    function setTo(text, focus, done) {
+      typed.textContent = done ? 'Lisbon (LIS)' : text;
+      ph.style.display = text || done ? 'none' : '';
+      to.classList.toggle('focus', !!focus);
     }
-    function setSearch(text, focus) {
-      typed.textContent = text; ph.style.display = text ? 'none' : '';
-      search.classList.toggle('focus', !!focus);
-    }
-    function renderSpec(n) {
-      code.innerHTML = SPEC.slice(0, n).map(function (l) { return '<span class="ln">' + (hl(l) || ' ') + '</span>'; }).join('');
-    }
+    function tick(i) { rows[i].classList.add('ok'); rows[i].querySelector('.s').textContent = '✓'; setPhase('replay', (i + 1) * 20); }
+    function renderSpec(n) { code.innerHTML = SPEC.slice(0, n).map(function (l) { return '<span class="ln">' + (hl(l) || ' ') + '</span>'; }).join(''); }
     function reset() {
-      view('home'); setSearch('', false); heading.classList.remove('verify');
-      url.textContent = 'shop.example/'; badge.classList.remove('on'); replay.classList.remove('on');
-      $$('.r', replay).forEach(function (r) { r.classList.remove('ok'); r.querySelector('.s').textContent = '·'; });
-      cursor.classList.remove('ghost', 'fast'); tag.textContent = 'AI · noah';
+      view('home'); setTo('', false); ac.classList.remove('on'); opt.classList.remove('hl'); heading.classList.remove('verify');
+      url.textContent = 'trips.example/'; badge.classList.remove('on'); replay.classList.remove('on');
+      rows.forEach(function (r) { r.classList.remove('ok'); r.querySelector('.s').textContent = ''; });
+      cursor.classList.remove('ghost', 'fast'); tag.textContent = 'AI agent';
       cursor.style.transition = 'none';
-      cursor.style.transform = 'translate(' + (bv.clientWidth * 0.62) + 'px,' + (bv.clientHeight * 0.7) + 'px)';
+      cursor.style.transform = 'translate(' + (bv.clientWidth * 0.7) + 'px,' + (bv.clientHeight * 0.78) + 'px)';
       void cursor.offsetWidth; cursor.style.transition = '';
       term.innerHTML = ''; code.innerHTML = ''; specTab.classList.remove('ready'); showTab('term');
       toast.classList.remove('on'); setPhase('explore', 0);
     }
+    var URLS = { results: 'trips.example/search?from=PRG&to=LIS&date=2027-03-14', detail: 'trips.example/flights/tp1305' };
+    var ACTIONS = [
+      'Fill role=combobox[name="To"]',
+      'Click role=option[name="Lisbon, Portugal (LIS)"]',
+      'Click role=button[name="Search flights"]',
+      'Click role=link[name="View flight 07:15"]',
+      'Verify expectation role=heading[name="Prague to Lisbon"]'
+    ];
+    function act(i) { line('[noah] Action  ' + (i + 1) + '/25: ' + ACTIONS[i]); }
 
     function finalState() {
-      view('product'); setSearch('kettle', false); heading.classList.add('verify'); url.textContent = 'shop.example/products/copper-kettle';
-      ['[noah] Action  1/25: Fill role=searchbox[name="Search products"]', '[noah] Action  2/25: Press key role=searchbox[name="Search products"]',
-       '[noah] Action  3/25: Click role=link[name="Copper kettle"]', '[noah] Action  4/25: Verify expectation role=heading[name="Copper kettle"]'].forEach(function (l) { line(l); });
-      line('[noah] Flow 1 discovered: Search and open a product', 'acc');
+      view('detail'); setTo('', false, true); heading.classList.add('verify'); url.textContent = URLS.detail;
+      ACTIONS.forEach(function (_, i) { act(i); });
+      line('[noah] Flow 1 discovered: Search a flight and open its fare', 'acc');
       line('[noah] Flow 1 replay confirmed', 'ok');
-      renderSpec(SPEC.length); specTab.classList.add('ready'); setPhase('generate', 100);
+      renderSpec(SPEC.length); specTab.classList.add('ready');
       phases.forEach(function (p) { p.classList.add('done'); p.querySelector('.bar').style.width = '100%'; });
-      moveTo(heading, 40, 30);
+      moveTo(heading, heading.offsetWidth + 14, 16);
     }
 
     async function once() {
       reset();
       await wait(600);
-      line('npx @kubstack/appwalk run https://shop.example --provider openai --model <model> --persona noah', 'cmdl');
+      line('npx @kubstack/appwalk run https://trips.example --provider openai --model <model> --persona noah', 'cmdl');
       await wait(500); line('[noah] Launching browser', 'dim');
       await wait(350); line('[noah] Exploring application', 'dim');
-      await wait(350); line('[noah] Exploring flow 1', 'dim'); setPhase('explore', 10);
+      await wait(350); line('[noah] Exploring flow 1', 'dim'); setPhase('explore', 8);
 
-      var p = moveTo(search, 70); await wait(800); ripple(p); setSearch('', true);
-      line('[noah] Action  1/25: Fill role=searchbox[name="Search products"]');
-      var word = 'kettle';
-      for (var i = 1; i <= word.length; i++) { setSearch(word.slice(0, i), true); await wait(95); }
-      setPhase('explore', 35);
-      await wait(350);
-      line('[noah] Action  2/25: Press key role=searchbox[name="Search products"]'); keyPop(p, '↵ Enter');
-      await wait(450); view('results'); url.textContent = 'shop.example/search?q=kettle'; setPhase('explore', 55);
+      var p = moveTo(to, 60); await wait(800); ripple(p); setTo('', true); act(0);
+      var word = 'Lis';
+      for (var i = 1; i <= word.length; i++) { setTo(word.slice(0, i), true); await wait(140); }
+      await wait(200); ac.classList.add('on'); setPhase('explore', 25);
 
-      await wait(500); p = moveTo(result, null, 60); await wait(800); ripple(p);
-      line('[noah] Action  3/25: Click role=link[name="Copper kettle"]');
-      await wait(300); view('product'); url.textContent = 'shop.example/products/copper-kettle'; setPhase('explore', 75);
+      await wait(500); p = moveTo(opt, 90); await wait(750); opt.classList.add('hl'); ripple(p); act(1);
+      await wait(250); ac.classList.remove('on'); setTo('', false, true); setPhase('explore', 42);
 
-      await wait(600); p = moveTo(heading, heading.offsetWidth + 14, 16); await wait(800);
-      heading.classList.add('verify');
-      line('[noah] Action  4/25: Verify expectation role=heading[name="Copper kettle"]');
+      await wait(450); p = moveTo(go); await wait(800); ripple(p); act(2);
+      await wait(350); view('results'); url.textContent = URLS.results; setPhase('explore', 60);
+
+      await wait(650); p = moveTo(viewBtn); await wait(800); ripple(p); act(3);
+      await wait(300); view('detail'); url.textContent = URLS.detail; setPhase('explore', 78);
+
+      await wait(650); moveTo(heading, heading.offsetWidth + 14, 16); await wait(800);
+      heading.classList.add('verify'); act(4);
       await wait(550); line('[noah]   met: the heading is visible', 'ok');
-      await wait(450); line('[noah] Flow 1 discovered: Search and open a product', 'acc');
+      await wait(450); line('[noah] Flow 1 discovered: Search a flight and open its fare', 'acc');
       await wait(300); line('[noah] Exploration completed: 1 flow(s) found', 'dim'); setPhase('explore', 100);
 
       await wait(900);
       setPhase('replay', 0);
       line('[noah] Verifying 1 of 1 discovered flow(s) by replay in a clean session', 'dim');
-      view('home'); setSearch('', false); heading.classList.remove('verify'); url.textContent = 'shop.example/';
+      view('home'); setTo('', false); opt.classList.remove('hl'); heading.classList.remove('verify'); url.textContent = 'trips.example/';
       badge.classList.add('on'); replay.classList.add('on'); cursor.classList.add('ghost', 'fast'); tag.textContent = 'replay';
-      var rows = $$('.r', replay);
-      function tick(i) { rows[i].classList.add('ok'); rows[i].querySelector('.s').textContent = '✓'; setPhase('replay', (i + 1) * 25); }
       await wait(700);
-      p = moveTo(search, 70); await wait(420); ripple(p, true); setSearch('kettle', true); tick(0);
-      await wait(380); keyPop(p, '↵ Enter'); view('results'); url.textContent = 'shop.example/search?q=kettle'; tick(1);
-      await wait(450); p = moveTo(result, null, 60); await wait(420); ripple(p, true); view('product'); url.textContent = 'shop.example/products/copper-kettle'; tick(2);
-      await wait(450); moveTo(heading, heading.offsetWidth + 14, 16); await wait(420); heading.classList.add('verify'); tick(3);
+      p = moveTo(to, 60); await wait(420); ripple(p, true); setTo('Lis', true); ac.classList.add('on'); tick(0);
+      await wait(380); p = moveTo(opt, 90); await wait(420); ripple(p, true); ac.classList.remove('on'); setTo('', false, true); tick(1);
+      await wait(380); p = moveTo(go); await wait(420); ripple(p, true); view('results'); url.textContent = URLS.results; tick(2);
+      await wait(450); p = moveTo(viewBtn); await wait(420); ripple(p, true); view('detail'); url.textContent = URLS.detail; tick(3);
+      await wait(450); moveTo(heading, heading.offsetWidth + 14, 16); await wait(420); heading.classList.add('verify'); tick(4);
       await wait(350); line('[noah] Flow 1 replay confirmed', 'ok');
 
       await wait(900);
       setPhase('generate', 0); replay.classList.remove('on');
       line('Generating test suite', 'dim');
       await wait(500); showTab('spec');
-      for (var n = 1; n <= SPEC.length; n++) { renderSpec(n); setPhase('generate', Math.round(n / SPEC.length * 100)); await wait(n < 4 ? 120 : 260); }
+      for (var n = 1; n <= SPEC.length; n++) { renderSpec(n); setPhase('generate', Math.round(n / SPEC.length * 100)); await wait(n < 5 ? 110 : 240); }
       specTab.classList.add('ready');
       await wait(300); toast.classList.add('on');
       await wait(4800);
@@ -1039,77 +985,74 @@
 
     if (reduced) { reset(); finalState(); return; }
     (async function loop() {
-      // Wait until fonts settle so the cursor targets are measured on the final layout.
+      // Measure cursor targets on the final layout, after the web fonts have loaded.
       if (document.fonts && document.fonts.ready) { try { await document.fonts.ready; } catch (e) {} }
       for (;;) { await once(); }
     })();
-    window.addEventListener('resize', function () { cursor.style.transition = 'none'; });
   })();
 
   /* ============ Trust funnel ============ */
   (function funnel() {
     var box = $('#funnel'), rows = $$('.frow', box), state = $('#f-state');
     var counts = {}; $$('[data-count]', box).forEach(function (c) { counts[c.dataset.count] = c; });
-    var started = false;
-    function finish() {
-      rows.forEach(function (r) {
-        r.classList.add('shown');
-        var st = r.querySelector('.st');
-        if (r.dataset.res === 'ok') { st.className = 'st ok'; st.textContent = 'replay confirmed'; }
-        else { st.className = 'st no'; st.textContent = 'dropped'; r.classList.add('dropped'); r.querySelector('.why').textContent = r.dataset.why; }
-      });
+    function resolve(r) {
+      var st = r.querySelector('.st');
+      if (r.dataset.res === 'ok') { st.className = 'st ok'; st.textContent = 'replay confirmed'; return true; }
+      st.className = 'st no'; st.textContent = 'dropped'; r.classList.add('dropped'); r.querySelector('.why').textContent = r.dataset.why; return false;
+    }
+    if (reduced) {
+      rows.forEach(function (r) { r.classList.add('shown'); resolve(r); });
       counts.found.textContent = '5'; counts.ok.textContent = '3'; counts.tests.textContent = '3'; state.textContent = 'done';
+      return;
     }
     async function play() {
       for (var i = 0; i < rows.length; i++) { rows[i].classList.add('shown'); counts.found.textContent = String(i + 1); await sleep(260); }
-      state.textContent = 'replaying in a clean session…';
+      state.textContent = 'replaying in a clean session';
       await sleep(400);
       var ok = 0;
       for (var j = 0; j < rows.length; j++) {
-        var r = rows[j], st = r.querySelector('.st');
+        var st = rows[j].querySelector('.st');
         st.className = 'st spin'; st.textContent = 'replaying';
         await sleep(650);
-        if (r.dataset.res === 'ok') { st.className = 'st ok'; st.textContent = 'replay confirmed'; ok++; counts.ok.textContent = String(ok); }
-        else { st.className = 'st no'; st.textContent = 'dropped'; r.classList.add('dropped'); r.querySelector('.why').textContent = r.dataset.why; }
+        if (resolve(rows[j])) { ok++; counts.ok.textContent = String(ok); }
       }
       await sleep(400);
-      state.textContent = 'writing tests…';
+      state.textContent = 'writing tests';
       for (var t = 1; t <= ok; t++) { counts.tests.textContent = String(t); await sleep(220); }
       state.textContent = 'done';
     }
-    if (reduced) { finish(); return; }
     new IntersectionObserver(function (entries, obs) {
-      if (entries[0].isIntersecting && !started) { started = true; obs.disconnect(); play(); }
+      if (entries[0].isIntersecting) { obs.disconnect(); play(); }
     }, { threshold: 0.45 }).observe(box);
   })();
 
   /* ============ Personas ============ */
   (function personas() {
     var P = [
-      ['noah', 'The Newcomer', 'journey', 'Everyday users', 'A first-time visitor taking the most direct, obvious path to a goal.', ['Click role=link[name="Kitchen"]', 'Click role=link[name="Copper kettle"]', 'Verify expectation role=heading[name="Copper kettle"] is visible']],
-      ['wade', 'The Wanderer', 'journey', 'Everyday users', 'Clicks around, backtracks and takes detours, but still completes the flow.', ['Click role=link[name="About"]', 'Go back', 'Click role=link[name="Copper kettle"]']],
-      ['rosa', 'The Regular', 'journey', 'Everyday users', 'A returning user who checks history, drafts and saved state.', ['Click role=link[name="Orders"]', 'Click role=link[name="Order #1042"]', 'Verify expectation text="Delivered"']],
-      ['mia', 'The Mobile Baseline', 'journey', 'Everyday users', 'Runs on a real phone profile and sweeps flows for layout and reachability.', ['Click role=button[name="Menu"]', 'Click role=link[name="Cart"]', 'Verify expectation role=button[name="Checkout"] is visible']],
-      ['kai', 'The Keyboard-only', 'journey', 'Everyday users', 'Completes a flow with the keyboard alone. The click tools are taken away.', ['Press key Tab', 'Press key Enter', 'Verify expectation role=dialog[name="Cart"] is visible']],
+      ['noah', 'The Newcomer', 'journey', 'Everyday users', 'A first-time visitor taking the most direct, obvious path to a goal.', ['Fill role=combobox[name="To"] with "Lis"', 'Click role=button[name="Search flights"]', 'Verify expectation role=heading[name="Prague to Lisbon"] is visible']],
+      ['wade', 'The Wanderer', 'journey', 'Everyday users', 'Clicks around, backtracks and takes detours, but still completes the flow.', ['Click role=link[name="Stays"]', 'Go back', 'Click role=link[name="View flight 07:15"]']],
+      ['rosa', 'The Regular', 'journey', 'Everyday users', 'A returning user who checks history, drafts and saved state.', ['Click role=link[name="My trips"]', 'Click role=link[name="Lisbon, March"]', 'Verify expectation text="Confirmed"']],
+      ['mia', 'The Mobile Baseline', 'journey', 'Everyday users', 'Runs on a real phone profile and sweeps flows for layout and reachability.', ['Click role=button[name="Menu"]', 'Click role=link[name="Flights"]', 'Verify expectation role=button[name="Search flights"] is visible']],
+      ['kai', 'The Keyboard-only', 'journey', 'Everyday users', 'Completes a flow with the keyboard alone. The click tools are taken away.', ['Press key Tab', 'Press key Enter', 'Verify expectation role=listbox[name="To"] is visible']],
       ['hana', 'The Hoverless', 'journey', 'Everyday users', 'Checks that content shown on hover can be reached without hovering.', ['Press key Tab onto role=button[name="Account"]', 'Press key Enter', 'Verify expectation role=menu is visible']],
       ['priya', 'The Polyglot', 'journey', 'Everyday users', 'Enters non-Latin scripts, right-to-left text and locale formats.', ['Fill role=textbox[name="Name"] with "Zoë Ångström 李雷"', 'Fill role=textbox[name="City"] with "القاهرة"', 'Verify expectation text="Zoë Ångström 李雷"']],
       ['blake', 'The Backtracker', 'journey', 'Stateful flows', 'Goes back, forward and reloads mid-flow, then checks what survived.', ['Fill role=textbox[name="Street"]', 'Reload', 'Verify expectation role=textbox[name="Street"] kept its value']],
-      ['tara', 'The Tweaker', 'journey', 'Stateful flows', 'Changes an earlier choice and checks that everything downstream updates.', ['Select role=combobox[name="Delivery"] "Express"', 'Go back and change the size to "L"', 'Verify expectation text="Total €97"']],
-      ['eli', 'The Expirer', 'journey', 'Stateful flows', 'Clears cookies mid-flow to simulate an expired session.', ['Clear cookie session', 'Click role=button[name="Checkout"]', 'Verify expectation the URL is /login']],
-      ['casey', 'The Canceller', 'journey', 'Stateful flows', 'Cancels, deletes or unsubscribes, then verifies it really took effect.', ['Click role=button[name="Remove"]', 'Reload', 'Verify expectation role=listitem count is 0']],
-      ['max', 'The Maximalist', 'journey', 'Scale & perf', 'Pushes long text and large data sets, looking for broken layout.', ['Fill role=textbox[name="Review"] with 5,000 characters', 'Click role=button[name="Preview"]', 'Verify expectation role=button[name="Submit"] is visible']],
+      ['tara', 'The Tweaker', 'journey', 'Stateful flows', 'Changes an earlier choice and checks that everything downstream updates.', ['Select role=combobox[name="Plan"] "Yearly"', 'Go back and change seats to 3', 'Verify expectation text="Total €297"']],
+      ['eli', 'The Expirer', 'journey', 'Stateful flows', 'Clears cookies mid-flow to simulate an expired session.', ['Clear cookie session', 'Click role=link[name="Settings"]', 'Verify expectation the URL is /login']],
+      ['casey', 'The Canceller', 'journey', 'Stateful flows', 'Cancels, deletes or unsubscribes, then verifies it really took effect.', ['Click role=button[name="Unsubscribe"]', 'Reload', 'Verify expectation text="You are unsubscribed"']],
+      ['max', 'The Maximalist', 'journey', 'Scale & perf', 'Pushes long text and large data sets, looking for broken layout.', ['Fill role=textbox[name="Comment"] with 5,000 characters', 'Click role=button[name="Preview"]', 'Verify expectation role=button[name="Post"] is visible']],
       ['lena', 'The Laggard', 'journey', 'Scale & perf', 'Adds network latency and checks for duplicate submissions.', ['Simulate latency 3 s on /api/cart', 'Click role=button[name="Add to cart"] twice', 'Verify expectation text="1 item"']],
-      ['ezra', 'The Exporter', 'journey', 'Scale & perf', 'Triggers a real export and confirms a real, non-empty file was produced.', ['Click role=link[name="Account"]', 'Download role=link[name="Export orders (CSV)"]', 'orders.csv saved, 2.4 KB']],
-      ['freddie', 'The Form Breaker', 'challenge', 'Data integrity', 'Submits invalid or hostile values and records what got through.', ['Fill role=textbox[name="Email"] with "not-an-email"', 'Fill role=spinbutton[name="Quantity"] with "-3"', 'Verify expectation role=alert is visible']],
-      ['dana', 'The Duplicator', 'challenge', 'Data integrity', 'Creates the same thing twice and checks for duplicate detection.', ['Fill role=textbox[name="Label"] with "Home"', 'Click role=button[name="Save address"] again', 'Verify expectation text="Already saved"']],
+      ['ezra', 'The Exporter', 'journey', 'Scale & perf', 'Triggers a real export and confirms a real, non-empty file was produced.', ['Click role=link[name="Invoices"]', 'Download role=link[name="Export as CSV"]', 'invoices.csv saved, 2.4 KB']],
+      ['freddie', 'The Form Breaker', 'challenge', 'Data integrity', 'Submits invalid or hostile values and records what got through.', ['Fill role=textbox[name="Email"] with "not-an-email"', 'Fill role=spinbutton[name="Guests"] with "-3"', 'Verify expectation role=alert is visible']],
+      ['dana', 'The Duplicator', 'challenge', 'Data integrity', 'Creates the same thing twice and checks for duplicate detection.', ['Fill role=textbox[name="Project name"] with "Launch"', 'Click role=button[name="Create"] again', 'Verify expectation text="Name already used"']],
       ['uma', 'The Uploader', 'challenge', 'Data integrity', 'Uploads wrong-type, empty or oversized files.', ['Upload file empty.png (0 B)', 'Upload file huge.png (30 MB)', 'Verify expectation role=alert is visible']],
-      ['owen', 'The Outsider', 'challenge', 'Access control', 'Never signs in and tries to reach protected pages directly.', ['Navigate https://shop.example/account', 'Verify expectation the URL is /login', 'Navigate https://shop.example/orders']],
-      ['iris', 'The ID Swapper', 'challenge', 'Access control', 'Tries a neighboring resource ID or an unlinked admin URL.', ['Navigate https://shop.example/orders/1042', 'Navigate https://shop.example/orders/1043', 'Verify expectation text="Access denied"']],
-      ['gail', 'The Gatecrasher', 'challenge', 'Access control', 'Tries to reach a plan-gated or quota-limited feature directly.', ['Navigate https://shop.example/reports/export', 'Verify expectation text="Upgrade to Pro"', 'API request GET /api/reports/export']],
-      ['riley', 'The Rusher', 'challenge', 'Concurrency', 'Fires the same action rapidly and checks for duplicate submission.', ['Repeat action Click role=button[name="Apply coupon"] ×10', 'Verify expectation text="Coupon applied" count is 1']],
-      ['talia', 'The Two-Tabber', 'challenge', 'Concurrency', 'Edits the same record from two open tabs at once.', ['Open tab https://shop.example/profile', 'Fill role=textbox[name="Name"] in both tabs', 'Verify expectation text="Changed in another tab"']],
-      ['della', 'The Decliner', 'challenge', 'Concurrency', 'Backs out at the last moment and checks nothing was committed.', ['Click role=button[name="Delete address"]', 'Handle dialog: dismiss', 'Verify expectation text="Home" is visible']],
-      ['gabe', 'The Glitch', 'challenge', 'Resilience', 'Injects a network failure and checks the app recovers cleanly.', ['Simulate failure 503 on /api/cart', 'Click role=button[name="Add to cart"]', 'Verify expectation role=button[name="Try again"] is visible']]
+      ['owen', 'The Outsider', 'challenge', 'Access control', 'Never signs in and tries to reach protected pages directly.', ['Navigate https://app.example/account', 'Verify expectation the URL is /login', 'Navigate https://app.example/billing']],
+      ['iris', 'The ID Swapper', 'challenge', 'Access control', 'Tries a neighboring resource ID or an unlinked admin URL.', ['Navigate https://trips.example/bookings/B-2041', 'Navigate https://trips.example/bookings/B-2042', 'Verify expectation text="Access denied"']],
+      ['gail', 'The Gatecrasher', 'challenge', 'Access control', 'Tries to reach a plan-gated or quota-limited feature directly.', ['Navigate https://app.example/reports/export', 'Verify expectation text="Upgrade to Pro"', 'API request GET /api/reports/export']],
+      ['riley', 'The Rusher', 'challenge', 'Concurrency', 'Fires the same action rapidly and checks for duplicate submission.', ['Repeat action Click role=button[name="Apply coupon"] 10 times', 'Verify expectation text="Coupon applied" count is 1']],
+      ['talia', 'The Two-Tabber', 'challenge', 'Concurrency', 'Edits the same record from two open tabs at once.', ['Open tab https://app.example/profile', 'Fill role=textbox[name="Name"] in both tabs', 'Verify expectation text="Changed in another tab"']],
+      ['della', 'The Decliner', 'challenge', 'Concurrency', 'Backs out at the last moment and checks nothing was committed.', ['Click role=button[name="Delete workspace"]', 'Handle dialog: dismiss', 'Verify expectation text="Workspace" is visible']],
+      ['gabe', 'The Glitch', 'challenge', 'Resilience', 'Injects a network failure and checks the app recovers cleanly.', ['Simulate failure 503 on /api/search', 'Click role=button[name="Search flights"]', 'Verify expectation role=button[name="Try again"] is visible']]
     ];
     var grid = $('#pgrid'), termEl = $('#pd-term');
     var token = 0;
@@ -1124,7 +1067,7 @@
       var kind = $('#pd-kind'); kind.textContent = p[2]; kind.className = 'kind ' + p[2];
       $('#pd-nick').textContent = p[1];
       $('#pd-desc').textContent = p[4];
-      var lines = ['$ appwalk run … --persona ' + p[0]].concat(p[5].map(function (s, k) { return '[' + p[0] + '] Action ' + (k + 1) + '/20: ' + s; }));
+      var lines = ['$ appwalk run --persona ' + p[0]].concat(p[5].map(function (s, k) { return '[' + p[0] + '] Action ' + (k + 1) + '/20: ' + s; }));
       lines.push(p[2] === 'journey' ? '→ replayed and confirmed, written as a test' : '→ what got through is replayed and reported as a finding');
       termEl.innerHTML = '';
       function add(text, k) {
@@ -1153,9 +1096,8 @@
       });
     });
     show(0, false);
-    var started = false;
     new IntersectionObserver(function (entries, obs) {
-      if (entries[0].isIntersecting && !started) { started = true; obs.disconnect(); show(0, true); }
+      if (entries[0].isIntersecting) { obs.disconnect(); show(0, true); }
     }, { threshold: 0.4 }).observe($('#pdetail'));
   })();
 
@@ -1164,38 +1106,39 @@
     var track = $('#track');
     var gate = visibilityGate(track);
     var R = [
-      ['GET', '/products', 'pass'], ['POST', '/api/orders', 'block'], ['QUERY', '/api/search', 'pass'], ['HEAD', '/health', 'pass'],
-      ['DELETE', '/api/account', 'block'], ['POST', 'analytics.example/collect', 'quiet'], ['GET', '/products/copper-kettle', 'pass'],
-      ['PUT', '/api/profile', 'block'], ['OPTIONS', '/api/cart', 'pass'], ['PATCH', '/api/cart/items/7', 'block'], ['GET', '/api/reviews?page=2', 'pass']
+      ['GET', '/flights', 'pass'], ['POST', '/api/bookings', 'block'], ['QUERY', '/api/search', 'pass'], ['HEAD', '/health', 'pass'],
+      ['DELETE', '/api/account', 'block'], ['POST', 'analytics.example/collect', 'quiet'], ['GET', '/flights/tp1305', 'pass'],
+      ['PUT', '/api/profile', 'block'], ['OPTIONS', '/api/search', 'pass'], ['PATCH', '/api/bookings/B-2041', 'block'], ['GET', '/api/airports?q=lis', 'pass']
     ];
     var ROWS = 5, i = 0, row = 0;
-    function spawn() {
-      var r = R[i++ % R.length];
+    function pill(r, cls) {
       var el = document.createElement('div');
-      var safe = r[2] === 'pass';
-      el.className = 'rq ' + (safe ? 'safe' : 'unsafe');
-      el.innerHTML = '<span class="m">' + r[0] + '</span><span>' + esc(r[1]) + '</span><span class="tag2">' + (r[2] === 'quiet' ? 'stopped · not counted' : 'blocked') + '</span>';
+      el.className = 'rq ' + cls;
+      el.innerHTML = '<span class="m">' + r[0] + '</span><span>' + esc(r[1]) + '</span><span class="tag2">' + (r[2] === 'quiet' ? 'not counted' : 'blocked') + '</span>';
+      return el;
+    }
+    function spawn() {
+      var r = R[i++ % R.length], safe = r[2] === 'pass';
+      var el = pill(r, safe ? 'safe' : 'unsafe');
       el.style.top = (10 + (row++ % ROWS) * 50) + 'px';
       track.appendChild(el);
-      var W = track.clientWidth, w = el.offsetWidth;
-      var shieldX = W * 0.58 - w - 6;
+      var W = track.clientWidth, w = el.offsetWidth, shieldX = W * 0.58 - w - 6;
       if (safe) {
-        var a = el.animate([{ transform: 'translateX(' + (-w) + 'px)', opacity: 0 }, { opacity: 1, offset: 0.08 }, { transform: 'translateX(' + (W - w - 10) + 'px)', opacity: 1, offset: 0.9 }, { transform: 'translateX(' + (W - w - 10) + 'px)', opacity: 0 }], { duration: 4200, easing: 'linear' });
-        a.onfinish = function () { el.remove(); };
-      } else {
-        var b = el.animate([{ transform: 'translateX(' + (-w) + 'px)', opacity: 0 }, { opacity: 1, offset: 0.15 }, { transform: 'translateX(' + shieldX + 'px)', opacity: 1 }], { duration: 2400, easing: 'cubic-bezier(.3,.1,.6,1)', fill: 'forwards' });
-        b.onfinish = function () {
-          el.classList.add(r[2] === 'quiet' ? 'quiet' : 'hit');
-          var c = el.animate([{ transform: 'translateX(' + shieldX + 'px)', opacity: 1 }, { transform: 'translateX(' + (shieldX - 14) + 'px)', opacity: 1, offset: 0.2 }, { transform: 'translateX(' + (shieldX - 14) + 'px)', opacity: 1, offset: 0.75 }, { transform: 'translateX(' + (shieldX - 14) + 'px)', opacity: 0 }], { duration: 2000, easing: 'ease-out', fill: 'forwards' });
-          c.onfinish = function () { el.remove(); };
-        };
+        el.animate([{ transform: 'translateX(' + (-w) + 'px)', opacity: 0 }, { opacity: 1, offset: 0.08 }, { transform: 'translateX(' + (W - w - 10) + 'px)', opacity: 1, offset: 0.9 }, { transform: 'translateX(' + (W - w - 10) + 'px)', opacity: 0 }], { duration: 4200, easing: 'linear' })
+          .onfinish = function () { el.remove(); };
+        return;
       }
+      el.animate([{ transform: 'translateX(' + (-w) + 'px)', opacity: 0 }, { opacity: 1, offset: 0.15 }, { transform: 'translateX(' + shieldX + 'px)', opacity: 1 }], { duration: 2400, easing: 'cubic-bezier(.3,.1,.6,1)', fill: 'forwards' })
+        .onfinish = function () {
+          el.classList.add(r[2] === 'quiet' ? 'quiet' : 'hit');
+          el.animate([{ transform: 'translateX(' + shieldX + 'px)', opacity: 1 }, { transform: 'translateX(' + (shieldX - 14) + 'px)', opacity: 1, offset: 0.2 }, { transform: 'translateX(' + (shieldX - 14) + 'px)', opacity: 1, offset: 0.75 }, { transform: 'translateX(' + (shieldX - 14) + 'px)', opacity: 0 }], { duration: 2000, easing: 'ease-out', fill: 'forwards' })
+            .onfinish = function () { el.remove(); };
+        };
     }
     if (reduced) {
       for (var k = 0; k < ROWS; k++) {
-        var r = R[k], el = document.createElement('div'), safe = r[2] === 'pass';
-        el.className = 'rq ' + (safe ? 'safe' : 'unsafe ' + (r[2] === 'quiet' ? 'quiet' : 'hit'));
-        el.innerHTML = '<span class="m">' + r[0] + '</span><span>' + esc(r[1]) + '</span><span class="tag2">' + (r[2] === 'quiet' ? 'stopped · not counted' : 'blocked') + '</span>';
+        var r = R[k], safe = r[2] === 'pass';
+        var el = pill(r, safe ? 'safe' : 'unsafe ' + (r[2] === 'quiet' ? 'quiet' : 'hit'));
         el.style.top = (10 + k * 50) + 'px'; el.style.left = safe ? '64%' : '6%';
         track.appendChild(el);
       }
@@ -1211,15 +1154,16 @@
       '{',
       '  "schemaVersion": 1,',
       '  "command": "run",',
-      '  "url": "https://shop.example",',
-      '  "exitCode": 3,',
+      '  "url": "https://trips.example",',
+      '  "exitCode": 1,',
       '  "summary": {',
-      '    "runs": 3,',
-      '    "flowsFound": 5,',
+      '    "runs": 2,',
+      '    "flowsFound": 4,',
       '    "replayConfirmed": 3,',
       '    "generatedTests": 3,',
       '    "confirmedFindings": 1,',
-      '    "safetyBlockedRequests": 2,',
+      '    "needsReview": 1,',
+      '    "safetyBlockedRequests": 1,',
       '    "coverageIncomplete": true',
       '  },',
       '  "runs": [ … ],',
@@ -1227,10 +1171,10 @@
       '}'
     ].map(hl).join('\n');
     $('#o-ev').innerHTML = [
-      '{"index":0,"flowIndex":0,"timestamp":"2026-12-26T10:04:11.204Z","toolCall":{"name":"fill","input":{"locator":"role=searchbox[name=\\"Search products\\"]","value":"kettle"}},"network":[],"console":[]}',
-      '{"index":1,"flowIndex":0,"timestamp":"2026-12-26T10:04:12.981Z","toolCall":{"name":"pressKey","input":{"locator":"role=searchbox[name=\\"Search products\\"]","key":"Enter"}},"network":[{"method":"GET","url":"https://shop.example/api/search?q=kettle","status":200}],"console":[]}',
-      '{"index":2,"flowIndex":0,"timestamp":"2026-12-26T10:04:15.330Z","toolCall":{"name":"click","input":{"locator":"role=link[name=\\"Copper kettle\\"]"}},"network":[{"method":"GET","url":"https://shop.example/api/products/copper-kettle","status":200}],"console":[]}',
-      '{"index":3,"flowIndex":1,"timestamp":"2026-12-26T10:05:02.417Z","toolCall":{"name":"fill","input":{"locator":"role=textbox[name=\\"Password\\"]","value":"{{credential:password}}"}},"network":[],"console":[]}'
+      '{"index":0,"flowIndex":0,"runId":"run-1","timestamp":"2026-12-26T10:04:12.418Z","toolCall":{"name":"fill","input":{"locator":"role=combobox[name=\\"To\\"]","value":"Lis"}},"network":[{"method":"GET","url":"https://trips.example/api/airports?q=Lis","status":200}],"console":[]}',
+      '{"index":1,"flowIndex":0,"runId":"run-1","timestamp":"2026-12-26T10:04:13.902Z","toolCall":{"name":"click","input":{"locator":"role=option[name=\\"Lisbon, Portugal (LIS)\\"]"}},"network":[],"console":[]}',
+      '{"index":2,"flowIndex":0,"runId":"run-1","timestamp":"2026-12-26T10:04:15.330Z","toolCall":{"name":"click","input":{"locator":"role=button[name=\\"Search flights\\"]"}},"network":[{"method":"GET","url":"https://trips.example/api/search?from=PRG&to=LIS&date=2027-03-14","status":200}],"console":[]}',
+      '{"index":0,"flowIndex":0,"runId":"run-2","timestamp":"2026-12-26T10:07:02.417Z","toolCall":{"name":"fill","input":{"locator":"role=textbox[name=\\"Password\\"]","value":"{{credential:password}}"}},"network":[],"console":[]}'
     ].map(hl).join('\n');
     var tabs = $$('[data-otab]'), panels = $$('[data-opanel]');
     tabs.forEach(function (t) {

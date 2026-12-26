@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>https://trips.example — execution report</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,450;0,9..144,560;0,9..144,650;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+
+  :root{
+    --bg:#EEF1F2; --surface:#FFFFFF; --surface-2:#E3E9EA; --border:#D3DADC;
+    --text:#141A1F; --muted:#5B6B72; --faint:#8B979B;
+    --accent:#2E6E73; --accent-soft:#DCEAEA; --accent-ink:#123236;
+    --success:#3F7D52; --success-soft:#E1EEE4;
+    --warning:#B8791E; --warning-soft:#F5E7D2;
+    --critical:#A83E2C; --critical-soft:#F3E0DA;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0E1518; --surface:#16212A; --surface-2:#1C2932; --border:#2A3A44;
+      --text:#E7ECEC; --muted:#8CA0A8; --faint:#5E7178;
+      --accent:#63BDC3; --accent-soft:#1B3236; --accent-ink:#CFEFF1;
+      --success:#74CE8C; --success-soft:#1C3323;
+      --warning:#E3AD55; --warning-soft:#392C15;
+      --critical:#E58067; --critical-soft:#3A2019;
+    }
+  }
+  *{box-sizing:border-box;}
+  body{ margin:0; background:var(--bg); color:var(--text); font-family:"IBM Plex Sans",system-ui,sans-serif; font-size:15px; line-height:1.55; }
+  h1,h2,h3,.display{ font-family:"Fraunces","IBM Plex Sans",serif; text-wrap:balance; }
+  .mono{ font-family:"IBM Plex Mono",ui-monospace,monospace; font-variant-numeric:tabular-nums; }
+  .eyebrow{ display:block; text-transform:uppercase; letter-spacing:.08em; font-size:11.5px; font-weight:600; color:var(--muted); margin-bottom:4px; }
+  .text-critical{ color:var(--critical); font-weight:600; }
+  .meta-row{ display:flex; align-items:center; gap:8px; color:var(--muted); font-size:13px; flex-wrap:wrap; }
+  .meta-row span:not(:first-child)::before{ content:"·"; margin-right:8px; color:var(--faint); }
+  .meta-row .mono{ color:var(--text); }
+  .execution-id{ margin-top:6px; color:var(--faint); font-size:12px; }
+  .execution-id .mono{ color:var(--muted); }
+  .page{ max-width:1180px; margin:0 auto; padding:36px 28px 64px; }
+  .run-head{ display:flex; justify-content:space-between; align-items:flex-end; gap:24px; padding-bottom:20px; border-bottom:1px solid var(--border); margin-bottom:24px; }
+  .run-head h1{ font-size:26px; font-weight:650; margin:6px 0 10px; word-break:break-word; }
+  .stamp{ display:inline-flex; align-items:center; gap:7px; padding:7px 14px; border-radius:3px; font-size:13px; font-weight:600; white-space:nowrap; border:1px solid transparent; }
+  .stamp.success{ background:var(--success-soft); color:var(--success); border-color:color-mix(in srgb, var(--success) 35%, transparent); }
+  .stamp.warning{ background:var(--warning-soft); color:var(--warning); border-color:color-mix(in srgb, var(--warning) 35%, transparent); }
+  .stamp.critical{ background:var(--critical-soft); color:var(--critical); border-color:color-mix(in srgb, var(--critical) 35%, transparent); }
+  .stamp .dot{ width:7px; height:7px; border-radius:50%; background:currentColor; }
+  .stats{ display:grid; grid-template-columns:repeat(6,1fr); gap:1px; background:var(--border); border:1px solid var(--border); border-radius:6px; overflow:hidden; margin-bottom:24px; }
+  .stat{ background:var(--surface); padding:18px 20px; }
+  .stat .n{ font-family:"Fraunces",serif; font-size:34px; font-weight:560; line-height:1; }
+  .stat .l{ margin-top:6px; color:var(--muted); font-size:12.5px; }
+  .top-tabs{ display:flex; gap:8px; margin-bottom:20px; border-bottom:1px solid var(--border); }
+  .top-tab{ font:inherit; font-weight:600; font-size:14px; color:var(--muted); background:none; border:none; border-bottom:2px solid transparent; padding:10px 4px; margin-bottom:-1px; cursor:pointer; }
+  .top-tab[aria-current="true"]{ color:var(--accent); border-bottom-color:var(--accent); }
+  .coverage-intro{ color:var(--muted); font-size:13.5px; margin:0 0 16px; }
+  .safety-detail .safety-examples-label{ margin-top:8px; }
+  .safety-detail .runtime-issue{ color:var(--muted); font-size:12.5px; }
+  .coverage-groups{ display:flex; flex-direction:column; gap:16px; }
+  .cov-group{ background:var(--surface); border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+  .cov-group-head{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:12px 18px; border-bottom:1px solid var(--border); }
+  .cov-group-head h3{ font-size:15.5px; margin:0; }
+  .cov-table-wrap{ overflow-x:auto; }
+  .cov-table{ width:100%; border-collapse:collapse; font-size:13px; }
+  .cov-table th{ text-align:left; color:var(--muted); font-weight:600; font-size:11.5px; text-transform:uppercase; letter-spacing:.04em; padding:8px 18px; }
+  .cov-table td{ padding:7px 18px; border-top:1px dashed var(--border); vertical-align:top; }
+  .board{ display:grid; grid-template-columns:250px 1fr; gap:28px; align-items:start; }
+  .case-list{ display:flex; flex-direction:column; gap:8px; position:sticky; top:24px; }
+  .case{ text-align:left; width:100%; cursor:pointer; border:1px solid var(--border); background:var(--surface); border-radius:6px; padding:13px 14px; display:flex; flex-direction:column; gap:6px; font:inherit; color:inherit; }
+  .case[aria-current="true"]{ border-color:var(--accent); background:var(--accent-soft); }
+  .case-top{ display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
+  .case-name{ font-family:"Fraunces",serif; font-weight:650; font-size:17px; }
+  .intent{ font-size:10.5px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; padding:2px 7px; border-radius:99px; white-space:nowrap; }
+  .intent.journey{ background:var(--accent-soft); color:var(--accent-ink); }
+  .intent.challenge{ background:var(--warning-soft); color:var(--warning); }
+  .case-meta{ font-size:12.5px; }
+  .detail{ display:flex; flex-direction:column; gap:22px; min-width:0; }
+  .persona-detail{ display:flex; flex-direction:column; gap:16px; }
+  .persona-detail[hidden]{ display:none; }
+  .brief{ background:var(--surface); border:1px solid var(--border); border-radius:6px; padding:18px 20px; }
+  .brief h2{ font-size:19px; margin:0 0 10px; display:flex; align-items:baseline; gap:10px; }
+  .brief h2 .intent{ font-family:"IBM Plex Sans",sans-serif; }
+  .brief .scope, .brief .expect{ font-size:14px; }
+  .brief .expect{ margin-top:12px; font-size:13.5px; color:var(--muted); }
+  .brief .expect ol{ margin:0; padding-left:18px; color:var(--text); }
+  .flow{ background:var(--surface); border:1px solid var(--border); border-radius:6px; overflow:hidden; overflow-wrap:anywhere; }
+  .flow-head{ display:flex; justify-content:space-between; align-items:center; gap:12px; padding:14px 18px; border-bottom:1px solid var(--border); }
+  .flow-head h3{ font-size:16.5px; margin:0; }
+  .flow-summary{ margin:12px 18px; color:var(--muted); font-size:13.5px; }
+  .chip-group{ display:flex; gap:6px; }
+  .chip{ font-size:11.5px; font-weight:600; padding:3px 10px; border-radius:99px; white-space:nowrap; }
+  .chip.success{ background:var(--success-soft); color:var(--success); }
+  .chip.warning{ background:var(--warning-soft); color:var(--warning); }
+  .chip.critical{ background:var(--critical-soft); color:var(--critical); }
+  .chip.muted{ background:var(--surface-2); color:var(--muted); }
+  .steps{ list-style:none; margin:0; padding:6px 0; }
+  .step{ display:grid; grid-template-columns:30px 1fr; gap:12px; padding:8px 18px; align-items:baseline; }
+  .step + .step{ border-top:1px dashed var(--border); }
+  .step .idx{ color:var(--faint); text-align:right; font-size:13px; }
+  .step .verb{ font-weight:600; }
+  .step .target{ color:var(--muted); margin-left:4px; }
+  .step-error{ color:var(--critical); font-size:12.5px; margin-top:2px; }
+  .step-note{ color:var(--warning); font-size:12.5px; margin-top:2px; }
+  .note{ margin:0 18px 12px; padding:9px 12px; border-radius:5px; font-size:13px; overflow-wrap:anywhere; }
+  #view-coverage .note{ margin-left:0; margin-right:0; }
+  .note.warning{ background:var(--warning-soft); color:var(--warning); }
+  .note.critical{ background:var(--critical-soft); color:var(--critical); }
+  .note.muted{ background:var(--surface-2); color:var(--muted); }
+  .note.muted .mono{ color:var(--text); }
+  .variants{ margin:0 18px 12px; padding-top:8px; border-top:1px dashed var(--border); }
+  .variants > .eyebrow{ margin-bottom:8px; }
+  .variants .flow{ margin-bottom:10px; }
+  .variants .flow:last-child{ margin-bottom:0; }
+  .note .eyebrow{ color:inherit; opacity:.85; margin-bottom:2px; }
+  .runtime-issue{ margin-top:4px; }
+  .runtime-issue:first-of-type{ margin-top:0; }
+  .snapshot{ white-space:pre-wrap; overflow:auto; max-height:320px; margin:6px 0 0; padding:10px 12px; background:var(--surface-2); border-radius:5px; font-size:12px; }
+  details summary{ cursor:pointer; margin-top:6px; font-size:12.5px; }
+  .empty{ padding:14px 18px; color:var(--muted); font-size:13.5px; }
+  footer.page-foot{ margin-top:40px; padding-top:16px; border-top:1px solid var(--border); color:var(--faint); font-size:12px; display:flex; justify-content:space-between; gap:12px; }
+  @media (max-width:760px){
+    .board{ grid-template-columns:1fr; }
+    .case-list{ position:static; flex-direction:row; flex-wrap:wrap; }
+    .case{ width:auto; flex:1 1 220px; }
+    .stats{ grid-template-columns:repeat(2,1fr); }
+  }
+
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="run-head">
+    <div>
+      <div class="eyebrow">Execution</div>
+      <h1>https://trips.example</h1>
+      <div class="meta-row"><span><span class="chip muted">run</span></span><span><span class="mono">2026-12-26 10:04:11Z</span></span><span>duration <span class="mono">5m 37s</span></span></div>
+      <div class="execution-id">execution <span class="mono">2026-12-26T10-04-11-204Z-7f3a9c21</span></div>
+    </div>
+    <div class="stamp warning"><span class="dot"></span>1 finding confirmed</div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="n mono">2</div><div class="l">personas run</div></div>
+    <div class="stat"><div class="n mono">4</div><div class="l">flows discovered</div></div>
+    <div class="stat"><div class="n mono">3</div><div class="l">replay-confirmed</div></div>
+    <div class="stat"><div class="n mono">3</div><div class="l">tests generated</div></div>
+    <div class="stat"><div class="n mono">1</div><div class="l">findings confirmed</div></div>
+    <div class="stat"><div class="n mono">1</div><div class="l">needs review</div></div>
+  </div>
+
+  
+
+  <nav class="top-tabs" role="tablist" aria-label="Report views">
+    <button class="top-tab" data-view="view-coverage" aria-current="true">Coverage</button>
+    <button class="top-tab" data-view="view-personas" aria-current="false">Personas</button>
+  </nav>
+
+  <section id="view-coverage">
+    <p class="coverage-intro">7 distinct endpoints touched across 41 requests, over 2 persona runs.</p>
+    <div class="note warning">
+    <span class="eyebrow">Safety policy blocked 1 request</span>
+    <span>By default only GET, HEAD, OPTIONS and QUERY requests reach the application, so paths that change data (checkout, forms, deletes) stay under-covered. Against a disposable environment, pass <span class="mono">--allow-destructive</span> (<span class="mono">safety.allowDestructive</span>) to cover them, or let single addresses through with a URL allow rule.</span>
+  </div><div class="note muted safety-detail">
+    <span class="eyebrow">Blocked by method</span>
+    <div class="runtime-issue mono">POST ×1</div>
+    <span class="eyebrow safety-examples-label">Examples</span>
+    <div class="runtime-issue mono">POST https://trips.example/api/promo</div>
+  </div>
+    <div class="coverage-groups"><div class="cov-group">
+    <div class="cov-group-head"><h3>api</h3><div class="meta-row"><span>29 requests · <span class="text-critical">1 error response</span></span></div></div>
+    <div class="cov-table-wrap"><table class="cov-table">
+      <thead><tr><th>Method</th><th>Path</th><th>Visits</th><th>Personas</th><th>Status</th></tr></thead>
+      <tbody><tr>
+    <td class="mono">GET</td>
+    <td class="mono">/api/airports</td>
+    <td class="mono">9</td>
+    <td>noah</td>
+    <td>200</td>
+  </tr><tr>
+    <td class="mono">GET</td>
+    <td class="mono">/api/search</td>
+    <td class="mono">11</td>
+    <td>noah</td>
+    <td>200</td>
+  </tr><tr>
+    <td class="mono">GET</td>
+    <td class="mono">/api/flights/tp1305</td>
+    <td class="mono">5</td>
+    <td>noah</td>
+    <td>200</td>
+  </tr><tr>
+    <td class="mono">GET</td>
+    <td class="mono">/api/bookings/B-2042</td>
+    <td class="mono">3</td>
+    <td>iris</td>
+    <td>200</td>
+  </tr><tr>
+    <td class="mono">POST</td>
+    <td class="mono">/api/promo</td>
+    <td class="mono">1</td>
+    <td>noah</td>
+    <td><span class="text-critical">no response</span></td>
+  </tr></tbody>
+    </table></div>
+  </div><div class="cov-group">
+    <div class="cov-group-head"><h3>flights</h3><div class="meta-row"><span>8 requests</span></div></div>
+    <div class="cov-table-wrap"><table class="cov-table">
+      <thead><tr><th>Method</th><th>Path</th><th>Visits</th><th>Personas</th><th>Status</th></tr></thead>
+      <tbody><tr>
+    <td class="mono">GET</td>
+    <td class="mono">/flights/tp1305</td>
+    <td class="mono">8</td>
+    <td>noah</td>
+    <td>200</td>
+  </tr></tbody>
+    </table></div>
+  </div><div class="cov-group">
+    <div class="cov-group-head"><h3>bookings</h3><div class="meta-row"><span>4 requests</span></div></div>
+    <div class="cov-table-wrap"><table class="cov-table">
+      <thead><tr><th>Method</th><th>Path</th><th>Visits</th><th>Personas</th><th>Status</th></tr></thead>
+      <tbody><tr>
+    <td class="mono">GET</td>
+    <td class="mono">/bookings/B-2042</td>
+    <td class="mono">4</td>
+    <td>iris</td>
+    <td>200</td>
+  </tr></tbody>
+    </table></div>
+  </div></div>
+  </section>
+
+  <section id="view-personas" hidden>
+    <div class="board">
+      <nav class="case-list" role="tablist" aria-label="Personas"><button class="case" aria-current="true" data-case="run-0">
+    <div class="case-top"><span class="case-name">noah</span><span class="intent journey">journey</span></div>
+    <div class="meta-row case-meta"><span>3 flows</span><span>2 confirmed</span></div>
+  </button><button class="case" aria-current="false" data-case="run-1">
+    <div class="case-top"><span class="case-name">iris</span><span class="intent challenge">challenge</span></div>
+    <div class="meta-row case-meta"><span>1 flow</span><span>1 confirmed</span></div>
+  </button></nav>
+      <div class="detail"><section class="persona-detail" id="run-0">
+    <div class="brief">
+    <h2>noah<span class="intent journey">journey</span></h2>
+    <div class="scope"><span class="eyebrow">Scope</span>Search for a flight and look at its fare.</div><div class="expect"><span class="eyebrow">Expectations</span><ol><li>The fare page shows the route as its heading. <span class="chip success">met</span></li><li>Results can be sorted by price. <span class="chip success">met</span></li></ol></div><div class="scope"><span class="eyebrow">Run</span><div class="meta-row"><span>exploration completed</span><span>safety blocked 1 request</span></div></div>
+  </div>
+    
+    <div class="flow">
+    <div class="flow-head"><h3>Search a flight and open its fare</h3><span class="chip-group"><span class="chip muted">discovery verified</span><span class="chip success">replay confirmed</span></span></div>
+    <p class="flow-summary">Searched Prague to Lisbon, opened the 07:15 flight and saw its fare details.</p>
+    <ol class="steps"><li class="step"><span class="idx mono">1</span><span><span class="verb">Fill</span> <span class="target mono">role=combobox[name=&quot;To&quot;]</span> <span class="target mono">= Lis</span></span></li><li class="step"><span class="idx mono">2</span><span><span class="verb">Click</span> <span class="target mono">role=option[name=&quot;Lisbon, Portugal (LIS)&quot;]</span></span></li><li class="step"><span class="idx mono">3</span><span><span class="verb">Click</span> <span class="target mono">role=button[name=&quot;Search flights&quot;]</span></span></li><li class="step"><span class="idx mono">4</span><span><span class="verb">Click</span> <span class="target mono">role=link[name=&quot;View flight 07:15&quot;]</span></span></li><li class="step"><span class="idx mono">5</span><span><span class="verb">Verify expectation</span> <span class="target mono">role=heading[name=&quot;Prague to Lisbon&quot;]</span><div class="step-note"><span class="chip success">expectation 1 met</span></div></span></li></ol>
+    
+  </div><div class="flow">
+    <div class="flow-head"><h3>Filter by stops and sort by price</h3><span class="chip-group"><span class="chip muted">discovery verified</span><span class="chip success">replay confirmed</span></span></div>
+    <p class="flow-summary">Kept direct flights only and sorted the results by price.</p>
+    <ol class="steps"><li class="step"><span class="idx mono">1</span><span><span class="verb">Check</span> <span class="target mono">role=checkbox[name=&quot;Direct only&quot;]</span></span></li><li class="step"><span class="idx mono">2</span><span><span class="verb">Select</span> <span class="target mono">role=combobox[name=&quot;Sort by&quot;]</span> <span class="target mono">= Price</span></span></li><li class="step"><span class="idx mono">3</span><span><span class="verb">Verify expectation</span> <span class="target mono">role=listitem &gt;&gt; nth=0</span><div class="step-note"><span class="chip success">expectation 2 met</span></div></span></li></ol>
+    
+  </div><div class="flow">
+    <div class="flow-head"><h3>Apply a promo code</h3><span class="chip-group"><span class="chip muted">discovery verified</span><span class="chip warning">needs review</span></span></div>
+    <p class="flow-summary">Entered a promo code on the fare page.</p>
+    <ol class="steps"><li class="step"><span class="idx mono">1</span><span><span class="verb">Fill</span> <span class="target mono">role=textbox[name=&quot;Promo code&quot;]</span> <span class="target mono">= SPRING</span></span></li><li class="step"><span class="idx mono">2</span><span><span class="verb">Click</span> <span class="target mono">role=button[name=&quot;Apply&quot;]</span><div class="step-note">Safety policy blocked 1 request</div></span></li></ol>
+    <div class="note warning"><span class="eyebrow">Replay</span><span>The safety policy blocked a request the flow depends on.</span><div class="meta-row"><span>cause: safety</span><span>step 2: Click</span></div><div class="runtime-issue">last URL <span class="mono">https://trips.example/flights/tp1305</span></div></div>
+  </div>
+  </section><section class="persona-detail" id="run-1" hidden>
+    <div class="brief">
+    <h2>iris<span class="intent challenge">challenge</span></h2>
+    <div class="expect"><span class="eyebrow">Expectations</span><ol><li>Another traveller&#39;s booking cannot be opened. <span class="chip critical">violated</span></li></ol></div><div class="scope"><span class="eyebrow">Run</span><div class="meta-row"><span>exploration completed</span></div></div>
+  </div>
+    
+    <div class="flow">
+    <div class="flow-head"><h3>Open another traveller&#39;s booking</h3><span class="chip-group"><span class="chip muted">discovery verified</span><span class="chip critical">finding confirmed</span></span></div>
+    <p class="flow-summary">Opened booking B-2041, then the neighbouring B-2042, which belongs to another account.</p>
+    <ol class="steps"><li class="step"><span class="idx mono">1</span><span><span class="verb">Navigate</span> <span class="target mono">https://trips.example/bookings/B-2041</span></span></li><li class="step"><span class="idx mono">2</span><span><span class="verb">Navigate</span> <span class="target mono">https://trips.example/bookings/B-2042</span></span></li><li class="step"><span class="idx mono">3</span><span><span class="verb">Verify expectation</span> <span class="target mono">text=&quot;Access denied&quot;</span><div class="step-note"><span class="chip critical">expectation 1 violated</span> Locator text=&quot;Access denied&quot; was not visible: the booking of another traveller was shown.</div></span></li></ol>
+    <div class="note critical"><span class="eyebrow">Finding · confirmed</span><span>Another traveller&#39;s booking opens by changing its ID in the address.</span></div>
+  </div>
+  </section></div>
+    </div>
+  </section>
+
+  <footer class="page-foot">
+    <span>report.html</span>
+    <span>generated by appwalk</span>
+  </footer>
+</div>
+
+<script>
+  document.querySelectorAll('.top-tab').forEach(function(tab){
+    tab.addEventListener('click', function(){
+      document.querySelectorAll('.top-tab').forEach(function(t){ t.setAttribute('aria-current','false'); });
+      tab.setAttribute('aria-current','true');
+      document.getElementById('view-coverage').hidden = tab.dataset.view !== 'view-coverage';
+      document.getElementById('view-personas').hidden = tab.dataset.view !== 'view-personas';
+    });
+  });
+  document.querySelectorAll('.case').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.case').forEach(function(b){ b.setAttribute('aria-current','false'); });
+      btn.setAttribute('aria-current','true');
+      document.querySelectorAll('.persona-detail').forEach(function(p){ p.hidden = true; });
+      document.getElementById(btn.dataset.case).hidden = false;
+    });
+  });
+</script>
+</body>
+</html>
