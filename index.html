@@ -686,9 +686,9 @@
         <button class="otab" type="button" data-otab="evidence">evidence.jsonl</button>
       </div>
       <div class="opanel on" data-opanel="report">
-        <div class="cap"><span>A real report from a sample run: two personas, one confirmed finding. Scroll it, switch its tabs, open a persona.</span><a href="sample-report.html" target="_blank" rel="noopener">Open full screen ↗</a></div>
+        <div class="cap"><span>A real report from a run on our demo travel app: three personas, one confirmed problem, two to check. Open a problem, a persona or a test.</span><a href="sample-report.html" target="_blank" rel="noopener">Open full screen ↗</a></div>
         <div class="rep-frame">
-          <div class="win-bar"><div class="dots"><i></i><i></i><i></i></div><div class="addr"><span>appwalk-output/2026-12-26T10-04-11-204Z-7f3a9c21/report.html</span></div></div>
+          <div class="win-bar"><div class="dots"><i></i><i></i><i></i></div><div class="addr"><span>appwalk-output/2026-12-27T20-35-33-564Z-00a1d463/report.html</span></div></div>
           <iframe src="sample-report.html" title="Sample appwalk report" loading="lazy"></iframe>
         </div>
       </div>
@@ -1129,27 +1129,28 @@
       '{',
       '  "schemaVersion": 1,',
       '  "command": "run",',
-      '  "url": "https://trips.example",',
+      '  "url": "https://trips.example/",',
       '  "exitCode": 1,',
       '  "summary": {',
-      '    "runs": 2,',
-      '    "flowsFound": 4,',
-      '    "replayConfirmed": 3,',
-      '    "generatedTests": 3,',
+      '    "runs": 3,',
+      '    "flowsFound": 11,',
+      '    "replayConfirmed": 4,',
+      '    "generatedTests": 7,',
       '    "confirmedFindings": 1,',
-      '    "needsReview": 1,',
-      '    "safetyBlockedRequests": 1,',
-      '    "coverageIncomplete": true',
+      '    "suspectedFindings": 2,',
+      '    "needsReview": 8,',
+      '    "safetyBlockedRequests": 0,',
+      '    "coverageIncomplete": false',
       '  },',
       '  "runs": [ … ],',
       '  "findings": [ … ]',
       '}'
     ].map(hl).join('\n');
     $('#o-ev').innerHTML = [
-      '{"index":0,"flowIndex":0,"runId":"run-1","timestamp":"2026-12-26T10:04:12.418Z","toolCall":{"name":"fill","input":{"locator":"role=combobox[name=\\"To\\"]","value":"Lis"}},"network":[{"method":"GET","url":"https://trips.example/api/airports?q=Lis","status":200}],"console":[]}',
-      '{"index":1,"flowIndex":0,"runId":"run-1","timestamp":"2026-12-26T10:04:13.902Z","toolCall":{"name":"click","input":{"locator":"role=option[name=\\"Lisbon, Portugal (LIS)\\"]"}},"network":[],"console":[]}',
-      '{"index":2,"flowIndex":0,"runId":"run-1","timestamp":"2026-12-26T10:04:15.330Z","toolCall":{"name":"click","input":{"locator":"role=button[name=\\"Search flights\\"]"}},"network":[{"method":"GET","url":"https://trips.example/api/search?from=PRG&to=LIS&date=2027-03-14","status":200}],"console":[]}',
-      '{"index":0,"flowIndex":0,"runId":"run-2","timestamp":"2026-12-26T10:07:02.417Z","toolCall":{"name":"fill","input":{"locator":"role=textbox[name=\\"Password\\"]","value":"{{credential:password}}"}},"network":[],"console":[]}'
+      '{"index":0,"flowIndex":0,"runId":"run-1","timestamp":"2026-12-27T20:35:36.178Z","toolCall":{"name":"fill","input":{"locator":"[id=\\"to\\"]","value":"Lisbon"}},"network":[{"method":"GET","url":"https://trips.example/api/airports?q=Lisbon","status":200}],"console":[]}',
+      '{"index":1,"flowIndex":0,"runId":"run-1","timestamp":"2026-12-27T20:35:38.023Z","toolCall":{"name":"click","input":{"locator":"text=\\"Lisbon, Portugal (LIS)\\""}},"network":[],"console":[]}',
+      '{"index":2,"flowIndex":0,"runId":"run-1","timestamp":"2026-12-27T20:35:39.398Z","toolCall":{"name":"click","input":{"locator":"text=\\"Search flights\\""}},"network":[{"method":"GET","url":"https://trips.example/api/search?from=PRG&to=LIS&date=2027-03-14","status":200}],"console":[]}',
+      '{"index":1,"flowIndex":0,"runId":"run-2","timestamp":"2026-12-27T20:35:37.529Z","toolCall":{"name":"navigate","input":{"url":"https://trips.example/bookings/B-2042"}},"network":[{"method":"GET","url":"https://trips.example/api/bookings/B-2042","status":200}],"console":[]}'
     ].map(hl).join('\n');
     var tabs = $$('[data-otab]'), panels = $$('[data-opanel]');
     tabs.forEach(function (t) {
