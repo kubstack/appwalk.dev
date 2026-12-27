@@ -96,12 +96,13 @@
   .cmd .p { color: var(--violet); margin-right: 8px; user-select: none; }
   .copy { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 9px; border: 1px solid var(--line-2); background: oklch(1 0 0 / 0.06); cursor: pointer; font-size: 13px; font-weight: 600; transition: background .2s; }
   .copy:hover { background: oklch(1 0 0 / 0.12); }
+  .copy.failed { color: var(--amber); }
   .copy.done { color: var(--green); border-color: color-mix(in oklch, var(--green) 50%, transparent); }
   .hero-links { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
   .hero-note { font-size: 13px; color: var(--faint); }
 
   /* Demo stage */
-  .stage-wrap { margin-top: 48px; position: relative; }
+  .stage-wrap { margin-top: 48px; position: relative; scroll-margin-top: 96px; }
   .phases { display: flex; justify-content: center; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
   .phase { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line-2); font-size: 13px; color: var(--muted); background: oklch(1 0 0 / 0.03); transition: color .3s, border-color .3s; }
   .phase .n { font-family: var(--mono); font-size: 11px; opacity: .7; }
@@ -304,7 +305,8 @@
   .pd-nick { font-size: 15px; color: var(--text-2); margin-top: 6px; }
   .pd-desc { font-size: 14px; color: var(--muted); margin-top: 10px; line-height: 1.55; }
   .pd-term { padding: 16px 18px 20px; font-family: var(--mono); font-size: 12px; line-height: 1.8; min-height: 172px; color: var(--text-2); }
-  .pd-term .ln { white-space: pre-wrap; animation: lnin .25s ease; }
+  .pd-term .ln { white-space: pre-wrap; }
+  .pd-term .ln.typed { animation: lnin .25s ease; }
   .pd-term .who { color: var(--faint); }
   .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
   .fchip { height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line-2); background: none; cursor: pointer; font-size: 13.5px; color: var(--muted); transition: all .2s; }
@@ -426,6 +428,7 @@
     .prov { grid-template-columns: 1fr 1fr; }
     section.sec { padding: 84px 0; }
     .sgrid { grid-template-columns: 1fr; }
+    .app-zone { writing-mode: vertical-rl; }
     .opanel { padding: 14px; }
     .rep-frame iframe { height: 520px; }
     .step { grid-template-columns: 1fr; gap: 10px; }
@@ -689,9 +692,9 @@
         <button class="otab" type="button" data-otab="evidence">evidence.jsonl</button>
       </div>
       <div class="opanel on" data-opanel="report">
-        <div class="cap"><span>A real report from a run on our demo travel app: three personas, one confirmed problem, two to check. Open a problem, a persona or a test.</span><a href="sample-report.html" target="_blank" rel="noopener">Open full screen ↗</a></div>
+        <div class="cap"><span>A real report from a run on our demo travel app: three personas, one confirmed problem, one to check. Open a problem, a persona or a test.</span><a href="sample-report.html" target="_blank" rel="noopener">Open full screen ↗</a></div>
         <div class="rep-frame">
-          <div class="win-bar"><div class="dots"><i></i><i></i><i></i></div><div class="addr"><span>appwalk-output/2026-12-27T20-35-33-564Z-00a1d463/report.html</span></div></div>
+          <div class="win-bar"><div class="dots"><i></i><i></i><i></i></div><div class="addr"><span>appwalk-output/2026-12-27T23-43-24-558Z-dc75e850/report.html</span></div></div>
           <iframe src="sample-report.html" title="Sample appwalk report" loading="lazy"></iframe>
         </div>
       </div>
@@ -700,7 +703,7 @@
         <pre id="o-spec"></pre>
       </div>
       <div class="opanel" data-opanel="json">
-        <div class="cap"><span>The same data as the HTML report, for CI and your own tooling. The exit code says whether anything needs a look.</span></div>
+        <div class="cap"><span>The same run as the HTML report, for CI and your own tooling. <code>replayConfirmed</code> counts every flow that replay repeated, so also the one the report lists to check.</span></div>
         <pre id="o-json"></pre>
       </div>
       <div class="opanel" data-opanel="evidence">
@@ -792,9 +795,15 @@
   /* Copy buttons */
   $$('[data-copy]').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      var text = btn.parentElement.querySelector('[data-copy-src]').textContent;
-      var done = function () { btn.textContent = 'Copied'; btn.classList.add('done'); setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 1600); };
-      if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () {}); else done();
+      var src = btn.parentElement.querySelector('[data-copy-src]');
+      var say = function (label, state) {
+        btn.textContent = label; btn.classList.add(state);
+        setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove(state); }, 1600);
+      };
+      var copied = function () { say('Copied', 'done'); };
+      // The browser may refuse the clipboard: select the command, so it can still be copied by hand.
+      var failed = function () { getSelection().selectAllChildren(src); say('Not copied', 'failed'); };
+      if (navigator.clipboard) navigator.clipboard.writeText(src.textContent).then(copied, failed); else failed();
     });
   });
 
@@ -1039,7 +1048,7 @@
         '<span class="r1"><span class="dot"></span><b>' + p[0] + '</b></span><span class="nk">' + p[1] + '</span><span class="gp">' + esc(p[3]) + '</span></button>';
     }).join('');
     function show(i, animate) {
-      var p = P[i], my = ++token;
+      var p = P[i], my = ++token, animated = animate && !reduced;
       $$('.pcard', grid).forEach(function (c) { c.classList.toggle('on', +c.dataset.i === i); });
       $('#pd-name').textContent = p[0];
       var kind = $('#pd-kind'); kind.textContent = p[2]; kind.className = 'kind ' + p[2];
@@ -1050,15 +1059,23 @@
       termEl.innerHTML = '';
       function add(text, k) {
         var d = document.createElement('div'); d.className = 'ln';
+        if (animated) d.style.visibility = 'hidden';
         var m = /^(\[\w+\])(.*)$/.exec(text);
         if (k === 0) d.innerHTML = '<span style="color: var(--text)">' + esc(text) + '</span>';
         else if (m) d.innerHTML = '<span class="who">' + m[1] + '</span>' + esc(m[2]);
         else { d.textContent = text; d.style.color = p[2] === 'journey' ? 'var(--green)' : 'var(--amber)'; }
         termEl.appendChild(d);
+        return d;
       }
-      if (!animate || reduced) { lines.forEach(add); return; }
+      // Every line takes its place at once and only shows up later, so the page below does not move.
+      var shown = lines.map(add);
+      if (!animated) return;
       (async function () {
-        for (var k = 0; k < lines.length; k++) { if (my !== token) return; add(lines[k], k); await sleep(k === 0 ? 300 : 420); }
+        for (var k = 0; k < shown.length; k++) {
+          if (my !== token) return;
+          shown[k].style.visibility = ''; shown[k].classList.add('typed');
+          await sleep(k === 0 ? 300 : 420);
+        }
       })();
     }
     grid.addEventListener('click', function (e) {
@@ -1075,7 +1092,9 @@
     });
     show(0, false);
     new IntersectionObserver(function (entries, obs) {
-      if (entries[0].isIntersecting) { obs.disconnect(); show(0, true); }
+      if (!entries[0].isIntersecting) return;
+      obs.disconnect();
+      if (token === 1) show(0, true); // still the first one, nothing was picked meanwhile
     }, { threshold: 0.4 }).observe($('#pdetail'));
   })();
 
@@ -1136,12 +1155,12 @@
       '  "exitCode": 1,',
       '  "summary": {',
       '    "runs": 3,',
-      '    "flowsFound": 11,',
-      '    "replayConfirmed": 4,',
-      '    "generatedTests": 7,',
+      '    "flowsFound": 10,',
+      '    "replayConfirmed": 3,',
+      '    "generatedTests": 5,',
       '    "confirmedFindings": 1,',
-      '    "suspectedFindings": 2,',
-      '    "needsReview": 8,',
+      '    "suspectedFindings": 1,',
+      '    "needsReview": 7,',
       '    "safetyBlockedRequests": 0,',
       '    "coverageIncomplete": false',
       '  },',
@@ -1150,10 +1169,10 @@
       '}'
     ].map(hl).join('\n');
     $('#o-ev').innerHTML = [
-      '{"index":0,"flowIndex":0,"runId":"run-1","timestamp":"2026-12-27T20:35:36.178Z","toolCall":{"name":"fill","input":{"locator":"[id=\\"to\\"]","value":"Lisbon"}},"network":[{"method":"GET","url":"https://trips.example/api/airports?q=Lisbon","status":200}],"console":[]}',
-      '{"index":1,"flowIndex":0,"runId":"run-1","timestamp":"2026-12-27T20:35:38.023Z","toolCall":{"name":"click","input":{"locator":"text=\\"Lisbon, Portugal (LIS)\\""}},"network":[],"console":[]}',
-      '{"index":2,"flowIndex":0,"runId":"run-1","timestamp":"2026-12-27T20:35:39.398Z","toolCall":{"name":"click","input":{"locator":"text=\\"Search flights\\""}},"network":[{"method":"GET","url":"https://trips.example/api/search?from=PRG&to=LIS&date=2027-03-14","status":200}],"console":[]}',
-      '{"index":1,"flowIndex":0,"runId":"run-2","timestamp":"2026-12-27T20:35:37.529Z","toolCall":{"name":"navigate","input":{"url":"https://trips.example/bookings/B-2042"}},"network":[{"method":"GET","url":"https://trips.example/api/bookings/B-2042","status":200}],"console":[]}'
+      '{"index":0,"flowIndex":0,"runId":"run-1","timestamp":"2026-12-27T23:43:26.578Z","toolCall":{"name":"fill","input":{"locator":"[id=\\"to\\"]","value":"Lisbon"}},"network":[{"method":"GET","url":"https://trips.example/api/airports?q=Lisbon","status":200}],"console":[]}',
+      '{"index":1,"flowIndex":0,"runId":"run-1","timestamp":"2026-12-27T23:43:27.877Z","toolCall":{"name":"click","input":{"locator":"text=\\"Lisbon, Portugal (LIS)\\""}},"network":[],"console":[]}',
+      '{"index":2,"flowIndex":0,"runId":"run-1","timestamp":"2026-12-27T23:43:29.268Z","toolCall":{"name":"click","input":{"locator":"text=\\"Search flights\\""}},"network":[{"method":"GET","url":"https://trips.example/api/search?from=PRG&to=LIS&date=2027-03-14","status":200}],"console":[]}',
+      '{"index":1,"flowIndex":0,"runId":"run-2","timestamp":"2026-12-27T23:43:27.672Z","toolCall":{"name":"navigate","input":{"url":"https://trips.example/bookings/B-2042"}},"network":[{"method":"GET","url":"https://trips.example/api/bookings/B-2042","status":200}],"console":[]}'
     ].map(hl).join('\n');
     var tabs = $$('[data-otab]'), panels = $$('[data-opanel]');
     tabs.forEach(function (t) {

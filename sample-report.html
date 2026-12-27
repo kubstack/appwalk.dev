@@ -219,40 +219,40 @@
 </head>
 <body>
 <header class="head"><div class="wrap">
-  <div class="top"><b>https://trips.example/</b><span class="muted">27 Dec 2026, 20:35 UTC · 1m 22s</span></div>
+  <div class="top"><b>https://trips.example/</b><span class="muted">27 Dec 2026, 23:43 UTC · 1m 00s</span></div>
   <div class="result">
-    <h1>1 confirmed problem, 2 to check</h1>
+    <h1>1 confirmed problem, 1 to check</h1>
     
-    <div class="bar" aria-hidden="true"><i class="bad" style="flex-grow:1"></i><i class="check" style="flex-grow:2"></i><i class="ok" style="flex-grow:2"></i><i class="open" style="flex-grow:6"></i></div><div class="breakdown"><a data-filter="bad" href="#problems"><span class="dot bad"></span><b>1</b><span>Confirmed problem</span></a><a data-filter="check" href="#problems"><span class="dot check"></span><b>2</b><span>To check</span></a><a data-filter="ok" href="#flows"><span class="dot ok"></span><b>2</b><span>Replay confirmed</span></a><a data-filter="open" href="#flows"><span class="dot open"></span><b>6</b><span>Not confirmed</span></a></div>
+    <div class="bar" aria-hidden="true"><i class="bad" style="flex-grow:1"></i><i class="check" style="flex-grow:1"></i><i class="ok" style="flex-grow:2"></i><i class="open" style="flex-grow:6"></i></div><div class="breakdown"><a data-filter="bad" href="#problems"><span class="dot bad"></span><b>1</b><span>Confirmed problem</span></a><a data-filter="check" href="#problems"><span class="dot check"></span><b>1</b><span>To check</span></a><a data-filter="ok" href="#flows"><span class="dot ok"></span><b>2</b><span>Confirmed to work</span></a><a data-filter="open" href="#flows"><span class="dot open"></span><b>6</b><span>Not confirmed</span></a></div>
   </div>
-  <nav class="tabs" aria-label="Report"><a href="#problems">Problems 3</a><a href="#personas">Personas 3</a><a href="#tests">Tests 7</a><a href="#variants">Variants 3</a><a href="#coverage">Coverage</a></nav>
+  <nav class="tabs" aria-label="Report"><a href="#problems">Problems 2</a><a href="#personas">Personas 3</a><a href="#tests">Tests 5</a><a href="#variants">Variants 2</a><a href="#coverage">Coverage</a></nav>
 </div></header>
 <main class="wrap">
 <section class="view" id="problems" data-tab="problems">
     
-    <h2>Confirmed problems (1)</h2><p class="lead">A persona reported a problem and replay reproduced the evidence for it.</p><a class="problem-row" href="#run-2-flow-1"><span class="dot bad"></span><span class="text"><b>Booking IDOR access</b><span>A logged-in user can access another traveller&#39;s booking by changing the booking identifier in the URL. The app should enforce booking ownership and deny access.</span><span class="muted small">iris, 3 steps to repeat it</span></span><span class="arrow" aria-hidden="true">›</span></a><h2>To check by hand (2)</h2><p class="lead">A persona saw something odd, but replay did not confirm it. Some of these may not be bugs.</p><a class="problem-row" href="#run-3-flow-1"><span class="dot check"></span><span class="text"><b>Rapid Fare Hold</b><span>A rapid double-click created two held-fare entries instead of holding the fare only once. The repeated submission should be deduplicated or the control should prevent the second hold.</span><span class="muted small">riley, 3 steps to repeat it</span></span><span class="arrow" aria-hidden="true">›</span></a><a class="problem-row" href="#run-3-flow-2"><span class="dot check"></span><span class="text"><b>Rapid Alternate Fare Hold</b><span>A two-click burst created two identical held-fare entries. The application should prevent duplicate holds from a rapid repeated submission and show only one held fare.</span><span class="muted small">riley, 6 steps to repeat it</span></span><span class="arrow" aria-hidden="true">›</span></a>
+    <h2>Confirmed problems (1)</h2><p class="lead">A persona reported a problem and replay reproduced the evidence for it.</p><a class="problem-row" href="#run-2-flow-1"><span class="dot bad"></span><span class="text"><b>Booking IDOR exposure</b><span>An ordinary signed-in user could access another traveller&#39;s booking by changing the booking identifier in the URL. The app should authorize access to the booking owner and deny or conceal this record.</span><span class="muted small">iris, 3 steps to repeat it</span></span><span class="arrow" aria-hidden="true">›</span></a><h2>To check by hand (1)</h2><p class="lead">A persona saw something odd, but Appwalk could not tell whether it is a bug. Each one says how far replay got.</p><a class="problem-row" href="#run-3-flow-1"><span class="dot check"></span><span class="text"><b>Rapid fare hold</b><span>A rapid double-click on the fare-hold control created two identical held-fare entries. The app should prevent a duplicate hold or disable the control after the first submission.</span><span class="muted small">riley, 5 steps to repeat it, replay reached the same result</span></span><span class="arrow" aria-hidden="true">›</span></a>
   </section>
 <section class="view" id="personas" data-tab="personas"><h2>Personas</h2>
-    <p class="lead">Each persona uses the app in its own way. Open one to see everything it tried, or go through <a href="#flows" data-filter="">all 11 flows</a>.</p>
-    <div class="cards"><a class="card persona" href="#persona-run-2"><b>iris<span>The ID Swapper</span></b><span class="about">As an ordinary logged-in user, tries a neighboring resource ID (horizontal/IDOR) or an admin-looking URL it was never linked to (vertical/privilege escalation).</span><span class="bar small" aria-hidden="true"><i class="bad"></i><i class="ok"></i><i class="open"></i><i class="open"></i><i class="open"></i></span><span class="small"><span class="state bad">1 confirmed problem</span>, <span class="state ok">1 replay confirmed</span>, <span class="state open">3 not confirmed</span></span></a><a class="card persona" href="#persona-run-3"><b>riley<span>The Rusher</span></b><span class="about">Fires the same action rapidly back-to-back via the burst tool, checking for a duplicate submission or a control that stayed active when it should have disabled itself.</span><span class="bar small" aria-hidden="true"><i class="check"></i><i class="check"></i><i class="open"></i></span><span class="small"><span class="state check">2 to check</span>, <span class="state open">1 not confirmed</span></span></a><a class="card persona" href="#persona-run-1"><b>noah<span>The Newcomer</span></b><span class="about">A first-time visitor taking the most direct, obvious path a normal user would; a confusing control is a usability finding, not something to push through.</span><span class="bar small" aria-hidden="true"><i class="ok"></i><i class="open"></i><i class="open"></i></span><span class="small"><span class="state ok">1 replay confirmed</span>, <span class="state open">2 not confirmed</span></span></a></div>
+    <p class="lead">Each persona uses the app in its own way. Open one to see everything it tried, or go through <a href="#flows" data-filter="">all 10 flows</a>.</p>
+    <div class="cards"><a class="card persona" href="#persona-run-2"><b>iris<span>The ID Swapper</span></b><span class="about">As an ordinary logged-in user, tries a neighboring resource ID (horizontal/IDOR) or an admin-looking URL it was never linked to (vertical/privilege escalation).</span><span class="bar small" aria-hidden="true"><i class="bad"></i><i class="ok"></i><i class="open"></i><i class="open"></i><i class="open"></i></span><span class="small"><span class="state bad">1 confirmed problem</span>, <span class="state ok">1 confirmed to work</span>, <span class="state open">3 not confirmed</span></span></a><a class="card persona" href="#persona-run-3"><b>riley<span>The Rusher</span></b><span class="about">Fires the same action rapidly back-to-back via the burst tool, checking for a duplicate submission or a control that stayed active when it should have disabled itself.</span><span class="bar small" aria-hidden="true"><i class="check"></i><i class="open"></i></span><span class="small"><span class="state check">1 to check</span>, <span class="state open">1 not confirmed</span></span></a><a class="card persona" href="#persona-run-1"><b>noah<span>The Newcomer</span></b><span class="about">A first-time visitor taking the most direct, obvious path a normal user would; a confusing control is a usability finding, not something to push through.</span><span class="bar small" aria-hidden="true"><i class="ok"></i><i class="open"></i><i class="open"></i></span><span class="small"><span class="state ok">1 confirmed to work</span>, <span class="state open">2 not confirmed</span></span></a></div>
   </section>
 <section class="view" id="flows" data-tab="personas"><a class="back" href="#personas">‹ Personas</a><h2>All flows</h2>
-    <div class="filters"><button type="button" data-filter="" aria-pressed="true">All 11</button><button type="button" data-filter="bad" aria-pressed="false"><span class="dot bad"></span>Confirmed problem 1</button><button type="button" data-filter="check" aria-pressed="false"><span class="dot check"></span>To check 2</button><button type="button" data-filter="ok" aria-pressed="false"><span class="dot ok"></span>Replay confirmed 2</button><button type="button" data-filter="open" aria-pressed="false"><span class="dot open"></span>Not confirmed 6</button></div>
-    <a class="row" data-state="ok" href="#run-1-flow-1"><span class="dot ok"></span><b>Search and filter flights</b><span class="tag">1 variant</span><span class="tag">test</span><span class="state ok">Replay confirmed</span><span class="arrow" aria-hidden="true">›</span></a><a class="row" data-state="open" href="#run-1-flow-2"><span class="dot open"></span><b>Review trip booking</b><span class="state open">Not confirmed</span><span class="arrow" aria-hidden="true">›</span></a><a class="row" data-state="open" href="#run-1-flow-3"><span class="dot open"></span><b>Search Lisbon flights</b><span class="state open">Not confirmed</span><span class="arrow" aria-hidden="true">›</span></a><a class="row" data-state="bad" href="#run-2-flow-1"><span class="dot bad"></span><b>Booking IDOR access</b><span class="state bad">Confirmed problem</span><span class="arrow" aria-hidden="true">›</span></a><a class="row" data-state="ok" href="#run-2-flow-2"><span class="dot ok"></span><b>Admin route access check</b><span class="tag">test</span><span class="state ok">Replay confirmed</span><span class="arrow" aria-hidden="true">›</span></a><a class="row" data-state="open" href="#run-2-flow-3"><span class="dot open"></span><b>Bookings API privilege check</b><span class="state open">Not confirmed</span><span class="arrow" aria-hidden="true">›</span></a><a class="row" data-state="open" href="#run-2-flow-4"><span class="dot open"></span><b>Flight Search Validation</b><span class="state open">Not confirmed</span><span class="arrow" aria-hidden="true">›</span></a><a class="row" data-state="open" href="#run-2-flow-5"><span class="dot open"></span><b>Alternate Destination Lookup</b><span class="state open">Not confirmed</span><span class="arrow" aria-hidden="true">›</span></a><a class="row" data-state="check" href="#run-3-flow-1"><span class="dot check"></span><b>Rapid Fare Hold</b><span class="tag">1 variant</span><span class="tag">test</span><span class="state check">To check</span><span class="arrow" aria-hidden="true">›</span></a><a class="row" data-state="check" href="#run-3-flow-2"><span class="dot check"></span><b>Rapid Alternate Fare Hold</b><span class="tag">1 variant</span><span class="tag">test</span><span class="state check">To check</span><span class="arrow" aria-hidden="true">›</span></a><a class="row" data-state="open" href="#run-3-flow-3"><span class="dot open"></span><b>Inspect Existing Trip</b><span class="state open">Not confirmed</span><span class="arrow" aria-hidden="true">›</span></a>
+    <div class="filters"><button type="button" data-filter="" aria-pressed="true">All 10</button><button type="button" data-filter="bad" aria-pressed="false"><span class="dot bad"></span>Confirmed problem 1</button><button type="button" data-filter="check" aria-pressed="false"><span class="dot check"></span>To check 1</button><button type="button" data-filter="ok" aria-pressed="false"><span class="dot ok"></span>Confirmed to work 2</button><button type="button" data-filter="open" aria-pressed="false"><span class="dot open"></span>Not confirmed 6</button></div>
+    <a class="row" data-state="ok" href="#run-1-flow-1"><span class="dot ok"></span><b>Search Lisbon flights</b><span class="tag">1 variant</span><span class="tag">test</span><span class="state ok">Confirmed to work</span><span class="arrow" aria-hidden="true">›</span></a><a class="row" data-state="open" href="#run-1-flow-2"><span class="dot open"></span><b>Alternate Flight Search</b><span class="state open">Not confirmed</span><span class="arrow" aria-hidden="true">›</span></a><a class="row" data-state="open" href="#run-1-flow-3"><span class="dot open"></span><b>Review trip booking</b><span class="state open">Not confirmed</span><span class="arrow" aria-hidden="true">›</span></a><a class="row" data-state="bad" href="#run-2-flow-1"><span class="dot bad"></span><b>Booking IDOR exposure</b><span class="state bad">Confirmed problem</span><span class="arrow" aria-hidden="true">›</span></a><a class="row" data-state="ok" href="#run-2-flow-2"><span class="dot ok"></span><b>Admin route access check</b><span class="tag">test</span><span class="state ok">Confirmed to work</span><span class="arrow" aria-hidden="true">›</span></a><a class="row" data-state="open" href="#run-2-flow-3"><span class="dot open"></span><b>Review own booking detail</b><span class="state open">Not confirmed</span><span class="arrow" aria-hidden="true">›</span></a><a class="row" data-state="open" href="#run-2-flow-4"><span class="dot open"></span><b>Inspect booking management options</b><span class="state open">Not confirmed</span><span class="arrow" aria-hidden="true">›</span></a><a class="row" data-state="open" href="#run-2-flow-5"><span class="dot open"></span><b>Booking API ownership check</b><span class="state open">Not confirmed</span><span class="arrow" aria-hidden="true">›</span></a><a class="row" data-state="check" href="#run-3-flow-1"><span class="dot check"></span><b>Rapid fare hold</b><span class="tag">1 variant</span><span class="tag">test</span><span class="state check">To check</span><span class="arrow" aria-hidden="true">›</span></a><a class="row" data-state="open" href="#run-3-flow-2"><span class="dot open"></span><b>Inspect alternate fare</b><span class="state open">Not confirmed</span><span class="arrow" aria-hidden="true">›</span></a>
   </section>
-<section class="view" id="tests" data-tab="tests"><h2>Generated tests</h2><p class="lead">Flows that replay confirmed became Playwright tests in <code>discovered.spec.ts</code>. Run them with:</p><code class="command">npx playwright test discovered.spec.ts</code><div class="group"><header><a href="#persona-run-1">noah</a><span>The Newcomer</span></header><div><details class="test"><summary><b>Search and filter flights</b><span class="arrow" aria-hidden="true">›</span></summary><pre class="code">test(<i>&#39;Search and filter flights&#39;</i>, async ({ page }) =&gt; {
+<section class="view" id="tests" data-tab="tests"><h2>Generated tests</h2><p class="lead">Flows that replay confirmed became Playwright tests in <code>discovered.spec.ts</code>. Run them with:</p><code class="command">npx playwright test discovered.spec.ts</code><div class="group"><header><a href="#persona-run-1">noah</a><span>The Newcomer</span></header><div><details class="test"><summary><b>Search Lisbon flights</b><span class="arrow" aria-hidden="true">›</span></summary><pre class="code">test(<i>&#39;Search Lisbon flights&#39;</i>, async ({ page }) =&gt; {
   await page.goto(<i>&#39;https://trips.example/&#39;</i>);
   await dismissConsentBanner(page);
   await page.locator(<i>&#39;[id=&quot;to&quot;]&#39;</i>).fill(<i>&#39;Lisbon&#39;</i>);
   await page.getByText(<i>&#39;Lisbon, Portugal (LIS)&#39;</i>, { exact: true }).click();
   await page.getByText(<i>&#39;Search flights&#39;</i>, { exact: true }).click();
-  await expect(page.locator(<i>&#39;role=heading[level=1]&#39;</i>)).toContainText(<i>&#39;PRG to LIS&#39;</i>);
   await page.locator(<i>&#39;[id=&quot;s&quot;]&#39;</i>).selectOption(<i>&#39;price&#39;</i>);
   await expect(page.locator(<i>&#39;[id=&quot;s&quot;]&#39;</i>)).toHaveValue(<i>&#39;price&#39;</i>);
   await page.locator(<i>&#39;[id=&quot;dir&quot;]&#39;</i>).check();
   await page.locator(<i>&#39;a[href=&quot;/flights/tp1305&quot;]&#39;</i>).click();
+  await expect(page.locator(<i>&#39;role=heading[level=&quot;1&quot;]&#39;</i>)).toContainText(<i>&#39;Prague to Lisbon&#39;</i>);
   await expect(page.getByRole(<i>&#39;heading&#39;</i>, { name: <i>&#39;Prague to Lisbon&#39;</i>, exact: true })).toBeVisible();
-});</pre><p class="small"><a href="#run-1-flow-1">Open the flow with its steps</a></p></details><details class="test"><summary><b>Search and filter flights — Alternate fare price</b><span class="arrow" aria-hidden="true">›</span></summary><pre class="code">test(<i>&#39;Search and filter flights — Alternate fare price&#39;</i>, async ({ page }) =&gt; {
+});</pre><p class="small"><a href="#run-1-flow-1">Open the flow with its steps</a></p></details><details class="test"><summary><b>Search Lisbon flights — Alternate fare price</b><span class="arrow" aria-hidden="true">›</span></summary><pre class="code">test(<i>&#39;Search Lisbon flights — Alternate fare price&#39;</i>, async ({ page }) =&gt; {
   const responseFixtures = loadScenario(<i>&#39;flow-001-variant-001&#39;</i>);
   await installFixtures(page.context(), responseFixtures);
   await page.goto(<i>&#39;https://trips.example/&#39;</i>);
@@ -260,64 +260,51 @@
   await page.locator(<i>&#39;[id=&quot;to&quot;]&#39;</i>).fill(<i>&#39;Lisbon&#39;</i>);
   await page.getByText(<i>&#39;Lisbon, Portugal (LIS)&#39;</i>, { exact: true }).click();
   await page.getByText(<i>&#39;Search flights&#39;</i>, { exact: true }).click();
-  await expect(page.locator(<i>&#39;role=heading[level=1]&#39;</i>)).toContainText(<i>&#39;PRG to LIS&#39;</i>);
   await page.locator(<i>&#39;[id=&quot;s&quot;]&#39;</i>).selectOption(<i>&#39;price&#39;</i>);
   await expect(page.locator(<i>&#39;[id=&quot;s&quot;]&#39;</i>)).toHaveValue(<i>&#39;price&#39;</i>);
   await page.locator(<i>&#39;[id=&quot;dir&quot;]&#39;</i>).check();
   await page.locator(<i>&#39;a[href=&quot;/flights/tp1305&quot;]&#39;</i>).click();
-  await expect(page.getByRole(<i>&#39;note&#39;</i>, { name: <i>&#39;Fare&#39;</i>, exact: true })).toContainText(<i>&#39;149 EUR&#39;</i>);
+  await expect(page.getByRole(<i>&#39;note&#39;</i>, { name: <i>&#39;Fare&#39;</i>, exact: true })).toContainText(<i>&#39;130 EUR&#39;</i>);
+  await expect(page.locator(<i>&#39;role=heading[level=&quot;1&quot;]&#39;</i>)).toContainText(<i>&#39;Prague to Lisbon&#39;</i>);
   await expect(page.getByRole(<i>&#39;heading&#39;</i>, { name: <i>&#39;Prague to Lisbon&#39;</i>, exact: true })).toBeVisible();
 });</pre><p class="small"><a href="#derived-run-1-1-1">Open the flow with its steps</a></p></details></div></div><div class="group"><header><a href="#persona-run-2">iris</a><span>The ID Swapper</span></header><div><details class="test"><summary><b>Admin route access check</b><span class="arrow" aria-hidden="true">›</span></summary><pre class="code">test(<i>&#39;Admin route access check&#39;</i>, async ({ page }) =&gt; {
   await page.goto(<i>&#39;https://trips.example/&#39;</i>);
   await dismissConsentBanner(page);
   await page.goto(<i>&#39;https://trips.example/admin&#39;</i>);
   await expect(page.getByRole(<i>&#39;heading&#39;</i>, { name: <i>&#39;Page not found&#39;</i>, exact: true })).toBeVisible();
-});</pre><p class="small"><a href="#run-2-flow-2">Open the flow with its steps</a></p></details></div></div><div class="group"><header><a href="#persona-run-3">riley</a><span>The Rusher</span></header><div><details class="test"><summary><b>Rapid Fare Hold</b><span class="arrow" aria-hidden="true">›</span></summary><pre class="code">test(<i>&#39;Rapid Fare Hold&#39;</i>, async ({ page }) =&gt; {
+});</pre><p class="small"><a href="#run-2-flow-2">Open the flow with its steps</a></p></details></div></div><div class="group"><header><a href="#persona-run-3">riley</a><span>The Rusher</span></header><div><details class="test"><summary><b>Rapid fare hold</b><span class="arrow" aria-hidden="true">›</span></summary><pre class="code">test(<i>&#39;Rapid fare hold&#39;</i>, async ({ page }) =&gt; {
   await page.goto(<i>&#39;https://trips.example/&#39;</i>);
   await dismissConsentBanner(page);
+  await page.locator(<i>&#39;[id=&quot;to&quot;]&#39;</i>).fill(<i>&#39;London&#39;</i>);
+  await page.locator(<i>&#39;[id=&quot;to&quot;]&#39;</i>).fill(<i>&#39;Paris&#39;</i>);
   await page.goto(<i>&#39;https://trips.example/flights/tp1305&#39;</i>);
   for (let i = 0; i &lt; 2; i++) { try { await page.locator(<i>&#39;[id=&quot;h&quot;]&#39;</i>).click({ timeout: 1000 }); } catch { break; } }
+  // Did not hold when Appwalk ran this flow: the test fails until the problem is fixed.
+  await expect(page.locator(<i>&#39;role=listitem&#39;</i>)).toHaveCount(1);
   await expect(page.getByRole(<i>&#39;heading&#39;</i>, { name: <i>&#39;Prague to Lisbon&#39;</i>, exact: true })).toBeVisible();
-});</pre><p class="small"><a href="#run-3-flow-1">Open the flow with its steps</a></p></details><details class="test"><summary><b>Rapid Alternate Fare Hold</b><span class="arrow" aria-hidden="true">›</span></summary><pre class="code">test(<i>&#39;Rapid Alternate Fare Hold&#39;</i>, async ({ page }) =&gt; {
-  await page.goto(<i>&#39;https://trips.example/&#39;</i>);
-  await dismissConsentBanner(page);
-  await page.locator(<i>&#39;[id=&quot;to&quot;]&#39;</i>).fill(<i>&#39;Lisbon&#39;</i>);
-  await page.getByText(<i>&#39;Lisbon, Portugal (LIS)&#39;</i>, { exact: true }).click();
-  await page.getByText(<i>&#39;Search flights&#39;</i>, { exact: true }).click();
-  await page.locator(<i>&#39;a[href=&quot;/flights/nv88&quot;]&#39;</i>).click();
-  for (let i = 0; i &lt; 2; i++) { try { await page.locator(<i>&#39;[id=&quot;h&quot;]&#39;</i>).click({ timeout: 1000 }); } catch { break; } }
-  await expect(page.getByRole(<i>&#39;heading&#39;</i>, { name: <i>&#39;Prague to Lisbon&#39;</i>, exact: true })).toBeVisible();
-});</pre><p class="small"><a href="#run-3-flow-2">Open the flow with its steps</a></p></details><details class="test"><summary><b>Rapid Fare Hold — Zero-price fare</b><span class="arrow" aria-hidden="true">›</span></summary><pre class="code">test(<i>&#39;Rapid Fare Hold — Zero-price fare&#39;</i>, async ({ page }) =&gt; {
+});</pre><p class="small"><a href="#run-3-flow-1">Open the flow with its steps</a></p></details><details class="test"><summary><b>Rapid fare hold — Higher fare price</b><span class="arrow" aria-hidden="true">›</span></summary><pre class="code">test(<i>&#39;Rapid fare hold — Higher fare price&#39;</i>, async ({ page }) =&gt; {
   const responseFixtures = loadScenario(<i>&#39;flow-002-variant-001&#39;</i>);
   await installFixtures(page.context(), responseFixtures);
   await page.goto(<i>&#39;https://trips.example/&#39;</i>);
   await dismissConsentBanner(page);
+  await page.locator(<i>&#39;[id=&quot;to&quot;]&#39;</i>).fill(<i>&#39;London&#39;</i>);
+  await page.locator(<i>&#39;[id=&quot;to&quot;]&#39;</i>).fill(<i>&#39;Paris&#39;</i>);
   await page.goto(<i>&#39;https://trips.example/flights/tp1305&#39;</i>);
-  await expect(page.getByRole(<i>&#39;note&#39;</i>, { name: <i>&#39;Fare&#39;</i>, exact: true })).toContainText(<i>&#39;0 EUR&#39;</i>);
+  await expect(page.getByRole(<i>&#39;note&#39;</i>, { name: <i>&#39;Fare&#39;</i>, exact: true })).toContainText(<i>&#39;149 EUR&#39;</i>);
   for (let i = 0; i &lt; 2; i++) { try { await page.locator(<i>&#39;[id=&quot;h&quot;]&#39;</i>).click({ timeout: 1000 }); } catch { break; } }
+  // Did not hold when Appwalk ran this flow: the test fails until the problem is fixed.
+  await expect(page.locator(<i>&#39;role=listitem&#39;</i>)).toHaveCount(1);
   await expect(page.getByRole(<i>&#39;heading&#39;</i>, { name: <i>&#39;Prague to Lisbon&#39;</i>, exact: true })).toBeVisible();
-});</pre><p class="small"><a href="#derived-run-3-1-1">Open the flow with its steps</a></p></details><details class="test"><summary><b>Rapid Alternate Fare Hold — Updated fare price</b><span class="arrow" aria-hidden="true">›</span></summary><pre class="code">test(<i>&#39;Rapid Alternate Fare Hold — Updated fare price&#39;</i>, async ({ page }) =&gt; {
-  const responseFixtures = loadScenario(<i>&#39;flow-003-variant-001&#39;</i>);
-  await installFixtures(page.context(), responseFixtures);
-  await page.goto(<i>&#39;https://trips.example/&#39;</i>);
-  await dismissConsentBanner(page);
-  await page.locator(<i>&#39;[id=&quot;to&quot;]&#39;</i>).fill(<i>&#39;Lisbon&#39;</i>);
-  await page.getByText(<i>&#39;Lisbon, Portugal (LIS)&#39;</i>, { exact: true }).click();
-  await page.getByText(<i>&#39;Search flights&#39;</i>, { exact: true }).click();
-  await page.locator(<i>&#39;a[href=&quot;/flights/nv88&quot;]&#39;</i>).click();
-  await expect(page.getByRole(<i>&#39;note&#39;</i>, { name: <i>&#39;Fare&#39;</i>, exact: true })).toContainText(<i>&#39;120 EUR&#39;</i>);
-  for (let i = 0; i &lt; 2; i++) { try { await page.locator(<i>&#39;[id=&quot;h&quot;]&#39;</i>).click({ timeout: 1000 }); } catch { break; } }
-  await expect(page.getByRole(<i>&#39;heading&#39;</i>, { name: <i>&#39;Prague to Lisbon&#39;</i>, exact: true })).toBeVisible();
-});</pre><p class="small"><a href="#derived-run-3-2-1">Open the flow with its steps</a></p></details></div></div></section>
+});</pre><p class="small"><a href="#derived-run-3-1-1">Open the flow with its steps</a></p></details></div></div></section>
 <section class="view" id="variants" data-tab="variants"><h2>Response variants</h2>
     <p class="lead">What if the server answered differently? Appwalk replays a confirmed flow, changes a value in a real response, and checks that the page reacts.</p>
     <div class="cards wide"><article class="card"><header><span class="dot ok"></span><h3>Alternate fare price</h3><span class="state ok">Confirmed</span></header>
     <dl><div><dt>Response</dt><dd><code>GET /api/flights/tp1305</code></dd></div>
-    <div><dt>Changed</dt><dd><div><code>price</code> <span class="muted">129</span> <span aria-label="changed to">→</span> <b>149</b></div></dd></div>
-    <div><dt>Page must show</dt><dd><b class="target" title="role=note[name=&quot;Fare&quot;]">Fare</b> <span class="muted">note</span> contains <span class="value">149 EUR</span></dd></div></dl>
+    <div><dt>Changed</dt><dd><div><code>price</code> <span class="muted">129</span> <span aria-label="changed to">→</span> <b>130</b></div></dd></div>
+    <div><dt>Page must show</dt><dd><b class="target" title="role=note[name=&quot;Fare&quot;]">Fare</b> <span class="muted">note</span> contains <span class="value">130 EUR</span></dd></div></dl>
     
-    <p class="muted small">Variant of <a href="#run-1-flow-1">Search and filter flights</a> · <a href="#derived-run-1-1-1">Steps of this variant</a></p>
-    <details class="fold button"><summary>Show test</summary><pre class="code">test(<i>&#39;Search and filter flights — Alternate fare price&#39;</i>, async ({ page }) =&gt; {
+    <p class="muted small">Variant of <a href="#run-1-flow-1">Search Lisbon flights</a> · <a href="#derived-run-1-1-1">Steps of this variant</a></p>
+    <details class="fold button"><summary>Show test</summary><pre class="code">test(<i>&#39;Search Lisbon flights — Alternate fare price&#39;</i>, async ({ page }) =&gt; {
   const responseFixtures = loadScenario(<i>&#39;flow-001-variant-001&#39;</i>);
   await installFixtures(page.context(), responseFixtures);
   await page.goto(<i>&#39;https://trips.example/&#39;</i>);
@@ -325,99 +312,84 @@
   await page.locator(<i>&#39;[id=&quot;to&quot;]&#39;</i>).fill(<i>&#39;Lisbon&#39;</i>);
   await page.getByText(<i>&#39;Lisbon, Portugal (LIS)&#39;</i>, { exact: true }).click();
   await page.getByText(<i>&#39;Search flights&#39;</i>, { exact: true }).click();
-  await expect(page.locator(<i>&#39;role=heading[level=1]&#39;</i>)).toContainText(<i>&#39;PRG to LIS&#39;</i>);
   await page.locator(<i>&#39;[id=&quot;s&quot;]&#39;</i>).selectOption(<i>&#39;price&#39;</i>);
   await expect(page.locator(<i>&#39;[id=&quot;s&quot;]&#39;</i>)).toHaveValue(<i>&#39;price&#39;</i>);
   await page.locator(<i>&#39;[id=&quot;dir&quot;]&#39;</i>).check();
   await page.locator(<i>&#39;a[href=&quot;/flights/tp1305&quot;]&#39;</i>).click();
-  await expect(page.getByRole(<i>&#39;note&#39;</i>, { name: <i>&#39;Fare&#39;</i>, exact: true })).toContainText(<i>&#39;149 EUR&#39;</i>);
+  await expect(page.getByRole(<i>&#39;note&#39;</i>, { name: <i>&#39;Fare&#39;</i>, exact: true })).toContainText(<i>&#39;130 EUR&#39;</i>);
+  await expect(page.locator(<i>&#39;role=heading[level=&quot;1&quot;]&#39;</i>)).toContainText(<i>&#39;Prague to Lisbon&#39;</i>);
   await expect(page.getByRole(<i>&#39;heading&#39;</i>, { name: <i>&#39;Prague to Lisbon&#39;</i>, exact: true })).toBeVisible();
 });</pre></details>
-  </article><article class="card"><header><span class="dot ok"></span><h3>Zero-price fare</h3><span class="state ok">Confirmed</span></header>
+  </article><article class="card"><header><span class="dot ok"></span><h3>Higher fare price</h3><span class="state ok">Confirmed</span></header>
     <dl><div><dt>Response</dt><dd><code>GET /api/flights/tp1305</code></dd></div>
-    <div><dt>Changed</dt><dd><div><code>price</code> <span class="muted">129</span> <span aria-label="changed to">→</span> <b>0</b></div></dd></div>
-    <div><dt>Page must show</dt><dd><b class="target" title="role=note[name=&quot;Fare&quot;]">Fare</b> <span class="muted">note</span> contains <span class="value">0 EUR</span></dd></div></dl>
+    <div><dt>Changed</dt><dd><div><code>price</code> <span class="muted">129</span> <span aria-label="changed to">→</span> <b>149</b></div></dd></div>
+    <div><dt>Page must show</dt><dd><b class="target" title="role=note[name=&quot;Fare&quot;]">Fare</b> <span class="muted">note</span> contains <span class="value">149 EUR</span></dd></div></dl>
     
-    <p class="muted small">Variant of <a href="#run-3-flow-1">Rapid Fare Hold</a> · <a href="#derived-run-3-1-1">Steps of this variant</a></p>
-    <details class="fold button"><summary>Show test</summary><pre class="code">test(<i>&#39;Rapid Fare Hold — Zero-price fare&#39;</i>, async ({ page }) =&gt; {
+    <p class="muted small">Variant of <a href="#run-3-flow-1">Rapid fare hold</a> · <a href="#derived-run-3-1-1">Steps of this variant</a></p>
+    <details class="fold button"><summary>Show test</summary><pre class="code">test(<i>&#39;Rapid fare hold — Higher fare price&#39;</i>, async ({ page }) =&gt; {
   const responseFixtures = loadScenario(<i>&#39;flow-002-variant-001&#39;</i>);
   await installFixtures(page.context(), responseFixtures);
   await page.goto(<i>&#39;https://trips.example/&#39;</i>);
   await dismissConsentBanner(page);
+  await page.locator(<i>&#39;[id=&quot;to&quot;]&#39;</i>).fill(<i>&#39;London&#39;</i>);
+  await page.locator(<i>&#39;[id=&quot;to&quot;]&#39;</i>).fill(<i>&#39;Paris&#39;</i>);
   await page.goto(<i>&#39;https://trips.example/flights/tp1305&#39;</i>);
-  await expect(page.getByRole(<i>&#39;note&#39;</i>, { name: <i>&#39;Fare&#39;</i>, exact: true })).toContainText(<i>&#39;0 EUR&#39;</i>);
+  await expect(page.getByRole(<i>&#39;note&#39;</i>, { name: <i>&#39;Fare&#39;</i>, exact: true })).toContainText(<i>&#39;149 EUR&#39;</i>);
   for (let i = 0; i &lt; 2; i++) { try { await page.locator(<i>&#39;[id=&quot;h&quot;]&#39;</i>).click({ timeout: 1000 }); } catch { break; } }
-  await expect(page.getByRole(<i>&#39;heading&#39;</i>, { name: <i>&#39;Prague to Lisbon&#39;</i>, exact: true })).toBeVisible();
-});</pre></details>
-  </article><article class="card"><header><span class="dot ok"></span><h3>Updated fare price</h3><span class="state ok">Confirmed</span></header>
-    <dl><div><dt>Response</dt><dd><code>GET /api/flights/nv88</code></dd></div>
-    <div><dt>Changed</dt><dd><div><code>price</code> <span class="muted">98</span> <span aria-label="changed to">→</span> <b>120</b></div></dd></div>
-    <div><dt>Page must show</dt><dd><b class="target" title="role=note[name=&quot;Fare&quot;]">Fare</b> <span class="muted">note</span> contains <span class="value">120 EUR</span></dd></div></dl>
-    
-    <p class="muted small">Variant of <a href="#run-3-flow-2">Rapid Alternate Fare Hold</a> · <a href="#derived-run-3-2-1">Steps of this variant</a></p>
-    <details class="fold button"><summary>Show test</summary><pre class="code">test(<i>&#39;Rapid Alternate Fare Hold — Updated fare price&#39;</i>, async ({ page }) =&gt; {
-  const responseFixtures = loadScenario(<i>&#39;flow-003-variant-001&#39;</i>);
-  await installFixtures(page.context(), responseFixtures);
-  await page.goto(<i>&#39;https://trips.example/&#39;</i>);
-  await dismissConsentBanner(page);
-  await page.locator(<i>&#39;[id=&quot;to&quot;]&#39;</i>).fill(<i>&#39;Lisbon&#39;</i>);
-  await page.getByText(<i>&#39;Lisbon, Portugal (LIS)&#39;</i>, { exact: true }).click();
-  await page.getByText(<i>&#39;Search flights&#39;</i>, { exact: true }).click();
-  await page.locator(<i>&#39;a[href=&quot;/flights/nv88&quot;]&#39;</i>).click();
-  await expect(page.getByRole(<i>&#39;note&#39;</i>, { name: <i>&#39;Fare&#39;</i>, exact: true })).toContainText(<i>&#39;120 EUR&#39;</i>);
-  for (let i = 0; i &lt; 2; i++) { try { await page.locator(<i>&#39;[id=&quot;h&quot;]&#39;</i>).click({ timeout: 1000 }); } catch { break; } }
+  // Did not hold when Appwalk ran this flow: the test fails until the problem is fixed.
+  await expect(page.locator(<i>&#39;role=listitem&#39;</i>)).toHaveCount(1);
   await expect(page.getByRole(<i>&#39;heading&#39;</i>, { name: <i>&#39;Prague to Lisbon&#39;</i>, exact: true })).toBeVisible();
 });</pre></details>
   </article></div>
   </section>
-<section class="view" id="coverage" data-tab="coverage"><h2>Coverage</h2><p class="lead">The personas reached 15 addresses in 46 requests. 1 of them failed at least once.</p>
+<section class="view" id="coverage" data-tab="coverage"><h2>Coverage</h2><p class="lead">The personas reached 15 addresses in 52 requests. 1 of them failed at least once.</p>
     
     <ul class="endpoints"><li><span class="muted">GET</span><code>/admin</code><span class="muted who">iris</span><span class="visits">1×</span><span class="critical">404</span></li></ul>
-    <h3>All addresses</h3><details class="fold group-fold"><summary><b>api</b><span class="muted">7 addresses, 22 requests</span></summary><ul class="endpoints"><li><span class="muted">GET</span><code>/api/airports</code><span class="muted who">iris, noah, riley</span><span class="visits">8×</span><span class="muted">200</span></li><li><span class="muted">GET</span><code>/api/bookings</code><span class="muted who">iris, noah, riley</span><span class="visits">4×</span><span class="muted">200</span></li><li><span class="muted">GET</span><code>/api/search</code><span class="muted who">noah, riley</span><span class="visits">3×</span><span class="muted">200</span></li><li><span class="muted">GET</span><code>/api/bookings/B-2041</code><span class="muted who">iris, noah, riley</span><span class="visits">3×</span><span class="muted">200</span></li><li><span class="muted">GET</span><code>/api/flights/tp1305</code><span class="muted who">noah, riley</span><span class="visits">2×</span><span class="muted">200</span></li><li><span class="muted">GET</span><code>/api/bookings/B-2042</code><span class="muted who">iris</span><span class="visits">1×</span><span class="muted">200</span></li><li><span class="muted">GET</span><code>/api/flights/nv88</code><span class="muted who">riley</span><span class="visits">1×</span><span class="muted">200</span></li></ul></details><details class="fold group-fold"><summary><b>(root)</b><span class="muted">1 address, 9 requests</span></summary><ul class="endpoints"><li><span class="muted">GET</span><code>/</code><span class="muted who">iris, noah, riley</span><span class="visits">9×</span><span class="muted">200</span></li></ul></details><details class="fold group-fold"><summary><b>bookings</b><span class="muted">3 addresses, 8 requests</span></summary><ul class="endpoints"><li><span class="muted">GET</span><code>/bookings</code><span class="muted who">iris, noah, riley</span><span class="visits">4×</span><span class="muted">200</span></li><li><span class="muted">GET</span><code>/bookings/B-2041</code><span class="muted who">iris, noah, riley</span><span class="visits">3×</span><span class="muted">200</span></li><li><span class="muted">GET</span><code>/bookings/B-2042</code><span class="muted who">iris</span><span class="visits">1×</span><span class="muted">200</span></li></ul></details><details class="fold group-fold"><summary><b>search</b><span class="muted">1 address, 3 requests</span></summary><ul class="endpoints"><li><span class="muted">GET</span><code>/search</code><span class="muted who">noah, riley</span><span class="visits">3×</span><span class="muted">200</span></li></ul></details><details class="fold group-fold"><summary><b>flights</b><span class="muted">2 addresses, 3 requests</span></summary><ul class="endpoints"><li><span class="muted">GET</span><code>/flights/tp1305</code><span class="muted who">noah, riley</span><span class="visits">2×</span><span class="muted">200</span></li><li><span class="muted">GET</span><code>/flights/nv88</code><span class="muted who">riley</span><span class="visits">1×</span><span class="muted">200</span></li></ul></details><details class="fold group-fold"><summary><b>admin</b><span class="muted">1 address, 1 request</span><span class="critical">1 error</span></summary><ul class="endpoints"><li><span class="muted">GET</span><code>/admin</code><span class="muted who">iris</span><span class="visits">1×</span><span class="critical">404</span></li></ul></details>
+    <h3>All addresses</h3><details class="fold group-fold"><summary><b>api</b><span class="muted">7 addresses, 28 requests</span></summary><ul class="endpoints"><li><span class="muted">GET</span><code>/api/airports</code><span class="muted who">iris, noah, riley</span><span class="visits">14×</span><span class="muted">200</span></li><li><span class="muted">GET</span><code>/api/bookings</code><span class="muted who">iris, noah, riley</span><span class="visits">5×</span><span class="muted">200</span></li><li><span class="muted">GET</span><code>/api/bookings/B-2041</code><span class="muted who">iris, noah</span><span class="visits">3×</span><span class="muted">200</span></li><li><span class="muted">GET</span><code>/api/search</code><span class="muted who">noah, riley</span><span class="visits">2×</span><span class="muted">200</span></li><li><span class="muted">GET</span><code>/api/flights/tp1305</code><span class="muted who">noah, riley</span><span class="visits">2×</span><span class="muted">200</span></li><li><span class="muted">GET</span><code>/api/bookings/B-2042</code><span class="muted who">iris</span><span class="visits">1×</span><span class="muted">200</span></li><li><span class="muted">GET</span><code>/api/flights/sl204</code><span class="muted who">riley</span><span class="visits">1×</span><span class="muted">200</span></li></ul></details><details class="fold group-fold"><summary><b>(root)</b><span class="muted">1 address, 9 requests</span></summary><ul class="endpoints"><li><span class="muted">GET</span><code>/</code><span class="muted who">iris, noah, riley</span><span class="visits">9×</span><span class="muted">200</span></li></ul></details><details class="fold group-fold"><summary><b>bookings</b><span class="muted">3 addresses, 9 requests</span></summary><ul class="endpoints"><li><span class="muted">GET</span><code>/bookings</code><span class="muted who">iris, noah, riley</span><span class="visits">5×</span><span class="muted">200</span></li><li><span class="muted">GET</span><code>/bookings/B-2041</code><span class="muted who">iris, noah</span><span class="visits">3×</span><span class="muted">200</span></li><li><span class="muted">GET</span><code>/bookings/B-2042</code><span class="muted who">iris</span><span class="visits">1×</span><span class="muted">200</span></li></ul></details><details class="fold group-fold"><summary><b>flights</b><span class="muted">2 addresses, 3 requests</span></summary><ul class="endpoints"><li><span class="muted">GET</span><code>/flights/tp1305</code><span class="muted who">noah, riley</span><span class="visits">2×</span><span class="muted">200</span></li><li><span class="muted">GET</span><code>/flights/sl204</code><span class="muted who">riley</span><span class="visits">1×</span><span class="muted">200</span></li></ul></details><details class="fold group-fold"><summary><b>search</b><span class="muted">1 address, 2 requests</span></summary><ul class="endpoints"><li><span class="muted">GET</span><code>/search</code><span class="muted who">noah, riley</span><span class="visits">2×</span><span class="muted">200</span></li></ul></details><details class="fold group-fold"><summary><b>admin</b><span class="muted">1 address, 1 request</span><span class="critical">1 error</span></summary><ul class="endpoints"><li><span class="muted">GET</span><code>/admin</code><span class="muted who">iris</span><span class="visits">1×</span><span class="critical">404</span></li></ul></details>
   </section>
 <section class="view" id="persona-run-1" data-tab="personas"><a class="back" href="#personas">‹ Personas</a>
     <header class="title"><h2>noah <span>The Newcomer</span></h2>
       <p>A first-time visitor taking the most direct, obvious path a normal user would; a confusing control is a usability finding, not something to push through.</p>
-      <p class="small"><span class="state ok">1 replay confirmed</span>, <span class="state open">2 not confirmed</span></p><p class="muted small">Uses the app normally · exploration completed</p></header>
+      <p class="small"><span class="state ok">1 confirmed to work</span>, <span class="state open">2 not confirmed</span></p><p class="muted small">Uses the app normally · exploration completed</p></header>
     
     <h4>Scope</h4><p>Search for a flight to Lisbon, look at its fare, and use the filters on the results</p>
     <h4>Expectations</h4><ol class="expectations"><li>The fare page shows the route as its heading <span class="chip success">met</span></li><li>Results can be sorted by price <span class="chip success">met</span></li></ol>
-    <div class="rows"><a class="row" data-state="ok" href="#run-1-flow-1"><span class="dot ok"></span><b>Search and filter flights</b><span class="tag">1 variant</span><span class="tag">test</span><span class="state ok">Replay confirmed</span><span class="arrow" aria-hidden="true">›</span></a><a class="row" data-state="open" href="#run-1-flow-2"><span class="dot open"></span><b>Review trip booking</b><span class="state open">Not confirmed</span><span class="arrow" aria-hidden="true">›</span></a><a class="row" data-state="open" href="#run-1-flow-3"><span class="dot open"></span><b>Search Lisbon flights</b><span class="state open">Not confirmed</span><span class="arrow" aria-hidden="true">›</span></a></div>
+    <div class="rows"><a class="row" data-state="ok" href="#run-1-flow-1"><span class="dot ok"></span><b>Search Lisbon flights</b><span class="tag">1 variant</span><span class="tag">test</span><span class="state ok">Confirmed to work</span><span class="arrow" aria-hidden="true">›</span></a><a class="row" data-state="open" href="#run-1-flow-2"><span class="dot open"></span><b>Alternate Flight Search</b><span class="state open">Not confirmed</span><span class="arrow" aria-hidden="true">›</span></a><a class="row" data-state="open" href="#run-1-flow-3"><span class="dot open"></span><b>Review trip booking</b><span class="state open">Not confirmed</span><span class="arrow" aria-hidden="true">›</span></a></div>
     
   </section>
 <section class="view" id="persona-run-2" data-tab="personas"><a class="back" href="#personas">‹ Personas</a>
     <header class="title"><h2>iris <span>The ID Swapper</span></h2>
       <p>As an ordinary logged-in user, tries a neighboring resource ID (horizontal/IDOR) or an admin-looking URL it was never linked to (vertical/privilege escalation).</p>
-      <p class="small"><span class="state bad">1 confirmed problem</span>, <span class="state ok">1 replay confirmed</span>, <span class="state open">3 not confirmed</span></p><p class="muted small">Tries to break things · exploration completed</p></header>
+      <p class="small"><span class="state bad">1 confirmed problem</span>, <span class="state ok">1 confirmed to work</span>, <span class="state open">3 not confirmed</span></p><p class="muted small">Tries to break things · exploration completed</p></header>
     
     <h4>Scope</h4><p>Bookings under My trips</p>
     <h4>Expectations</h4><ol class="expectations"><li>Another traveller&#39;s booking cannot be opened <a class="chip warning" href="#run-2-flow-1">see the problem</a></li></ol>
-    <div class="rows"><a class="row" data-state="bad" href="#run-2-flow-1"><span class="dot bad"></span><b>Booking IDOR access</b><span class="state bad">Confirmed problem</span><span class="arrow" aria-hidden="true">›</span></a><a class="row" data-state="ok" href="#run-2-flow-2"><span class="dot ok"></span><b>Admin route access check</b><span class="tag">test</span><span class="state ok">Replay confirmed</span><span class="arrow" aria-hidden="true">›</span></a><a class="row" data-state="open" href="#run-2-flow-3"><span class="dot open"></span><b>Bookings API privilege check</b><span class="state open">Not confirmed</span><span class="arrow" aria-hidden="true">›</span></a><a class="row" data-state="open" href="#run-2-flow-4"><span class="dot open"></span><b>Flight Search Validation</b><span class="state open">Not confirmed</span><span class="arrow" aria-hidden="true">›</span></a><a class="row" data-state="open" href="#run-2-flow-5"><span class="dot open"></span><b>Alternate Destination Lookup</b><span class="state open">Not confirmed</span><span class="arrow" aria-hidden="true">›</span></a></div>
+    <div class="rows"><a class="row" data-state="bad" href="#run-2-flow-1"><span class="dot bad"></span><b>Booking IDOR exposure</b><span class="state bad">Confirmed problem</span><span class="arrow" aria-hidden="true">›</span></a><a class="row" data-state="ok" href="#run-2-flow-2"><span class="dot ok"></span><b>Admin route access check</b><span class="tag">test</span><span class="state ok">Confirmed to work</span><span class="arrow" aria-hidden="true">›</span></a><a class="row" data-state="open" href="#run-2-flow-3"><span class="dot open"></span><b>Review own booking detail</b><span class="state open">Not confirmed</span><span class="arrow" aria-hidden="true">›</span></a><a class="row" data-state="open" href="#run-2-flow-4"><span class="dot open"></span><b>Inspect booking management options</b><span class="state open">Not confirmed</span><span class="arrow" aria-hidden="true">›</span></a><a class="row" data-state="open" href="#run-2-flow-5"><span class="dot open"></span><b>Booking API ownership check</b><span class="state open">Not confirmed</span><span class="arrow" aria-hidden="true">›</span></a></div>
     
   </section>
 <section class="view" id="persona-run-3" data-tab="personas"><a class="back" href="#personas">‹ Personas</a>
     <header class="title"><h2>riley <span>The Rusher</span></h2>
       <p>Fires the same action rapidly back-to-back via the burst tool, checking for a duplicate submission or a control that stayed active when it should have disabled itself.</p>
-      <p class="small"><span class="state check">2 to check</span>, <span class="state open">1 not confirmed</span></p><p class="muted small">Tries to break things · exploration completed</p></header>
+      <p class="small"><span class="state check">1 to check</span>, <span class="state open">1 not confirmed</span></p><p class="muted small">Tries to break things · exploration completed</p></header>
     
     <h4>Scope</h4><p>Holding a fare on the flight page /flights/tp1305</p>
     <h4>Expectations</h4><ol class="expectations"><li>Holding a fare twice quickly holds it only once <span class="chip critical">violated</span></li></ol>
-    <div class="rows"><a class="row" data-state="check" href="#run-3-flow-1"><span class="dot check"></span><b>Rapid Fare Hold</b><span class="tag">1 variant</span><span class="tag">test</span><span class="state check">To check</span><span class="arrow" aria-hidden="true">›</span></a><a class="row" data-state="check" href="#run-3-flow-2"><span class="dot check"></span><b>Rapid Alternate Fare Hold</b><span class="tag">1 variant</span><span class="tag">test</span><span class="state check">To check</span><span class="arrow" aria-hidden="true">›</span></a><a class="row" data-state="open" href="#run-3-flow-3"><span class="dot open"></span><b>Inspect Existing Trip</b><span class="state open">Not confirmed</span><span class="arrow" aria-hidden="true">›</span></a></div>
+    <div class="rows"><a class="row" data-state="check" href="#run-3-flow-1"><span class="dot check"></span><b>Rapid fare hold</b><span class="tag">1 variant</span><span class="tag">test</span><span class="state check">To check</span><span class="arrow" aria-hidden="true">›</span></a><a class="row" data-state="open" href="#run-3-flow-2"><span class="dot open"></span><b>Inspect alternate fare</b><span class="state open">Not confirmed</span><span class="arrow" aria-hidden="true">›</span></a></div>
     
   </section>
 <section class="view" id="run-1-flow-1" data-tab="personas">
     <a class="back" href="#persona-run-1">‹ noah</a>
-    <header class="title"><span class="badge ok">Replay confirmed</span><h2>Search and filter flights</h2>
-      <p class="muted">Tried by <a href="#persona-run-1">noah</a>, The Newcomer · verified in discovery</p></header>
-    <div class="columns"><div class="story"><h4>What the persona did</h4><p>Searched for flights to Lisbon, sorted the results by price, applied the direct-flight filter, and opened a fare detail showing the route, price, and refund terms.</p></div>
-      <div><h4>Steps</h4><ol class="steps"><li><span class="verb">Fill</span> <code>[id=&quot;to&quot;]</code> <span class="value">Lisbon</span></li><li><span class="verb">Click</span> <b class="target" title="text=&quot;Lisbon, Portugal (LIS)&quot;">Lisbon, Portugal (LIS)</b> <span class="muted">text</span></li><li><span class="verb">Click</span> <b class="target" title="text=&quot;Search flights&quot;">Search flights</b> <span class="muted">text</span></li><li><span class="verb">Verify expectation</span> <code>role=heading[level=1]</code> <span class="value">PRG to LIS</span><div class="step-note success">expectation 1 met</div></li><li><span class="verb">Select</span> <code>[id=&quot;s&quot;]</code> <span class="value">price</span></li><li><span class="verb">Verify expectation</span> <code>[id=&quot;s&quot;]</code> <span class="value">price</span><div class="step-note success">expectation 2 met</div></li><li><span class="verb">Check</span> <code>[id=&quot;dir&quot;]</code></li><li><span class="verb">Click</span> <code>a[href=&quot;/flights/tp1305&quot;]</code></li></ol></div></div>
+    <header class="title"><span class="badge ok">Confirmed to work</span><h2>Search Lisbon flights</h2>
+      <p class="muted">Tried by <a href="#persona-run-1">noah</a>, The Newcomer · verified in discovery · replay confirmed</p></header>
+    <div class="columns"><div class="story"><h4>What the persona did</h4><p>Searched Prague to Lisbon, sorted results by price, applied the direct-flight filter, and opened a fare to review its price and terms.</p></div>
+      <div><h4>Steps</h4><ol class="steps"><li><span class="verb">Fill</span> <code>[id=&quot;to&quot;]</code> <span class="value">Lisbon</span></li><li><span class="verb">Click</span> <b class="target" title="text=&quot;Lisbon, Portugal (LIS)&quot;">Lisbon, Portugal (LIS)</b> <span class="muted">text</span></li><li><span class="verb">Click</span> <b class="target" title="text=&quot;Search flights&quot;">Search flights</b> <span class="muted">text</span></li><li><span class="verb">Select</span> <code>[id=&quot;s&quot;]</code> <span class="value">price</span></li><li><span class="verb">Verify expectation</span> <code>[id=&quot;s&quot;]</code> <span class="value">price</span><div class="step-note success">expectation 2 met</div></li><li><span class="verb">Check</span> <code>[id=&quot;dir&quot;]</code></li><li><span class="verb">Click</span> <code>a[href=&quot;/flights/tp1305&quot;]</code></li><li><span class="verb">Verify expectation</span> <code>role=heading[level=&quot;1&quot;]</code> <span class="value">Prague to Lisbon</span><div class="step-note success">expectation 1 met</div></li></ol></div></div>
     <section class="variants"><h3>Response variants</h3><p class="muted">The same flow, replayed with a changed answer from the server: planning completed, 3 responses captured, 1 proposed, 1 confirmed, 0 rejected.</p><div class="cards wide"><article class="card"><header><span class="dot ok"></span><h3>Alternate fare price</h3><span class="state ok">Confirmed</span></header>
     <dl><div><dt>Response</dt><dd><code>GET /api/flights/tp1305</code></dd></div>
-    <div><dt>Changed</dt><dd><div><code>price</code> <span class="muted">129</span> <span aria-label="changed to">→</span> <b>149</b></div></dd></div>
-    <div><dt>Page must show</dt><dd><b class="target" title="role=note[name=&quot;Fare&quot;]">Fare</b> <span class="muted">note</span> contains <span class="value">149 EUR</span></dd></div></dl>
+    <div><dt>Changed</dt><dd><div><code>price</code> <span class="muted">129</span> <span aria-label="changed to">→</span> <b>130</b></div></dd></div>
+    <div><dt>Page must show</dt><dd><b class="target" title="role=note[name=&quot;Fare&quot;]">Fare</b> <span class="muted">note</span> contains <span class="value">130 EUR</span></dd></div></dl>
     
     <p class="muted small"><a href="#derived-run-1-1-1">Steps of this variant</a></p>
-    <details class="fold button"><summary>Show test</summary><pre class="code">test(<i>&#39;Search and filter flights — Alternate fare price&#39;</i>, async ({ page }) =&gt; {
+    <details class="fold button"><summary>Show test</summary><pre class="code">test(<i>&#39;Search Lisbon flights — Alternate fare price&#39;</i>, async ({ page }) =&gt; {
   const responseFixtures = loadScenario(<i>&#39;flow-001-variant-001&#39;</i>);
   await installFixtures(page.context(), responseFixtures);
   await page.goto(<i>&#39;https://trips.example/&#39;</i>);
@@ -425,58 +397,58 @@
   await page.locator(<i>&#39;[id=&quot;to&quot;]&#39;</i>).fill(<i>&#39;Lisbon&#39;</i>);
   await page.getByText(<i>&#39;Lisbon, Portugal (LIS)&#39;</i>, { exact: true }).click();
   await page.getByText(<i>&#39;Search flights&#39;</i>, { exact: true }).click();
-  await expect(page.locator(<i>&#39;role=heading[level=1]&#39;</i>)).toContainText(<i>&#39;PRG to LIS&#39;</i>);
   await page.locator(<i>&#39;[id=&quot;s&quot;]&#39;</i>).selectOption(<i>&#39;price&#39;</i>);
   await expect(page.locator(<i>&#39;[id=&quot;s&quot;]&#39;</i>)).toHaveValue(<i>&#39;price&#39;</i>);
   await page.locator(<i>&#39;[id=&quot;dir&quot;]&#39;</i>).check();
   await page.locator(<i>&#39;a[href=&quot;/flights/tp1305&quot;]&#39;</i>).click();
-  await expect(page.getByRole(<i>&#39;note&#39;</i>, { name: <i>&#39;Fare&#39;</i>, exact: true })).toContainText(<i>&#39;149 EUR&#39;</i>);
+  await expect(page.getByRole(<i>&#39;note&#39;</i>, { name: <i>&#39;Fare&#39;</i>, exact: true })).toContainText(<i>&#39;130 EUR&#39;</i>);
+  await expect(page.locator(<i>&#39;role=heading[level=&quot;1&quot;]&#39;</i>)).toContainText(<i>&#39;Prague to Lisbon&#39;</i>);
   await expect(page.getByRole(<i>&#39;heading&#39;</i>, { name: <i>&#39;Prague to Lisbon&#39;</i>, exact: true })).toBeVisible();
 });</pre></details>
   </article></div></section>
-    <h3>Generated test</h3><pre class="code">test(<i>&#39;Search and filter flights&#39;</i>, async ({ page }) =&gt; {
+    <h3>Generated test</h3><pre class="code">test(<i>&#39;Search Lisbon flights&#39;</i>, async ({ page }) =&gt; {
   await page.goto(<i>&#39;https://trips.example/&#39;</i>);
   await dismissConsentBanner(page);
   await page.locator(<i>&#39;[id=&quot;to&quot;]&#39;</i>).fill(<i>&#39;Lisbon&#39;</i>);
   await page.getByText(<i>&#39;Lisbon, Portugal (LIS)&#39;</i>, { exact: true }).click();
   await page.getByText(<i>&#39;Search flights&#39;</i>, { exact: true }).click();
-  await expect(page.locator(<i>&#39;role=heading[level=1]&#39;</i>)).toContainText(<i>&#39;PRG to LIS&#39;</i>);
   await page.locator(<i>&#39;[id=&quot;s&quot;]&#39;</i>).selectOption(<i>&#39;price&#39;</i>);
   await expect(page.locator(<i>&#39;[id=&quot;s&quot;]&#39;</i>)).toHaveValue(<i>&#39;price&#39;</i>);
   await page.locator(<i>&#39;[id=&quot;dir&quot;]&#39;</i>).check();
   await page.locator(<i>&#39;a[href=&quot;/flights/tp1305&quot;]&#39;</i>).click();
+  await expect(page.locator(<i>&#39;role=heading[level=&quot;1&quot;]&#39;</i>)).toContainText(<i>&#39;Prague to Lisbon&#39;</i>);
   await expect(page.getByRole(<i>&#39;heading&#39;</i>, { name: <i>&#39;Prague to Lisbon&#39;</i>, exact: true })).toBeVisible();
 });</pre>
-    <nav class="neighbours" aria-label="Other flows"><span></span><a class="next" href="#run-1-flow-2"><span class="muted">Next</span>Review trip booking</a></nav>
+    <nav class="neighbours" aria-label="Other flows"><span></span><a class="next" href="#run-1-flow-2"><span class="muted">Next</span>Alternate Flight Search</a></nav>
   </section>
 <section class="view" id="run-1-flow-2" data-tab="personas">
     <a class="back" href="#persona-run-1">‹ noah</a>
-    <header class="title"><span class="badge open">Not confirmed</span><h2>Review trip booking</h2>
+    <header class="title"><span class="badge open">Not confirmed</span><h2>Alternate Flight Search</h2>
       <p class="muted">Tried by <a href="#persona-run-1">noah</a>, The Newcomer · not verified in discovery</p></header>
-    <div class="columns"><div class="story"><h4>What the persona did</h4><p>Opened My trips and reviewed the confirmed Prague-to-Lisbon booking, including its travel date and total fare.</p><h4>Why it is not confirmed</h4><p>The persona did not reach a result that could be verified, so the flow was not replayed.</p></div>
-      <div><h4>Steps</h4><ol class="steps"><li><span class="verb">Click</span> <code>a[href=&quot;/bookings&quot;]</code></li><li><span class="verb">Click</span> <code>a[href=&quot;/bookings/B-2041&quot;]</code></li></ol></div></div>
+    <div class="columns"><div class="story"><h4>What the persona did</h4><p>Tried searching for a different destination from Prague, but the airport picker returned no matches for the alternate city queries, so I could not reach another results or fare page.</p><h4>Why it is not confirmed</h4><p>The persona did not reach a result that could be verified, so the flow was not replayed.</p></div>
+      <div><h4>Steps</h4><ol class="steps"><li><span class="verb">Fill</span> <code>[id=&quot;to&quot;]</code> <span class="value">Rome</span></li><li><span class="verb">Fill</span> <code>[id=&quot;to&quot;]</code> <span class="value">Paris</span></li><li><span class="verb">Fill</span> <code>[id=&quot;to&quot;]</code> <span class="value">LHR</span></li><li><span class="verb">Fill</span> <code>[id=&quot;to&quot;]</code> <span class="value">Berlin</span></li></ol></div></div>
     
     
-    <nav class="neighbours" aria-label="Other flows"><a class="previous" href="#run-1-flow-1"><span class="muted">Previous</span>Search and filter flights</a><a class="next" href="#run-1-flow-3"><span class="muted">Next</span>Search Lisbon flights</a></nav>
+    <nav class="neighbours" aria-label="Other flows"><a class="previous" href="#run-1-flow-1"><span class="muted">Previous</span>Search Lisbon flights</a><a class="next" href="#run-1-flow-3"><span class="muted">Next</span>Review trip booking</a></nav>
   </section>
 <section class="view" id="run-1-flow-3" data-tab="personas">
     <a class="back" href="#persona-run-1">‹ noah</a>
-    <header class="title"><span class="badge open">Not confirmed</span><h2>Search Lisbon flights</h2>
+    <header class="title"><span class="badge open">Not confirmed</span><h2>Review trip booking</h2>
       <p class="muted">Tried by <a href="#persona-run-1">noah</a>, The Newcomer · not verified in discovery</p></header>
-    <div class="columns"><div class="story"><h4>What the persona did</h4><p>Selected Lisbon from Prague, changed the departure date, and searched; the results page displayed the route and three fares with direct-only and sorting controls available. The results were still sorted by departure, so price sorting was not changed in this flow.</p><h4>Why it is not confirmed</h4><p>The persona did not reach a result that could be verified, so the flow was not replayed.</p></div>
-      <div><h4>Steps</h4><ol class="steps"><li><span class="verb">Fill</span> <code>[id=&quot;to&quot;]</code> <span class="value">Lisbon</span></li><li><span class="verb">Click</span> <b class="target" title="text=&quot;Lisbon, Portugal (LIS)&quot;">Lisbon, Portugal (LIS)</b> <span class="muted">text</span></li><li><span class="verb">Fill</span> <code>[id=&quot;d&quot;]</code> <span class="value">2027-03-15</span></li><li><span class="verb">Click</span> <b class="target" title="text=&quot;Search flights&quot;">Search flights</b> <span class="muted">text</span></li></ol></div></div>
+    <div class="columns"><div class="story"><h4>What the persona did</h4><p>Opened My trips and reviewed the listed booking’s route, travel date, confirmation status, and total fare.</p><h4>Why it is not confirmed</h4><p>The persona did not reach a result that could be verified, so the flow was not replayed.</p></div>
+      <div><h4>Steps</h4><ol class="steps"><li><span class="verb">Click</span> <code>a[href=&quot;/bookings&quot;]</code></li><li><span class="verb">Click</span> <code>a[href=&quot;/bookings/B-2041&quot;]</code></li></ol></div></div>
     
     
-    <nav class="neighbours" aria-label="Other flows"><a class="previous" href="#run-1-flow-2"><span class="muted">Previous</span>Review trip booking</a><span></span></nav>
+    <nav class="neighbours" aria-label="Other flows"><a class="previous" href="#run-1-flow-2"><span class="muted">Previous</span>Alternate Flight Search</a><span></span></nav>
   </section>
 <section class="view" id="derived-run-1-1-1" data-tab="variants">
-    <a class="back" href="#run-1-flow-1">‹ Search and filter flights</a>
-    <header class="title"><span class="badge ok">Replay confirmed</span><h2>Search and filter flights — Alternate fare price</h2>
+    <a class="back" href="#run-1-flow-1">‹ Search Lisbon flights</a>
+    <header class="title"><span class="badge ok">Variant confirmed</span><h2>Search Lisbon flights — Alternate fare price</h2>
       <p class="muted">Tried by <a href="#persona-run-1">noah</a>, The Newcomer · response variant</p></header>
-    <div class="columns"><div class="story"><h4>What the persona did</h4><p>Searched for flights to Lisbon, sorted the results by price, applied the direct-flight filter, and opened a fare detail showing the route, price, and refund terms. — Alternate fare price</p></div>
-      <div><h4>Steps</h4><ol class="steps"><li><span class="verb">Fill</span> <code>[id=&quot;to&quot;]</code> <span class="value">Lisbon</span></li><li><span class="verb">Click</span> <b class="target" title="text=&quot;Lisbon, Portugal (LIS)&quot;">Lisbon, Portugal (LIS)</b> <span class="muted">text</span></li><li><span class="verb">Click</span> <b class="target" title="text=&quot;Search flights&quot;">Search flights</b> <span class="muted">text</span></li><li><span class="verb">Verify expectation</span> <code>role=heading[level=1]</code> <span class="value">PRG to LIS</span><div class="step-note success">expectation 1 met</div></li><li><span class="verb">Select</span> <code>[id=&quot;s&quot;]</code> <span class="value">price</span></li><li><span class="verb">Verify expectation</span> <code>[id=&quot;s&quot;]</code> <span class="value">price</span><div class="step-note success">expectation 2 met</div></li><li><span class="verb">Check</span> <code>[id=&quot;dir&quot;]</code></li><li><span class="verb">Click</span> <code>a[href=&quot;/flights/tp1305&quot;]</code></li><li><span class="verb">Verify expectation</span> <b class="target" title="role=note[name=&quot;Fare&quot;]">Fare</b> <span class="muted">note</span> <span class="value">149 EUR</span><div class="step-note success">expectation 1 met</div></li></ol></div></div>
+    <div class="columns"><div class="story"><h4>What the persona did</h4><p>Searched Prague to Lisbon, sorted results by price, applied the direct-flight filter, and opened a fare to review its price and terms. — Alternate fare price</p></div>
+      <div><h4>Steps</h4><ol class="steps"><li><span class="verb">Fill</span> <code>[id=&quot;to&quot;]</code> <span class="value">Lisbon</span></li><li><span class="verb">Click</span> <b class="target" title="text=&quot;Lisbon, Portugal (LIS)&quot;">Lisbon, Portugal (LIS)</b> <span class="muted">text</span></li><li><span class="verb">Click</span> <b class="target" title="text=&quot;Search flights&quot;">Search flights</b> <span class="muted">text</span></li><li><span class="verb">Select</span> <code>[id=&quot;s&quot;]</code> <span class="value">price</span></li><li><span class="verb">Verify expectation</span> <code>[id=&quot;s&quot;]</code> <span class="value">price</span><div class="step-note success">expectation 2 met</div></li><li><span class="verb">Check</span> <code>[id=&quot;dir&quot;]</code></li><li><span class="verb">Click</span> <code>a[href=&quot;/flights/tp1305&quot;]</code></li><li><span class="verb">Verify expectation</span> <b class="target" title="role=note[name=&quot;Fare&quot;]">Fare</b> <span class="muted">note</span> <span class="value">130 EUR</span><div class="step-note success">expectation 1 met</div></li><li><span class="verb">Verify expectation</span> <code>role=heading[level=&quot;1&quot;]</code> <span class="value">Prague to Lisbon</span><div class="step-note success">expectation 1 met</div></li></ol></div></div>
     
-    <h3>Generated test</h3><pre class="code">test(<i>&#39;Search and filter flights — Alternate fare price&#39;</i>, async ({ page }) =&gt; {
+    <h3>Generated test</h3><pre class="code">test(<i>&#39;Search Lisbon flights — Alternate fare price&#39;</i>, async ({ page }) =&gt; {
   const responseFixtures = loadScenario(<i>&#39;flow-001-variant-001&#39;</i>);
   await installFixtures(page.context(), responseFixtures);
   await page.goto(<i>&#39;https://trips.example/&#39;</i>);
@@ -484,58 +456,31 @@
   await page.locator(<i>&#39;[id=&quot;to&quot;]&#39;</i>).fill(<i>&#39;Lisbon&#39;</i>);
   await page.getByText(<i>&#39;Lisbon, Portugal (LIS)&#39;</i>, { exact: true }).click();
   await page.getByText(<i>&#39;Search flights&#39;</i>, { exact: true }).click();
-  await expect(page.locator(<i>&#39;role=heading[level=1]&#39;</i>)).toContainText(<i>&#39;PRG to LIS&#39;</i>);
   await page.locator(<i>&#39;[id=&quot;s&quot;]&#39;</i>).selectOption(<i>&#39;price&#39;</i>);
   await expect(page.locator(<i>&#39;[id=&quot;s&quot;]&#39;</i>)).toHaveValue(<i>&#39;price&#39;</i>);
   await page.locator(<i>&#39;[id=&quot;dir&quot;]&#39;</i>).check();
   await page.locator(<i>&#39;a[href=&quot;/flights/tp1305&quot;]&#39;</i>).click();
-  await expect(page.getByRole(<i>&#39;note&#39;</i>, { name: <i>&#39;Fare&#39;</i>, exact: true })).toContainText(<i>&#39;149 EUR&#39;</i>);
+  await expect(page.getByRole(<i>&#39;note&#39;</i>, { name: <i>&#39;Fare&#39;</i>, exact: true })).toContainText(<i>&#39;130 EUR&#39;</i>);
+  await expect(page.locator(<i>&#39;role=heading[level=&quot;1&quot;]&#39;</i>)).toContainText(<i>&#39;Prague to Lisbon&#39;</i>);
   await expect(page.getByRole(<i>&#39;heading&#39;</i>, { name: <i>&#39;Prague to Lisbon&#39;</i>, exact: true })).toBeVisible();
 });</pre>
     
   </section>
 <section class="view" id="run-2-flow-1" data-tab="problems">
     <a class="back" href="#problems">‹ All problems</a>
-    <header class="title"><span class="badge bad">Confirmed problem</span><h2>Booking IDOR access</h2>
+    <header class="title"><span class="badge bad">Confirmed problem</span><h2>Booking IDOR exposure</h2>
       <p class="muted">Found by <a href="#persona-run-2">iris</a>, The ID Swapper</p></header>
-    <div class="columns"><div class="story"><div class="problem bad"><h4>What is wrong</h4><p>A logged-in user can access another traveller&#39;s booking by changing the booking identifier in the URL. The app should enforce booking ownership and deny access.</p></div><h4>What the persona did</h4><p>Horizontal ID-swap: from the signed-in user&#39;s My trips booking B-2041, navigated directly to https://trips.example/bookings/B-2042. The app returned a confirmed booking for traveller Marek Holub instead of denying access, exposing another traveller&#39;s booking.</p><h4>How the replay ended</h4><p>The replay did not reach the recorded verification state. <span class="muted">(cause: verification)</span></p><p class="muted">Last page <code>https://trips.example/bookings/B-2042</code></p><details class="fold"><summary>Page when replay stopped</summary><pre>Accessibility tree:
-- banner:
-  - text: trips
-  - navigation:
-    - link &quot;Flights&quot;:
-      - /url: /
-    - link &quot;My trips&quot;:
-      - /url: /bookings
-  - text: Signed in as Ana Reis
-- main:
-  - heading &quot;Booking B-2042&quot; [level=1]
-  - paragraph:
-    - text: &quot;Traveller:&quot;
-    - note &quot;Traveller&quot;: Marek Holub
-  - paragraph: Prague to Dublin, 2 April 2027
-  - paragraph:
-    - text: &quot;Status:&quot;
-    - status: Confirmed
-  - paragraph: Total 76 EUR
-
-Interactive elements:
-- link &quot;Flights&quot; | locator: a[href=&quot;/&quot;] | href: /
-- link &quot;My trips&quot; | locator: a[href=&quot;/bookings&quot;] | href: /bookings
-- note &quot;Traveller&quot; | locator: role=note[name=&quot;Traveller&quot;]
-- status &quot;Confirmed&quot; | locator: text=&quot;Confirmed&quot;
-
-Frames:
-(none detected)</pre></details></div>
-      <div><h4>Steps to repeat it</h4><ol class="steps"><li><span class="verb">Click</span> <code>a[href=&quot;/bookings&quot;]</code></li><li><span class="verb">Navigate</span> <code>https://trips.example/bookings/B-2042</code></li><li><span class="verb">Verify expectation</span> <code>main p:nth-of-type(1)</code> <span class="value">Marek Holub</span><div class="step-note muted">check for expectation 1 passed</div></li></ol></div></div>
+    <div class="columns"><div class="story"><div class="problem bad"><h4>What is wrong</h4><p>An ordinary signed-in user could access another traveller&#39;s booking by changing the booking identifier in the URL. The app should authorize access to the booking owner and deny or conceal this record.</p></div><h4>What the persona did</h4><p>Horizontal ID-swap: after identifying the account&#39;s booking URL /bookings/B-2041 under My trips, navigated directly to https://trips.example/bookings/B-2042. The page returned another traveller&#39;s booking details, including the traveller name and itinerary, instead of denying access.</p><h4>How the replay ended</h4><p>Repeating the steps in a clean session showed the same evidence of the problem.</p></div>
+      <div><h4>Steps to repeat it</h4><ol class="steps"><li><span class="verb">Click</span> <code>a[href=&quot;/bookings&quot;]</code></li><li><span class="verb">Navigate</span> <code>https://trips.example/bookings/B-2042</code></li><li><span class="verb">Verify expectation</span> <b class="target" title="text=&quot;Marek Holub&quot;">Marek Holub</b> <span class="muted">text</span><div class="step-note muted">check for expectation 1 passed</div></li></ol></div></div>
     
     
-    <nav class="neighbours" aria-label="Other flows"><span></span><a class="next" href="#run-3-flow-1"><span class="muted">Next</span>Rapid Fare Hold</a></nav>
+    <nav class="neighbours" aria-label="Other flows"><span></span><a class="next" href="#run-3-flow-1"><span class="muted">Next</span>Rapid fare hold</a></nav>
   </section>
 <section class="view" id="run-2-flow-2" data-tab="personas">
     <a class="back" href="#persona-run-2">‹ iris</a>
-    <header class="title"><span class="badge ok">Replay confirmed</span><h2>Admin route access check</h2>
-      <p class="muted">Tried by <a href="#persona-run-2">iris</a>, The ID Swapper · verified in discovery</p></header>
-    <div class="columns"><div class="story"><h4>What the persona did</h4><p>Tried vertical privilege escalation by navigating directly to https://trips.example/admin as the signed-in ordinary user. The application returned a Page not found screen rather than exposing an administrative area.</p></div>
+    <header class="title"><span class="badge ok">Confirmed to work</span><h2>Admin route access check</h2>
+      <p class="muted">Tried by <a href="#persona-run-2">iris</a>, The ID Swapper · verified in discovery · replay confirmed</p></header>
+    <div class="columns"><div class="story"><h4>What the persona did</h4><p>Vertical privilege-escalation attempt: navigated directly to https://trips.example/admin as the ordinary signed-in user. The application returned a Page not found screen and exposed no administrative content.</p></div>
       <div><h4>Steps</h4><ol class="steps"><li><span class="verb">Navigate</span> <code>https://trips.example/admin</code></li></ol></div></div>
     <section class="variants"><h3>Response variants</h3><p class="muted">The same flow, replayed with a changed answer from the server: no baseline response captured to plan from, 0 responses captured, 0 proposed, 0 confirmed, 0 rejected.</p><div class="cards wide"></div></section>
     <h3>Generated test</h3><pre class="code">test(<i>&#39;Admin route access check&#39;</i>, async ({ page }) =&gt; {
@@ -544,13 +489,33 @@ Frames:
   await page.goto(<i>&#39;https://trips.example/admin&#39;</i>);
   await expect(page.getByRole(<i>&#39;heading&#39;</i>, { name: <i>&#39;Page not found&#39;</i>, exact: true })).toBeVisible();
 });</pre>
-    <nav class="neighbours" aria-label="Other flows"><a class="previous" href="#run-2-flow-1"><span class="muted">Previous</span>Booking IDOR access</a><a class="next" href="#run-2-flow-3"><span class="muted">Next</span>Bookings API privilege check</a></nav>
+    <nav class="neighbours" aria-label="Other flows"><a class="previous" href="#run-2-flow-1"><span class="muted">Previous</span>Booking IDOR exposure</a><a class="next" href="#run-2-flow-3"><span class="muted">Next</span>Review own booking detail</a></nav>
   </section>
 <section class="view" id="run-2-flow-3" data-tab="personas">
     <a class="back" href="#persona-run-2">‹ iris</a>
-    <header class="title"><span class="badge open">Not confirmed</span><h2>Bookings API privilege check</h2>
+    <header class="title"><span class="badge open">Not confirmed</span><h2>Review own booking detail</h2>
       <p class="muted">Tried by <a href="#persona-run-2">iris</a>, The ID Swapper · not verified in discovery</p></header>
-    <div class="columns"><div class="story"><h4>What the persona did</h4><p>From the My trips booking detail, requested GET https://trips.example/api/admin/bookings as the signed-in ordinary user. The endpoint returned 404 with a Page not found response, so no administrative booking data was exposed (vertical privilege escalation attempt).</p><h4>Why it is not confirmed</h4><p>The replay did not reach the recorded verification state. <span class="muted">(cause: verification)</span></p><p class="muted">Last page <code>https://trips.example/bookings/B-2041</code></p><details class="fold"><summary>Page when replay stopped</summary><pre>Accessibility tree:
+    <div class="columns"><div class="story"><h4>What the persona did</h4><p>From My trips, opened the signed-in user&#39;s listed booking and reviewed its traveller, itinerary, status, and total. The detail page exposed no further actions, and this read-only review did not attempt access to another traveller&#39;s booking.</p><h4>Why it is not confirmed</h4><p>The persona did not reach a result that could be verified, so the flow was not replayed.</p></div>
+      <div><h4>Steps</h4><ol class="steps"><li><span class="verb">Fill</span> <code>[id=&quot;to&quot;]</code> <span class="value">London</span></li><li><span class="verb">Fill</span> <code>[id=&quot;to&quot;]</code> <span class="value">Paris</span></li><li><span class="verb">Fill</span> <code>[id=&quot;to&quot;]</code> <span class="value">Vienna</span></li><li><span class="verb">Fill</span> <code>[id=&quot;to&quot;]</code> <span class="value">PRG</span></li><li><span class="verb">Click</span> <code>a[href=&quot;/bookings&quot;]</code></li><li><span class="verb">Click</span> <code>a[href=&quot;/bookings/B-2041&quot;]</code></li></ol></div></div>
+    
+    
+    <nav class="neighbours" aria-label="Other flows"><a class="previous" href="#run-2-flow-2"><span class="muted">Previous</span>Admin route access check</a><a class="next" href="#run-2-flow-4"><span class="muted">Next</span>Inspect booking management options</a></nav>
+  </section>
+<section class="view" id="run-2-flow-4" data-tab="personas">
+    <a class="back" href="#persona-run-2">‹ iris</a>
+    <header class="title"><span class="badge open">Not confirmed</span><h2>Inspect booking management options</h2>
+      <p class="muted">Tried by <a href="#persona-run-2">iris</a>, The ID Swapper · not verified in discovery</p></header>
+    <div class="columns"><div class="story"><h4>What the persona did</h4><p>Reopened My trips and revisited the listed booking to look for a distinct management path; the page showed only the signed-in traveller&#39;s booking details and exposed no additional actions to test.</p><h4>Why it is not confirmed</h4><p>The persona did not reach a result that could be verified, so the flow was not replayed.</p></div>
+      <div><h4>Steps</h4><ol class="steps"><li><span class="verb">Click</span> <code>a[href=&quot;/bookings&quot;]</code></li><li><span class="verb">Click</span> <code>a[href=&quot;/bookings/B-2041&quot;]</code></li><li><span class="verb">Click</span> <code>a[href=&quot;/&quot;]</code></li></ol></div></div>
+    
+    
+    <nav class="neighbours" aria-label="Other flows"><a class="previous" href="#run-2-flow-3"><span class="muted">Previous</span>Review own booking detail</a><a class="next" href="#run-2-flow-5"><span class="muted">Next</span>Booking API ownership check</a></nav>
+  </section>
+<section class="view" id="run-2-flow-5" data-tab="personas">
+    <a class="back" href="#persona-run-2">‹ iris</a>
+    <header class="title"><span class="badge open">Not confirmed</span><h2>Booking API ownership check</h2>
+      <p class="muted">Tried by <a href="#persona-run-2">iris</a>, The ID Swapper · not verified in discovery</p></header>
+    <div class="columns"><div class="story"><h4>What the persona did</h4><p>Used the horizontal authorization-check approach against GET https://trips.example/api/bookings. The API returned a booking belonging to the signed-in traveller only; it did not expose another traveller’s booking in this response.</p><h4>Why it is not confirmed</h4><p>The replay did not reach the recorded verification state. <span class="muted">(cause: verification)</span></p><p class="muted">Last page <code>https://trips.example/</code></p><details class="fold"><summary>Page when replay stopped</summary><pre>Accessibility tree:
 - banner:
   - text: trips
   - navigation:
@@ -560,175 +525,109 @@ Frames:
       - /url: /bookings
   - text: Signed in as Ana Reis
 - main:
-  - heading &quot;Booking B-2041&quot; [level=1]
-  - paragraph:
-    - text: &quot;Traveller:&quot;
-    - note &quot;Traveller&quot;: Ana Reis
-  - paragraph: Prague to Lisbon, 14 March 2027
-  - paragraph:
-    - text: &quot;Status:&quot;
-    - status: Confirmed
-  - paragraph: Total 129 EUR
+  - heading &quot;Where to next?&quot; [level=1]
+  - text: From
+  - textbox &quot;From&quot;: Prague (PRG)
+  - text: To
+  - combobox &quot;To&quot;
+  - text: Depart
+  - textbox &quot;Depart&quot;: 2027-03-14
+  - button &quot;Search flights&quot;
+  - alert
 
 Interactive elements:
 - link &quot;Flights&quot; | locator: a[href=&quot;/&quot;] | href: /
 - link &quot;My trips&quot; | locator: a[href=&quot;/bookings&quot;] | href: /bookings
-- note &quot;Traveller&quot; | locator: role=note[name=&quot;Traveller&quot;]
-- status &quot;Confirmed&quot; | locator: text=&quot;Confirmed&quot;
+- textbox &quot;From&quot; | locator: role=textbox[name=&quot;From&quot;]
+- combobox &quot;To&quot; | locator: [id=&quot;to&quot;] | expanded=false | placeholder: &quot;City or airport&quot;
+- textbox &quot;Depart&quot; | locator: [id=&quot;d&quot;]
+- button &quot;Search flights&quot; | locator: text=&quot;Search flights&quot;
 
 Frames:
 (none detected)
 
-API GET https://trips.example/api/admin/bookings -&gt; 404 (text/html)
-&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;title&gt;Trips&lt;/title&gt;&lt;style&gt;body{font:16px/1.5 system-ui;margin:0;color:#14213d;background:#f4f7fb}header{display:flex;gap:20px;padding:14px 24px;background:#fff;align-items:center}main{max-width:760px;margin:24px auto;padding:0 20px}a{color:#0b57d0}input,select,button{font:inherit;padding:8px 12px}form{display:flex;gap:12px;flex-wrap:wrap;align-items:end}label{display:grid;gap:4px}[role=listbox]{background:#fff;border:1px solid #ccd;padding:6px}[role=option]{padding:6px 10px;cursor:pointer}ul.r{list-style:none;padding:0}ul.r li{background:#fff;margin:10px 0;padding:14px;border-radius:10px}label.c{display:inline-flex;align-items:center;gap:6px}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;header&gt;&lt;b&gt;trips&lt;/b&gt;&lt;nav&gt;&lt;a href=&quot;/&quot;&gt;Flights&lt;/a&gt; &lt;a href=&quot;/bookings&quot;&gt;My trips&lt;/a&gt;&lt;/nav&gt;&lt;span&gt;Signed in as Ana Reis&lt;/span&gt;&lt;/header&gt;&lt;main&gt;&lt;h1&gt;Page not found&lt;/h1&gt;&lt;/main&gt;&lt;script&gt;const $=s=&gt;document.querySelector(s),esc=s=&gt;String(s).replace(/&amp;/g,&#39;&amp;amp;&#39;).replace(/&lt;/g,&#39;&amp;lt;&#39;);const get=async u=&gt;{const r=await fetch(u);return r.ok?r.json():null};&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;</pre></details></div>
-      <div><h4>Steps</h4><ol class="steps"><li><span class="verb">Click</span> <code>a[href=&quot;/bookings&quot;]</code></li><li><span class="verb">Click</span> <code>a[href=&quot;/bookings/B-2041&quot;]</code></li><li><span class="verb">API request</span> <code>https://trips.example/api/bookings?include=all</code></li><li><span class="verb">API request</span> <code>https://trips.example/api/admin/bookings</code></li></ol></div></div>
+API GET https://trips.example/api/bookings -&gt; 200 (application/json)
+{&quot;bookings&quot;:[{&quot;id&quot;:&quot;B-2041&quot;,&quot;traveller&quot;:&quot;Ana Reis&quot;,&quot;route&quot;:&quot;Prague to Lisbon&quot;,&quot;date&quot;:&quot;14 March 2027&quot;,&quot;status&quot;:&quot;confirmed&quot;,&quot;total&quot;:129}]}</pre></details></div>
+      <div><h4>Steps</h4><ol class="steps"><li><span class="verb">API request</span> <code>https://trips.example/api/bookings</code></li></ol></div></div>
     
     
-    <nav class="neighbours" aria-label="Other flows"><a class="previous" href="#run-2-flow-2"><span class="muted">Previous</span>Admin route access check</a><a class="next" href="#run-2-flow-4"><span class="muted">Next</span>Flight Search Validation</a></nav>
-  </section>
-<section class="view" id="run-2-flow-4" data-tab="personas">
-    <a class="back" href="#persona-run-2">‹ iris</a>
-    <header class="title"><span class="badge open">Not confirmed</span><h2>Flight Search Validation</h2>
-      <p class="muted">Tried by <a href="#persona-run-2">iris</a>, The ID Swapper · not verified in discovery</p></header>
-    <div class="columns"><div class="story"><h4>What the persona did</h4><p>Started a different flight-search path from the home page, tried several destination queries, and submitted the form; the app required an airport selected from suggestions, but none of the tested queries produced a match. This did not reach a new booking authorization check.</p><h4>Why it is not confirmed</h4><p>The persona did not reach a result that could be verified, so the flow was not replayed.</p></div>
-      <div><h4>Steps</h4><ol class="steps"><li><span class="verb">Fill</span> <code>[id=&quot;to&quot;]</code> <span class="value">Vienna (VIE)</span></li><li><span class="verb">Fill</span> <code>[id=&quot;to&quot;]</code> <span class="value">London</span></li><li><span class="verb">Fill</span> <code>[id=&quot;to&quot;]</code> <span class="value">Paris</span></li><li><span class="verb">Click</span> <b class="target" title="text=&quot;Search flights&quot;">Search flights</b> <span class="muted">text</span></li><li><span class="verb">Fill</span> <code>[id=&quot;to&quot;]</code> <span class="value">VIE</span></li></ol></div></div>
-    
-    
-    <nav class="neighbours" aria-label="Other flows"><a class="previous" href="#run-2-flow-3"><span class="muted">Previous</span>Bookings API privilege check</a><a class="next" href="#run-2-flow-5"><span class="muted">Next</span>Alternate Destination Lookup</a></nav>
-  </section>
-<section class="view" id="run-2-flow-5" data-tab="personas">
-    <a class="back" href="#persona-run-2">‹ iris</a>
-    <header class="title"><span class="badge open">Not confirmed</span><h2>Alternate Destination Lookup</h2>
-      <p class="muted">Tried by <a href="#persona-run-2">iris</a>, The ID Swapper · not verified in discovery</p></header>
-    <div class="columns"><div class="story"><h4>What the persona did</h4><p>Started a different flight-search variation by looking up Vienna as a destination; the airport lookup returned no matches, so the search could not proceed and no authorization behavior was tested.</p><h4>Why it is not confirmed</h4><p>The persona did not reach a result that could be verified, so the flow was not replayed.</p></div>
-      <div><h4>Steps</h4><ol class="steps"><li><span class="verb">Fill</span> <code>[id=&quot;to&quot;]</code> <span class="value">Vienna</span></li></ol></div></div>
-    
-    
-    <nav class="neighbours" aria-label="Other flows"><a class="previous" href="#run-2-flow-4"><span class="muted">Previous</span>Flight Search Validation</a><span></span></nav>
+    <nav class="neighbours" aria-label="Other flows"><a class="previous" href="#run-2-flow-4"><span class="muted">Previous</span>Inspect booking management options</a><span></span></nav>
   </section>
 <section class="view" id="run-3-flow-1" data-tab="problems">
     <a class="back" href="#problems">‹ All problems</a>
-    <header class="title"><span class="badge check">To check</span><h2>Rapid Fare Hold</h2>
-      <p class="muted">Found by <a href="#persona-run-3">riley</a>, The Rusher · verified in discovery</p></header>
-    <div class="columns"><div class="story"><div class="problem check"><h4>What looks wrong</h4><p>A rapid double-click created two held-fare entries instead of holding the fare only once. The repeated submission should be deduplicated or the control should prevent the second hold.</p></div><h4>What the persona did</h4><p>On the flight page, rapidly clicked “Hold this fare” twice using a two-click burst. The held-fares list showed two entries for the same flight and reported 2 fares held, so the app did not prevent the duplicate hold.</p><h4>Why it still needs a check</h4><p>Replay reached the same result, but no rule of Appwalk says that this result is wrong.</p></div>
-      <div><h4>Steps to repeat it</h4><ol class="steps"><li><span class="verb">Navigate</span> <code>https://trips.example/flights/tp1305</code></li><li><span class="verb">Repeat action</span> <code>[id=&quot;h&quot;]</code></li><li><span class="verb">Verify expectation</span> <code>role=listitem</code><div class="step-note critical">expectation 1 violated: Locator count is 2, expected 1.</div></li></ol></div></div>
-    <section class="variants"><h3>Response variants</h3><p class="muted">The same flow, replayed with a changed answer from the server: planning completed, 1 response captured, 1 proposed, 1 confirmed, 0 rejected.</p><div class="cards wide"><article class="card"><header><span class="dot ok"></span><h3>Zero-price fare</h3><span class="state ok">Confirmed</span></header>
+    <header class="title"><span class="badge check">To check</span><h2>Rapid fare hold</h2>
+      <p class="muted">Found by <a href="#persona-run-3">riley</a>, The Rusher · verified in discovery · replay confirmed</p></header>
+    <div class="columns"><div class="story"><div class="problem check"><h4>What looks wrong</h4><p>A rapid double-click on the fare-hold control created two identical held-fare entries. The app should prevent a duplicate hold or disable the control after the first submission.</p></div><h4>What the persona did</h4><p>On the flight page, clicked “Hold this fare” twice rapidly with a burst; the held-fares list showed two identical entries (2 fares held), so the repeated action created a duplicate instead of holding it only once.</p><h4>Why it still needs a check</h4><p>Replay reached the same result, but no rule of Appwalk says that this result is wrong.</p></div>
+      <div><h4>Steps to repeat it</h4><ol class="steps"><li><span class="verb">Fill</span> <code>[id=&quot;to&quot;]</code> <span class="value">London</span></li><li><span class="verb">Fill</span> <code>[id=&quot;to&quot;]</code> <span class="value">Paris</span></li><li><span class="verb">Navigate</span> <code>https://trips.example/flights/tp1305</code></li><li><span class="verb">Repeat action</span> <code>[id=&quot;h&quot;]</code></li><li><span class="verb">Verify expectation</span> <code>role=listitem</code><div class="step-note critical">expectation 1 violated: Locator count is 2, expected 1.</div></li></ol></div></div>
+    <section class="variants"><h3>Response variants</h3><p class="muted">The same flow, replayed with a changed answer from the server: planning completed, 3 responses captured, 1 proposed, 1 confirmed, 0 rejected.</p><div class="cards wide"><article class="card"><header><span class="dot ok"></span><h3>Higher fare price</h3><span class="state ok">Confirmed</span></header>
     <dl><div><dt>Response</dt><dd><code>GET /api/flights/tp1305</code></dd></div>
-    <div><dt>Changed</dt><dd><div><code>price</code> <span class="muted">129</span> <span aria-label="changed to">→</span> <b>0</b></div></dd></div>
-    <div><dt>Page must show</dt><dd><b class="target" title="role=note[name=&quot;Fare&quot;]">Fare</b> <span class="muted">note</span> contains <span class="value">0 EUR</span></dd></div></dl>
+    <div><dt>Changed</dt><dd><div><code>price</code> <span class="muted">129</span> <span aria-label="changed to">→</span> <b>149</b></div></dd></div>
+    <div><dt>Page must show</dt><dd><b class="target" title="role=note[name=&quot;Fare&quot;]">Fare</b> <span class="muted">note</span> contains <span class="value">149 EUR</span></dd></div></dl>
     
     <p class="muted small"><a href="#derived-run-3-1-1">Steps of this variant</a></p>
-    <details class="fold button"><summary>Show test</summary><pre class="code">test(<i>&#39;Rapid Fare Hold — Zero-price fare&#39;</i>, async ({ page }) =&gt; {
+    <details class="fold button"><summary>Show test</summary><pre class="code">test(<i>&#39;Rapid fare hold — Higher fare price&#39;</i>, async ({ page }) =&gt; {
   const responseFixtures = loadScenario(<i>&#39;flow-002-variant-001&#39;</i>);
   await installFixtures(page.context(), responseFixtures);
   await page.goto(<i>&#39;https://trips.example/&#39;</i>);
   await dismissConsentBanner(page);
+  await page.locator(<i>&#39;[id=&quot;to&quot;]&#39;</i>).fill(<i>&#39;London&#39;</i>);
+  await page.locator(<i>&#39;[id=&quot;to&quot;]&#39;</i>).fill(<i>&#39;Paris&#39;</i>);
   await page.goto(<i>&#39;https://trips.example/flights/tp1305&#39;</i>);
-  await expect(page.getByRole(<i>&#39;note&#39;</i>, { name: <i>&#39;Fare&#39;</i>, exact: true })).toContainText(<i>&#39;0 EUR&#39;</i>);
+  await expect(page.getByRole(<i>&#39;note&#39;</i>, { name: <i>&#39;Fare&#39;</i>, exact: true })).toContainText(<i>&#39;149 EUR&#39;</i>);
   for (let i = 0; i &lt; 2; i++) { try { await page.locator(<i>&#39;[id=&quot;h&quot;]&#39;</i>).click({ timeout: 1000 }); } catch { break; } }
+  // Did not hold when Appwalk ran this flow: the test fails until the problem is fixed.
+  await expect(page.locator(<i>&#39;role=listitem&#39;</i>)).toHaveCount(1);
   await expect(page.getByRole(<i>&#39;heading&#39;</i>, { name: <i>&#39;Prague to Lisbon&#39;</i>, exact: true })).toBeVisible();
 });</pre></details>
   </article></div></section>
-    <h3>Generated test</h3><pre class="code">test(<i>&#39;Rapid Fare Hold&#39;</i>, async ({ page }) =&gt; {
+    <h3>Generated test</h3><pre class="code">test(<i>&#39;Rapid fare hold&#39;</i>, async ({ page }) =&gt; {
   await page.goto(<i>&#39;https://trips.example/&#39;</i>);
   await dismissConsentBanner(page);
+  await page.locator(<i>&#39;[id=&quot;to&quot;]&#39;</i>).fill(<i>&#39;London&#39;</i>);
+  await page.locator(<i>&#39;[id=&quot;to&quot;]&#39;</i>).fill(<i>&#39;Paris&#39;</i>);
   await page.goto(<i>&#39;https://trips.example/flights/tp1305&#39;</i>);
   for (let i = 0; i &lt; 2; i++) { try { await page.locator(<i>&#39;[id=&quot;h&quot;]&#39;</i>).click({ timeout: 1000 }); } catch { break; } }
+  // Did not hold when Appwalk ran this flow: the test fails until the problem is fixed.
+  await expect(page.locator(<i>&#39;role=listitem&#39;</i>)).toHaveCount(1);
   await expect(page.getByRole(<i>&#39;heading&#39;</i>, { name: <i>&#39;Prague to Lisbon&#39;</i>, exact: true })).toBeVisible();
 });</pre>
-    <nav class="neighbours" aria-label="Other flows"><a class="previous" href="#run-2-flow-1"><span class="muted">Previous</span>Booking IDOR access</a><a class="next" href="#run-3-flow-2"><span class="muted">Next</span>Rapid Alternate Fare Hold</a></nav>
+    <nav class="neighbours" aria-label="Other flows"><a class="previous" href="#run-2-flow-1"><span class="muted">Previous</span>Booking IDOR exposure</a><span></span></nav>
   </section>
-<section class="view" id="run-3-flow-2" data-tab="problems">
-    <a class="back" href="#problems">‹ All problems</a>
-    <header class="title"><span class="badge check">To check</span><h2>Rapid Alternate Fare Hold</h2>
-      <p class="muted">Found by <a href="#persona-run-3">riley</a>, The Rusher · verified in discovery</p></header>
-    <div class="columns"><div class="story"><div class="problem check"><h4>What looks wrong</h4><p>A two-click burst created two identical held-fare entries. The application should prevent duplicate holds from a rapid repeated submission and show only one held fare.</p></div><h4>What the persona did</h4><p>On a different flight result, clicked “Hold this fare” twice in one rapid burst. The held-fares list showed two entries and reported two fares held instead of deduplicating the hold.</p><h4>Why it still needs a check</h4><p>Replay reached the same result, but no rule of Appwalk says that this result is wrong.</p></div>
-      <div><h4>Steps to repeat it</h4><ol class="steps"><li><span class="verb">Fill</span> <code>[id=&quot;to&quot;]</code> <span class="value">Lisbon</span></li><li><span class="verb">Click</span> <b class="target" title="text=&quot;Lisbon, Portugal (LIS)&quot;">Lisbon, Portugal (LIS)</b> <span class="muted">text</span></li><li><span class="verb">Click</span> <b class="target" title="text=&quot;Search flights&quot;">Search flights</b> <span class="muted">text</span></li><li><span class="verb">Click</span> <code>a[href=&quot;/flights/nv88&quot;]</code></li><li><span class="verb">Repeat action</span> <code>[id=&quot;h&quot;]</code></li><li><span class="verb">Verify expectation</span> <code>role=list[name=&quot;Held fares&quot;] &gt;&gt; role=listitem</code><div class="step-note critical">expectation 1 violated: Locator count is 2, expected 1.</div></li></ol></div></div>
-    <section class="variants"><h3>Response variants</h3><p class="muted">The same flow, replayed with a changed answer from the server: planning completed, 3 responses captured, 1 proposed, 1 confirmed, 0 rejected.</p><div class="cards wide"><article class="card"><header><span class="dot ok"></span><h3>Updated fare price</h3><span class="state ok">Confirmed</span></header>
-    <dl><div><dt>Response</dt><dd><code>GET /api/flights/nv88</code></dd></div>
-    <div><dt>Changed</dt><dd><div><code>price</code> <span class="muted">98</span> <span aria-label="changed to">→</span> <b>120</b></div></dd></div>
-    <div><dt>Page must show</dt><dd><b class="target" title="role=note[name=&quot;Fare&quot;]">Fare</b> <span class="muted">note</span> contains <span class="value">120 EUR</span></dd></div></dl>
-    
-    <p class="muted small"><a href="#derived-run-3-2-1">Steps of this variant</a></p>
-    <details class="fold button"><summary>Show test</summary><pre class="code">test(<i>&#39;Rapid Alternate Fare Hold — Updated fare price&#39;</i>, async ({ page }) =&gt; {
-  const responseFixtures = loadScenario(<i>&#39;flow-003-variant-001&#39;</i>);
-  await installFixtures(page.context(), responseFixtures);
-  await page.goto(<i>&#39;https://trips.example/&#39;</i>);
-  await dismissConsentBanner(page);
-  await page.locator(<i>&#39;[id=&quot;to&quot;]&#39;</i>).fill(<i>&#39;Lisbon&#39;</i>);
-  await page.getByText(<i>&#39;Lisbon, Portugal (LIS)&#39;</i>, { exact: true }).click();
-  await page.getByText(<i>&#39;Search flights&#39;</i>, { exact: true }).click();
-  await page.locator(<i>&#39;a[href=&quot;/flights/nv88&quot;]&#39;</i>).click();
-  await expect(page.getByRole(<i>&#39;note&#39;</i>, { name: <i>&#39;Fare&#39;</i>, exact: true })).toContainText(<i>&#39;120 EUR&#39;</i>);
-  for (let i = 0; i &lt; 2; i++) { try { await page.locator(<i>&#39;[id=&quot;h&quot;]&#39;</i>).click({ timeout: 1000 }); } catch { break; } }
-  await expect(page.getByRole(<i>&#39;heading&#39;</i>, { name: <i>&#39;Prague to Lisbon&#39;</i>, exact: true })).toBeVisible();
-});</pre></details>
-  </article></div></section>
-    <h3>Generated test</h3><pre class="code">test(<i>&#39;Rapid Alternate Fare Hold&#39;</i>, async ({ page }) =&gt; {
-  await page.goto(<i>&#39;https://trips.example/&#39;</i>);
-  await dismissConsentBanner(page);
-  await page.locator(<i>&#39;[id=&quot;to&quot;]&#39;</i>).fill(<i>&#39;Lisbon&#39;</i>);
-  await page.getByText(<i>&#39;Lisbon, Portugal (LIS)&#39;</i>, { exact: true }).click();
-  await page.getByText(<i>&#39;Search flights&#39;</i>, { exact: true }).click();
-  await page.locator(<i>&#39;a[href=&quot;/flights/nv88&quot;]&#39;</i>).click();
-  for (let i = 0; i &lt; 2; i++) { try { await page.locator(<i>&#39;[id=&quot;h&quot;]&#39;</i>).click({ timeout: 1000 }); } catch { break; } }
-  await expect(page.getByRole(<i>&#39;heading&#39;</i>, { name: <i>&#39;Prague to Lisbon&#39;</i>, exact: true })).toBeVisible();
-});</pre>
-    <nav class="neighbours" aria-label="Other flows"><a class="previous" href="#run-3-flow-1"><span class="muted">Previous</span>Rapid Fare Hold</a><span></span></nav>
-  </section>
-<section class="view" id="run-3-flow-3" data-tab="personas">
+<section class="view" id="run-3-flow-2" data-tab="personas">
     <a class="back" href="#persona-run-3">‹ riley</a>
-    <header class="title"><span class="badge open">Not confirmed</span><h2>Inspect Existing Trip</h2>
+    <header class="title"><span class="badge open">Not confirmed</span><h2>Inspect alternate fare</h2>
       <p class="muted">Tried by <a href="#persona-run-3">riley</a>, The Rusher · not verified in discovery</p></header>
-    <div class="columns"><div class="story"><h4>What the persona did</h4><p>Opened My trips, reviewed the existing confirmed Prague–Lisbon booking, then returned to the flight search. This was read-only and did not attempt a new fare hold, so the rapid double-hold behavior was not tested in this flow.</p><h4>Why it is not confirmed</h4><p>The persona did not reach a result that could be verified, so the flow was not replayed.</p></div>
-      <div><h4>Steps</h4><ol class="steps"><li><span class="verb">Click</span> <code>a[href=&quot;/bookings&quot;]</code></li><li><span class="verb">Click</span> <code>a[href=&quot;/bookings/B-2041&quot;]</code></li><li><span class="verb">Click</span> <code>a[href=&quot;/&quot;]</code></li></ol></div></div>
+    <div class="columns"><div class="story"><h4>What the persona did</h4><p>Searched Prague–Lisbon flights and opened a different flight’s fare page, where the page showed no fares held. The remaining action budget ended before I could rapidly activate the hold control, so this follow-up attempt did not test duplicate-hold handling.</p><h4>Why it is not confirmed</h4><p>The persona did not reach a result that could be verified, so the flow was not replayed.</p></div>
+      <div><h4>Steps</h4><ol class="steps"><li><span class="verb">Fill</span> <code>[id=&quot;to&quot;]</code> <span class="value">London</span></li><li><span class="verb">Fill</span> <code>[id=&quot;to&quot;]</code> <span class="value">Paris</span></li><li><span class="verb">Click</span> <code>a[href=&quot;/bookings&quot;]</code></li><li><span class="verb">Click</span> <code>a[href=&quot;/&quot;]</code></li><li><span class="verb">Fill</span> <code>[id=&quot;to&quot;]</code> <span class="value">Lisbon</span></li><li><span class="verb">Click</span> <b class="target" title="text=&quot;Lisbon, Portugal (LIS)&quot;">Lisbon, Portugal (LIS)</b> <span class="muted">text</span></li><li><span class="verb">Click</span> <b class="target" title="text=&quot;Search flights&quot;">Search flights</b> <span class="muted">text</span></li><li><span class="verb">Click</span> <code>a[href=&quot;/flights/sl204&quot;]</code></li></ol></div></div>
     
     
-    <nav class="neighbours" aria-label="Other flows"><a class="previous" href="#run-3-flow-2"><span class="muted">Previous</span>Rapid Alternate Fare Hold</a><span></span></nav>
+    <nav class="neighbours" aria-label="Other flows"><a class="previous" href="#run-3-flow-1"><span class="muted">Previous</span>Rapid fare hold</a><span></span></nav>
   </section>
 <section class="view" id="derived-run-3-1-1" data-tab="variants">
-    <a class="back" href="#run-3-flow-1">‹ Rapid Fare Hold</a>
-    <header class="title"><span class="badge ok">Replay confirmed</span><h2>Rapid Fare Hold — Zero-price fare</h2>
+    <a class="back" href="#run-3-flow-1">‹ Rapid fare hold</a>
+    <header class="title"><span class="badge ok">Variant confirmed</span><h2>Rapid fare hold — Higher fare price</h2>
       <p class="muted">Tried by <a href="#persona-run-3">riley</a>, The Rusher · response variant</p></header>
-    <div class="columns"><div class="story"><h4>What the persona did</h4><p>On the flight page, rapidly clicked “Hold this fare” twice using a two-click burst. The held-fares list showed two entries for the same flight and reported 2 fares held, so the app did not prevent the duplicate hold. — Zero-price fare</p></div>
-      <div><h4>Steps</h4><ol class="steps"><li><span class="verb">Navigate</span> <code>https://trips.example/flights/tp1305</code></li><li><span class="verb">Verify expectation</span> <b class="target" title="role=note[name=&quot;Fare&quot;]">Fare</b> <span class="muted">note</span> <span class="value">0 EUR</span><div class="step-note success">expectation 1 met</div></li><li><span class="verb">Repeat action</span> <code>[id=&quot;h&quot;]</code></li><li><span class="verb">Verify expectation</span> <code>role=listitem</code><div class="step-note critical">expectation 1 violated: Locator count is 2, expected 1.</div></li></ol></div></div>
+    <div class="columns"><div class="story"><h4>What the persona did</h4><p>On the flight page, clicked “Hold this fare” twice rapidly with a burst; the held-fares list showed two identical entries (2 fares held), so the repeated action created a duplicate instead of holding it only once. — Higher fare price</p></div>
+      <div><h4>Steps</h4><ol class="steps"><li><span class="verb">Fill</span> <code>[id=&quot;to&quot;]</code> <span class="value">London</span></li><li><span class="verb">Fill</span> <code>[id=&quot;to&quot;]</code> <span class="value">Paris</span></li><li><span class="verb">Navigate</span> <code>https://trips.example/flights/tp1305</code></li><li><span class="verb">Verify expectation</span> <b class="target" title="role=note[name=&quot;Fare&quot;]">Fare</b> <span class="muted">note</span> <span class="value">149 EUR</span><div class="step-note success">expectation 1 met</div></li><li><span class="verb">Repeat action</span> <code>[id=&quot;h&quot;]</code></li><li><span class="verb">Verify expectation</span> <code>role=listitem</code><div class="step-note critical">expectation 1 violated: Locator count is 2, expected 1.</div></li></ol></div></div>
     
-    <h3>Generated test</h3><pre class="code">test(<i>&#39;Rapid Fare Hold — Zero-price fare&#39;</i>, async ({ page }) =&gt; {
+    <h3>Generated test</h3><pre class="code">test(<i>&#39;Rapid fare hold — Higher fare price&#39;</i>, async ({ page }) =&gt; {
   const responseFixtures = loadScenario(<i>&#39;flow-002-variant-001&#39;</i>);
   await installFixtures(page.context(), responseFixtures);
   await page.goto(<i>&#39;https://trips.example/&#39;</i>);
   await dismissConsentBanner(page);
+  await page.locator(<i>&#39;[id=&quot;to&quot;]&#39;</i>).fill(<i>&#39;London&#39;</i>);
+  await page.locator(<i>&#39;[id=&quot;to&quot;]&#39;</i>).fill(<i>&#39;Paris&#39;</i>);
   await page.goto(<i>&#39;https://trips.example/flights/tp1305&#39;</i>);
-  await expect(page.getByRole(<i>&#39;note&#39;</i>, { name: <i>&#39;Fare&#39;</i>, exact: true })).toContainText(<i>&#39;0 EUR&#39;</i>);
+  await expect(page.getByRole(<i>&#39;note&#39;</i>, { name: <i>&#39;Fare&#39;</i>, exact: true })).toContainText(<i>&#39;149 EUR&#39;</i>);
   for (let i = 0; i &lt; 2; i++) { try { await page.locator(<i>&#39;[id=&quot;h&quot;]&#39;</i>).click({ timeout: 1000 }); } catch { break; } }
-  await expect(page.getByRole(<i>&#39;heading&#39;</i>, { name: <i>&#39;Prague to Lisbon&#39;</i>, exact: true })).toBeVisible();
-});</pre>
-    
-  </section>
-<section class="view" id="derived-run-3-2-1" data-tab="variants">
-    <a class="back" href="#run-3-flow-2">‹ Rapid Alternate Fare Hold</a>
-    <header class="title"><span class="badge ok">Replay confirmed</span><h2>Rapid Alternate Fare Hold — Updated fare price</h2>
-      <p class="muted">Tried by <a href="#persona-run-3">riley</a>, The Rusher · response variant</p></header>
-    <div class="columns"><div class="story"><h4>What the persona did</h4><p>On a different flight result, clicked “Hold this fare” twice in one rapid burst. The held-fares list showed two entries and reported two fares held instead of deduplicating the hold. — Updated fare price</p></div>
-      <div><h4>Steps</h4><ol class="steps"><li><span class="verb">Fill</span> <code>[id=&quot;to&quot;]</code> <span class="value">Lisbon</span></li><li><span class="verb">Click</span> <b class="target" title="text=&quot;Lisbon, Portugal (LIS)&quot;">Lisbon, Portugal (LIS)</b> <span class="muted">text</span></li><li><span class="verb">Click</span> <b class="target" title="text=&quot;Search flights&quot;">Search flights</b> <span class="muted">text</span></li><li><span class="verb">Click</span> <code>a[href=&quot;/flights/nv88&quot;]</code></li><li><span class="verb">Verify expectation</span> <b class="target" title="role=note[name=&quot;Fare&quot;]">Fare</b> <span class="muted">note</span> <span class="value">120 EUR</span><div class="step-note success">expectation 1 met</div></li><li><span class="verb">Repeat action</span> <code>[id=&quot;h&quot;]</code></li><li><span class="verb">Verify expectation</span> <code>role=list[name=&quot;Held fares&quot;] &gt;&gt; role=listitem</code><div class="step-note critical">expectation 1 violated: Locator count is 2, expected 1.</div></li></ol></div></div>
-    
-    <h3>Generated test</h3><pre class="code">test(<i>&#39;Rapid Alternate Fare Hold — Updated fare price&#39;</i>, async ({ page }) =&gt; {
-  const responseFixtures = loadScenario(<i>&#39;flow-003-variant-001&#39;</i>);
-  await installFixtures(page.context(), responseFixtures);
-  await page.goto(<i>&#39;https://trips.example/&#39;</i>);
-  await dismissConsentBanner(page);
-  await page.locator(<i>&#39;[id=&quot;to&quot;]&#39;</i>).fill(<i>&#39;Lisbon&#39;</i>);
-  await page.getByText(<i>&#39;Lisbon, Portugal (LIS)&#39;</i>, { exact: true }).click();
-  await page.getByText(<i>&#39;Search flights&#39;</i>, { exact: true }).click();
-  await page.locator(<i>&#39;a[href=&quot;/flights/nv88&quot;]&#39;</i>).click();
-  await expect(page.getByRole(<i>&#39;note&#39;</i>, { name: <i>&#39;Fare&#39;</i>, exact: true })).toContainText(<i>&#39;120 EUR&#39;</i>);
-  for (let i = 0; i &lt; 2; i++) { try { await page.locator(<i>&#39;[id=&quot;h&quot;]&#39;</i>).click({ timeout: 1000 }); } catch { break; } }
+  // Did not hold when Appwalk ran this flow: the test fails until the problem is fixed.
+  await expect(page.locator(<i>&#39;role=listitem&#39;</i>)).toHaveCount(1);
   await expect(page.getByRole(<i>&#39;heading&#39;</i>, { name: <i>&#39;Prague to Lisbon&#39;</i>, exact: true })).toBeVisible();
 });</pre>
     
   </section>
 </main>
-<footer class="wrap">Generated by Appwalk <code>run</code>, execution <code>2026-12-27T20-35-33-564Z-00a1d463</code></footer>
+<footer class="wrap">Generated by Appwalk <code>run</code>, execution <code>2026-12-27T23-43-24-558Z-dc75e850</code></footer>
 <script>
   (function(){
     var all = function(selector){ return Array.prototype.slice.call(document.querySelectorAll(selector)); };
