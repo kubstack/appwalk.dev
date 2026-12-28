@@ -1053,20 +1053,20 @@ Start by running: npx -y @kubstack/appwalk chat</span><button class="copy" type=
         ['tara', 'The Tweaker', 'journey', 'Changes an earlier choice and checks that everything downstream updates.', ['Select role=combobox[name="Plan"] "Yearly"', 'Go back and change seats to 3', 'Verify expectation text="Total €297"']],
         ['casey', 'The Canceller', 'journey', 'Cancels, deletes or unsubscribes, then verifies it took effect everywhere and can be undone.', ['Click role=button[name="Unsubscribe"]', 'Reload', 'Verify expectation text="You are unsubscribed"']],
         ['della', 'The Decliner', 'challenge', 'Backs out at the last moment and checks nothing was committed.', ['Click role=button[name="Delete workspace"]', 'Handle dialog: dismiss', 'Verify expectation text="Workspace" is visible']],
-        ['ezra', 'The Exporter', 'journey', 'Triggers a real export and confirms a real, non-empty file was produced.', ['Click role=link[name="Invoices"]', 'Download role=link[name="Export as CSV"]', 'invoices.csv saved, 2.4 KB']]
+        ['ezra', 'The Exporter', 'journey', 'Triggers a real export and compares what is in the file with the page.', ['Click role=link[name="Invoices"]', 'Download role=link[name="Export as CSV"]', 'invoices.csv saved, 2.4 KB, 48 lines']]
       ] },
       { title: 'Input', question: 'What does it do with unusual, wrong or extreme data?', personas: [
         ['freddie', 'The Form Breaker', 'challenge', 'Submits invalid or hostile values and records what the app gets wrong.', ['Fill role=textbox[name="Email"] with "not-an-email"', 'Fill role=spinbutton[name="Guests"] with "-3"', 'Verify expectation role=alert is visible']],
         ['max', 'The Maximalist', 'journey', 'Pushes long text and large data sets, looking for broken layout.', ['Fill role=textbox[name="Comment"] with 5,000 characters', 'Click role=button[name="Preview"]', 'Verify expectation role=button[name="Post"] is visible']],
         ['priya', 'The Polyglot', 'journey', 'Enters non-Latin scripts, right-to-left text and locale formats.', ['Fill role=textbox[name="Name"] with "Zoë Ångström 李雷"', 'Fill role=textbox[name="City"] with "القاهرة"', 'Verify expectation text="Zoë Ångström 李雷"']],
         ['dana', 'The Duplicator', 'challenge', 'Creates what has to be unique twice, also with other letter case, spaces or accents.', ['Fill role=textbox[name="Username"] with "Anna.Lee"', 'Click role=button[name="Sign up"]', 'Verify expectation text="Username already taken"']],
-        ['uma', 'The Uploader', 'challenge', 'Uploads wrong-type, empty or oversized files.', ['Upload file empty.png (0 B)', 'Upload file huge.png (30 MB)', 'Verify expectation role=alert is visible']]
+        ['uma', 'The Uploader', 'challenge', 'Uploads wrong-type, empty, damaged or oversized files, with samples of its own.', ['Upload file empty.png (0 B)', 'Upload file large-20-mb.png (20 MB)', 'Verify expectation role=alert is visible']]
       ] },
       { title: 'Access', question: 'Who can reach what, and for how long?', personas: [
         ['owen', 'The Outsider', 'challenge', 'Never signs in and tries to reach protected pages directly.', ['Navigate https://app.example/account', 'Verify expectation the URL is /login', 'Navigate https://app.example/billing']],
         ['iris', 'The ID Swapper', 'challenge', 'Tries a neighboring resource ID, one that does not exist or an unlinked admin URL.', ['Navigate https://trips.example/bookings/B-2041', 'Navigate https://trips.example/bookings/B-2042', 'Verify expectation text="Access denied"']],
         ['gail', 'The Gatecrasher', 'challenge', 'Tries to reach a plan-gated or quota-limited feature directly.', ['Navigate https://app.example/reports/export', 'Verify expectation text="Upgrade to Pro"', 'API request GET /api/reports/export']],
-        ['eli', 'The Expirer', 'journey', 'Clears cookies mid-flow to simulate an expired session.', ['Clear cookie session', 'Click role=link[name="Settings"]', 'Verify expectation the URL is /login']]
+        ['eli', 'The Expirer', 'journey', 'Removes the login mid-flow, a cookie or a stored token, to simulate an expired session.', ['Clear cookie session', 'Click role=link[name="Settings"]', 'Verify expectation the URL is /login']]
       ] },
       { title: 'Reliability', question: 'Does it survive interruptions, repeated actions and failures?', personas: [
         ['blake', 'The Backtracker', 'journey', 'Goes back, forward and reloads mid-flow, then checks what survived.', ['Fill role=textbox[name="Street"]', 'Reload', 'Verify expectation role=textbox[name="Street"] kept its value']],
