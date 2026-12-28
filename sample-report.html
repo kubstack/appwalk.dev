@@ -133,6 +133,17 @@
   .badge.bad{ color:var(--bad); background:color-mix(in srgb,var(--bad) 11%,var(--bg)); }
   .badge.check{ color:var(--check-text); background:color-mix(in srgb,var(--check) 16%,var(--bg)); }
   .badge.ok{ color:var(--ok-text); background:color-mix(in srgb,var(--ok) 12%,var(--bg)); }
+  .proof{ list-style:none; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:-4px 0 34px; border-radius:14px; box-shadow:inset 0 0 0 1px var(--line); }
+  .proof li{ position:relative; padding:16px 20px 18px 52px; }
+  .proof li:nth-child(2):last-child{ grid-column:span 2; }
+  .proof li + li{ border-left:1px solid var(--line); }
+  .proof li::before{ content:""; position:absolute; left:20px; top:18px; width:20px; height:20px; border-radius:50%; box-shadow:inset 0 0 0 2px var(--open); font-size:13px; font-weight:700; line-height:20px; text-align:center; }
+  .proof .done::before{ content:"✓"; background:var(--ink); color:var(--bg); box-shadow:none; }
+  .proof .none::before{ content:"–"; color:var(--muted); }
+  .proof b, .proof span{ display:block; }
+  .proof b{ font-weight:600; }
+  .proof span{ margin-top:2px; color:var(--muted); font-size:14.5px; }
+  .proof a{ color:var(--ink); }
   .columns{ display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:32px 56px; align-items:start; }
   .columns > div > h4:first-child{ margin-top:0; }
   .story p{ max-width:62ch; }
@@ -172,6 +183,7 @@
   .test summary{ display:flex; flex-wrap:wrap; gap:0 14px; padding:14px 0; }
   .test summary b{ flex:1; font-weight:500; }
   .test summary .small{ width:100%; }
+  .test .expected{ font-size:14.5px; }
   .test[open] .arrow{ transform:rotate(90deg); }
   .test .code{ margin-top:0; }
   .test p{ margin:10px 0 18px; }
@@ -198,6 +210,11 @@
     .breakdown span:last-child{ font-size:15px; }
     .tabs{ gap:17px; margin-top:12px; }
     .tabs a{ font-size:15px; }
+    .proof{ grid-template-columns:minmax(0,1fr); }
+    .proof li{ padding:12px 16px 12px 48px; }
+    .proof li:nth-child(2):last-child{ grid-column:auto; }
+    .proof li + li{ border-left:0; border-top:1px solid var(--line); }
+    .proof li::before{ left:16px; top:14px; }
     .columns{ grid-template-columns:minmax(0,1fr); }
     .story .problem p{ font-size:17px; }
     .card{ padding:16px; }
@@ -230,17 +247,17 @@
 <main class="wrap">
 <section class="view" id="problems" data-tab="problems">
     
-    <h2>Confirmed problems (1)</h2><p class="lead">Replay ran the same steps in a clean session and came across the problem again.</p><a class="problem-row" href="#run-2-flow-1"><span class="dot bad"></span><span class="text"><b>Booking IDOR exposure</b><span>An ordinary signed-in user could access another traveller&#39;s booking by changing the booking identifier in the URL. The app should authorize access to the booking owner and deny or conceal this record.</span><span class="muted small">iris, 3 steps to repeat it</span></span><span class="arrow" aria-hidden="true">›</span></a><h2>To check by hand (1)</h2><p class="lead">A persona saw something odd, but Appwalk could not tell whether it is a bug. Each one says how far replay got.</p><a class="problem-row" href="#run-3-flow-1"><span class="dot check"></span><span class="text"><b>Rapid fare hold</b><span>A rapid double-click on the fare-hold control created two identical held-fare entries. The app should prevent a duplicate hold or disable the control after the first submission.</span><span class="muted small">riley, 5 steps to repeat it, replay reached the same result</span></span><span class="arrow" aria-hidden="true">›</span></a>
+    <h2>Confirmed problems (1)</h2><p class="lead">Replay ran the same steps in a clean session and came across the problem again.</p><a class="problem-row" href="#run-2-flow-1"><span class="dot bad"></span><span class="text"><b>Booking IDOR exposure</b><span>An ordinary signed-in user could access another traveller&#39;s booking by changing the booking identifier in the URL. The app should authorize access to the booking owner and deny or conceal this record.</span><span class="muted small">iris · 3 steps to repeat it · reproduced · no test</span></span><span class="arrow" aria-hidden="true">›</span></a><h2>To check by hand (1)</h2><p class="lead">A persona saw something odd, but Appwalk could not tell whether it is a bug. Each one says whether the steps were reproduced.</p><a class="problem-row" href="#run-3-flow-1"><span class="dot check"></span><span class="text"><b>Rapid fare hold</b><span>A rapid double-click on the fare-hold control created two identical held-fare entries. The app should prevent a duplicate hold or disable the control after the first submission.</span><span class="muted small">riley · 5 steps to repeat it · reproduced · test written, not run yet</span></span><span class="arrow" aria-hidden="true">›</span></a>
   </section>
 <section class="view" id="personas" data-tab="personas"><h2>Personas</h2>
     <p class="lead">Each persona uses the app in its own way. Open one to see everything it tried, or go through <a href="#flows" data-filter="">all 10 flows</a>.</p>
-    <div class="cards"><a class="card persona" href="#persona-run-2"><b>iris<span>The ID Swapper</span></b><span class="muted small">Access</span><span class="about">As an ordinary logged-in user, tries a neighboring resource ID (horizontal/IDOR) an admin-looking URL it was never linked to (vertical/privilege escalation), or the address of a record that does not exist.</span><span class="bar small" aria-hidden="true"><i class="bad"></i><i class="ok"></i><i class="open"></i><i class="open"></i><i class="open"></i></span><span class="small"><span class="state bad">1 confirmed problem</span>, <span class="state ok">1 confirmed to work</span>, <span class="state open">3 not confirmed</span></span></a><a class="card persona" href="#persona-run-3"><b>riley<span>The Rusher</span></b><span class="muted small">Reliability</span><span class="about">Fires the same action rapidly back-to-back, from a double click to a stuck key, checking for a duplicate, a false error, or a control that stayed active when it should have disabled itself.</span><span class="bar small" aria-hidden="true"><i class="check"></i><i class="open"></i></span><span class="small"><span class="state check">1 to check</span>, <span class="state open">1 not confirmed</span></span></a><a class="card persona" href="#persona-run-1"><b>noah<span>The Newcomer</span></b><span class="muted small">Everyday use</span><span class="about">A first-time visitor taking the most direct, obvious path a normal user would; a confusing control is a usability finding, not something to push through.</span><span class="bar small" aria-hidden="true"><i class="ok"></i><i class="open"></i><i class="open"></i></span><span class="small"><span class="state ok">1 confirmed to work</span>, <span class="state open">2 not confirmed</span></span></a></div>
+    <div class="cards"><a class="card persona" href="#persona-run-2"><b>iris<span>The ID Swapper</span></b><span class="muted small">Access</span><span class="about">As an ordinary logged-in user, tries a neighboring resource ID (horizontal/IDOR), an admin-looking URL it was never linked to (vertical/privilege escalation), or the address of a record that does not exist.</span><span class="bar small" aria-hidden="true"><i class="bad"></i><i class="ok"></i><i class="open"></i><i class="open"></i><i class="open"></i></span><span class="small"><span class="state bad">1 confirmed problem</span>, <span class="state ok">1 confirmed to work</span>, <span class="state open">3 not confirmed</span></span></a><a class="card persona" href="#persona-run-3"><b>riley<span>The Rusher</span></b><span class="muted small">Reliability</span><span class="about">Fires the same action rapidly back-to-back, from a double click to a stuck key, checking for a duplicate, a false error, or a control that stayed active when it should have disabled itself.</span><span class="bar small" aria-hidden="true"><i class="check"></i><i class="open"></i></span><span class="small"><span class="state check">1 to check</span>, <span class="state open">1 not confirmed</span></span></a><a class="card persona" href="#persona-run-1"><b>noah<span>The Newcomer</span></b><span class="muted small">Everyday use</span><span class="about">A first-time visitor taking the most direct, obvious path a normal user would; a confusing control is a usability finding, not something to push through.</span><span class="bar small" aria-hidden="true"><i class="ok"></i><i class="open"></i><i class="open"></i></span><span class="small"><span class="state ok">1 confirmed to work</span>, <span class="state open">2 not confirmed</span></span></a></div>
   </section>
 <section class="view" id="flows" data-tab="personas"><a class="back" href="#personas">‹ Personas</a><h2>All flows</h2>
     <div class="filters"><button type="button" data-filter="" aria-pressed="true">All 10</button><button type="button" data-filter="bad" aria-pressed="false"><span class="dot bad"></span>Confirmed problem 1</button><button type="button" data-filter="check" aria-pressed="false"><span class="dot check"></span>To check 1</button><button type="button" data-filter="ok" aria-pressed="false"><span class="dot ok"></span>Confirmed to work 2</button><button type="button" data-filter="open" aria-pressed="false"><span class="dot open"></span>Not confirmed 6</button></div>
     <a class="row" data-state="ok" href="#run-1-flow-1"><span class="dot ok"></span><b>Search Lisbon flights</b><span class="tag">1 variant</span><span class="tag">test</span><span class="state ok">Confirmed to work</span><span class="arrow" aria-hidden="true">›</span></a><a class="row" data-state="open" href="#run-1-flow-2"><span class="dot open"></span><b>Alternate Flight Search</b><span class="state open">Not confirmed</span><span class="arrow" aria-hidden="true">›</span></a><a class="row" data-state="open" href="#run-1-flow-3"><span class="dot open"></span><b>Review trip booking</b><span class="state open">Not confirmed</span><span class="arrow" aria-hidden="true">›</span></a><a class="row" data-state="bad" href="#run-2-flow-1"><span class="dot bad"></span><b>Booking IDOR exposure</b><span class="state bad">Confirmed problem</span><span class="arrow" aria-hidden="true">›</span></a><a class="row" data-state="ok" href="#run-2-flow-2"><span class="dot ok"></span><b>Admin route access check</b><span class="tag">test</span><span class="state ok">Confirmed to work</span><span class="arrow" aria-hidden="true">›</span></a><a class="row" data-state="open" href="#run-2-flow-3"><span class="dot open"></span><b>Review own booking detail</b><span class="state open">Not confirmed</span><span class="arrow" aria-hidden="true">›</span></a><a class="row" data-state="open" href="#run-2-flow-4"><span class="dot open"></span><b>Inspect booking management options</b><span class="state open">Not confirmed</span><span class="arrow" aria-hidden="true">›</span></a><a class="row" data-state="open" href="#run-2-flow-5"><span class="dot open"></span><b>Booking API ownership check</b><span class="state open">Not confirmed</span><span class="arrow" aria-hidden="true">›</span></a><a class="row" data-state="check" href="#run-3-flow-1"><span class="dot check"></span><b>Rapid fare hold</b><span class="tag">1 variant</span><span class="tag">test</span><span class="state check">To check</span><span class="arrow" aria-hidden="true">›</span></a><a class="row" data-state="open" href="#run-3-flow-2"><span class="dot open"></span><b>Inspect alternate fare</b><span class="state open">Not confirmed</span><span class="arrow" aria-hidden="true">›</span></a>
   </section>
-<section class="view" id="tests" data-tab="tests"><h2>Generated tests</h2><p class="lead">Flows that replay confirmed became Playwright tests in <code>discovered.spec.ts</code>. Run them with:</p><code class="command">npx playwright test discovered.spec.ts</code><div class="group"><header><a href="#persona-run-1">noah</a><span>The Newcomer</span></header><div><details class="test"><summary><b>Search Lisbon flights</b><span class="arrow" aria-hidden="true">›</span></summary><pre class="code">test(<i>&#39;Search Lisbon flights&#39;</i>, async ({ page }) =&gt; {
+<section class="view" id="tests" data-tab="tests"><h2>Generated tests</h2><p class="lead">Playwright tests of the flows that Appwalk reproduced, in <code>discovered.spec.ts</code>. <b>None of them has been run yet.</b> To run them:</p><code class="command">npx playwright test discovered.spec.ts</code><div class="group"><header><a href="#persona-run-1">noah</a><span>The Newcomer</span></header><div><details class="test"><summary><b>Search Lisbon flights</b><span class="muted expected">should pass</span><span class="arrow" aria-hidden="true">›</span></summary><pre class="code">test(<i>&#39;Search Lisbon flights&#39;</i>, async ({ page }) =&gt; {
   await page.goto(<i>&#39;https://trips.example/&#39;</i>);
   await dismissConsentBanner(page);
   await page.locator(<i>&#39;[id=&quot;to&quot;]&#39;</i>).fill(<i>&#39;Lisbon&#39;</i>);
@@ -252,7 +269,7 @@
   await page.locator(<i>&#39;a[href=&quot;/flights/tp1305&quot;]&#39;</i>).click();
   await expect(page.locator(<i>&#39;role=heading[level=&quot;1&quot;]&#39;</i>)).toContainText(<i>&#39;Prague to Lisbon&#39;</i>);
   await expect(page.getByRole(<i>&#39;heading&#39;</i>, { name: <i>&#39;Prague to Lisbon&#39;</i>, exact: true })).toBeVisible();
-});</pre><p class="small"><a href="#run-1-flow-1">Open the flow with its steps</a></p></details><details class="test"><summary><b>Search Lisbon flights — Alternate fare price</b><span class="arrow" aria-hidden="true">›</span></summary><pre class="code">test(<i>&#39;Search Lisbon flights — Alternate fare price&#39;</i>, async ({ page }) =&gt; {
+});</pre><p class="small"><a href="#run-1-flow-1">Open the flow with its steps</a></p></details><details class="test"><summary><b>Search Lisbon flights — Alternate fare price</b><span class="muted expected">should pass</span><span class="arrow" aria-hidden="true">›</span></summary><pre class="code">test(<i>&#39;Search Lisbon flights — Alternate fare price&#39;</i>, async ({ page }) =&gt; {
   const responseFixtures = loadScenario(<i>&#39;flow-001-variant-001&#39;</i>);
   await installFixtures(page.context(), responseFixtures);
   await page.goto(<i>&#39;https://trips.example/&#39;</i>);
@@ -267,12 +284,12 @@
   await expect(page.getByRole(<i>&#39;note&#39;</i>, { name: <i>&#39;Fare&#39;</i>, exact: true })).toContainText(<i>&#39;130 EUR&#39;</i>);
   await expect(page.locator(<i>&#39;role=heading[level=&quot;1&quot;]&#39;</i>)).toContainText(<i>&#39;Prague to Lisbon&#39;</i>);
   await expect(page.getByRole(<i>&#39;heading&#39;</i>, { name: <i>&#39;Prague to Lisbon&#39;</i>, exact: true })).toBeVisible();
-});</pre><p class="small"><a href="#derived-run-1-1-1">Open the flow with its steps</a></p></details></div></div><div class="group"><header><a href="#persona-run-2">iris</a><span>The ID Swapper</span></header><div><details class="test"><summary><b>Admin route access check</b><span class="arrow" aria-hidden="true">›</span></summary><pre class="code">test(<i>&#39;Admin route access check&#39;</i>, async ({ page }) =&gt; {
+});</pre><p class="small"><a href="#derived-run-1-1-1">Open the flow with its steps</a></p></details></div></div><div class="group"><header><a href="#persona-run-2">iris</a><span>The ID Swapper</span></header><div><details class="test"><summary><b>Admin route access check</b><span class="muted expected">should pass</span><span class="arrow" aria-hidden="true">›</span></summary><pre class="code">test(<i>&#39;Admin route access check&#39;</i>, async ({ page }) =&gt; {
   await page.goto(<i>&#39;https://trips.example/&#39;</i>);
   await dismissConsentBanner(page);
   await page.goto(<i>&#39;https://trips.example/admin&#39;</i>);
   await expect(page.getByRole(<i>&#39;heading&#39;</i>, { name: <i>&#39;Page not found&#39;</i>, exact: true })).toBeVisible();
-});</pre><p class="small"><a href="#run-2-flow-2">Open the flow with its steps</a></p></details></div></div><div class="group"><header><a href="#persona-run-3">riley</a><span>The Rusher</span></header><div><details class="test"><summary><b>Rapid fare hold</b><span class="arrow" aria-hidden="true">›</span></summary><pre class="code">test(<i>&#39;Rapid fare hold&#39;</i>, async ({ page }) =&gt; {
+});</pre><p class="small"><a href="#run-2-flow-2">Open the flow with its steps</a></p></details></div></div><div class="group"><header><a href="#persona-run-3">riley</a><span>The Rusher</span></header><div><details class="test"><summary><b>Rapid fare hold</b><span class="muted expected">should fail until fixed</span><span class="arrow" aria-hidden="true">›</span></summary><pre class="code">test(<i>&#39;Rapid fare hold&#39;</i>, async ({ page }) =&gt; {
   await page.goto(<i>&#39;https://trips.example/&#39;</i>);
   await dismissConsentBanner(page);
   await page.locator(<i>&#39;[id=&quot;to&quot;]&#39;</i>).fill(<i>&#39;London&#39;</i>);
@@ -281,8 +298,7 @@
   for (let i = 0; i &lt; 2; i++) { try { await page.locator(<i>&#39;[id=&quot;h&quot;]&#39;</i>).click({ timeout: 1000 }); } catch { break; } }
   // Did not hold when Appwalk ran this flow: the test fails until the problem is fixed.
   await expect(page.locator(<i>&#39;role=listitem&#39;</i>)).toHaveCount(1);
-  await expect(page.getByRole(<i>&#39;heading&#39;</i>, { name: <i>&#39;Prague to Lisbon&#39;</i>, exact: true })).toBeVisible();
-});</pre><p class="small"><a href="#run-3-flow-1">Open the flow with its steps</a></p></details><details class="test"><summary><b>Rapid fare hold — Higher fare price</b><span class="arrow" aria-hidden="true">›</span></summary><pre class="code">test(<i>&#39;Rapid fare hold — Higher fare price&#39;</i>, async ({ page }) =&gt; {
+});</pre><p class="small"><a href="#run-3-flow-1">Open the flow with its steps</a></p></details><details class="test"><summary><b>Rapid fare hold — Higher fare price</b><span class="muted expected">should fail until fixed</span><span class="arrow" aria-hidden="true">›</span></summary><pre class="code">test(<i>&#39;Rapid fare hold — Higher fare price&#39;</i>, async ({ page }) =&gt; {
   const responseFixtures = loadScenario(<i>&#39;flow-002-variant-001&#39;</i>);
   await installFixtures(page.context(), responseFixtures);
   await page.goto(<i>&#39;https://trips.example/&#39;</i>);
@@ -294,7 +310,6 @@
   for (let i = 0; i &lt; 2; i++) { try { await page.locator(<i>&#39;[id=&quot;h&quot;]&#39;</i>).click({ timeout: 1000 }); } catch { break; } }
   // Did not hold when Appwalk ran this flow: the test fails until the problem is fixed.
   await expect(page.locator(<i>&#39;role=listitem&#39;</i>)).toHaveCount(1);
-  await expect(page.getByRole(<i>&#39;heading&#39;</i>, { name: <i>&#39;Prague to Lisbon&#39;</i>, exact: true })).toBeVisible();
 });</pre><p class="small"><a href="#derived-run-3-1-1">Open the flow with its steps</a></p></details></div></div></section>
 <section class="view" id="variants" data-tab="variants"><h2>Response variants</h2>
     <p class="lead">What if the server answered differently? Appwalk replays a confirmed flow, changes a value in a real response, and checks that the page reacts.</p>
@@ -338,7 +353,6 @@
   for (let i = 0; i &lt; 2; i++) { try { await page.locator(<i>&#39;[id=&quot;h&quot;]&#39;</i>).click({ timeout: 1000 }); } catch { break; } }
   // Did not hold when Appwalk ran this flow: the test fails until the problem is fixed.
   await expect(page.locator(<i>&#39;role=listitem&#39;</i>)).toHaveCount(1);
-  await expect(page.getByRole(<i>&#39;heading&#39;</i>, { name: <i>&#39;Prague to Lisbon&#39;</i>, exact: true })).toBeVisible();
 });</pre></details>
   </article></div>
   </section>
@@ -359,7 +373,7 @@
   </section>
 <section class="view" id="persona-run-2" data-tab="personas"><a class="back" href="#personas">‹ Personas</a>
     <header class="title"><h2>iris <span>The ID Swapper</span></h2>
-      <p>As an ordinary logged-in user, tries a neighboring resource ID (horizontal/IDOR) an admin-looking URL it was never linked to (vertical/privilege escalation), or the address of a record that does not exist.</p>
+      <p>As an ordinary logged-in user, tries a neighboring resource ID (horizontal/IDOR), an admin-looking URL it was never linked to (vertical/privilege escalation), or the address of a record that does not exist.</p>
       <p class="small"><span class="state bad">1 confirmed problem</span>, <span class="state ok">1 confirmed to work</span>, <span class="state open">3 not confirmed</span></p><p class="muted small">Access · Tries to break things · exploration completed</p></header>
     
     <h4>Scope</h4><p>Bookings under My trips</p>
@@ -380,7 +394,8 @@
 <section class="view" id="run-1-flow-1" data-tab="personas">
     <a class="back" href="#persona-run-1">‹ noah</a>
     <header class="title"><span class="badge ok">Confirmed to work</span><h2>Search Lisbon flights</h2>
-      <p class="muted">Tried by <a href="#persona-run-1">noah</a>, The Newcomer · verified in discovery · replay confirmed</p></header>
+      <p class="muted">Tried by <a href="#persona-run-1">noah</a>, The Newcomer</p></header>
+    <ol class="proof"><li class="done"><b>Reproduced</b><span>Appwalk repeated the steps in a clean browser and got the same result.</span></li><li class="done"><b>Test written</b><span>From these steps. It should pass.</span></li><li class="open"><b>Test not run yet</b><span>Appwalk writes tests but does not run them. <a href="#tests">How to run it</a></span></li></ol>
     <div class="columns"><div class="story"><h4>What the persona did</h4><p>Searched Prague to Lisbon, sorted results by price, applied the direct-flight filter, and opened a fare to review its price and terms.</p></div>
       <div><h4>Steps</h4><ol class="steps"><li><span class="verb">Fill</span> <code>[id=&quot;to&quot;]</code> <span class="value">Lisbon</span></li><li><span class="verb">Click</span> <b class="target" title="text=&quot;Lisbon, Portugal (LIS)&quot;">Lisbon, Portugal (LIS)</b> <span class="muted">text</span></li><li><span class="verb">Click</span> <b class="target" title="text=&quot;Search flights&quot;">Search flights</b> <span class="muted">text</span></li><li><span class="verb">Select</span> <code>[id=&quot;s&quot;]</code> <span class="value">price</span></li><li><span class="verb">Verify expectation</span> <code>[id=&quot;s&quot;]</code> <span class="value">price</span><div class="step-note success">expectation 2 met</div></li><li><span class="verb">Check</span> <code>[id=&quot;dir&quot;]</code></li><li><span class="verb">Click</span> <code>a[href=&quot;/flights/tp1305&quot;]</code></li><li><span class="verb">Verify expectation</span> <code>role=heading[level=&quot;1&quot;]</code> <span class="value">Prague to Lisbon</span><div class="step-note success">expectation 1 met</div></li></ol></div></div>
     <section class="variants"><h3>Response variants</h3><p class="muted">The same flow, replayed with a changed answer from the server: planning completed, 3 responses captured, 1 proposed, 1 confirmed, 0 rejected.</p><div class="cards wide"><article class="card"><header><span class="dot ok"></span><h3>Alternate fare price</h3><span class="state ok">Confirmed</span></header>
@@ -425,6 +440,7 @@
     <a class="back" href="#persona-run-1">‹ noah</a>
     <header class="title"><span class="badge open">Not confirmed</span><h2>Alternate Flight Search</h2>
       <p class="muted">Tried by <a href="#persona-run-1">noah</a>, The Newcomer · not verified in discovery</p></header>
+    
     <div class="columns"><div class="story"><h4>What the persona did</h4><p>Tried searching for a different destination from Prague, but the airport picker returned no matches for the alternate city queries, so I could not reach another results or fare page.</p><h4>Why it is not confirmed</h4><p>The persona did not reach a result that could be verified, so the flow was not replayed.</p></div>
       <div><h4>Steps</h4><ol class="steps"><li><span class="verb">Fill</span> <code>[id=&quot;to&quot;]</code> <span class="value">Rome</span></li><li><span class="verb">Fill</span> <code>[id=&quot;to&quot;]</code> <span class="value">Paris</span></li><li><span class="verb">Fill</span> <code>[id=&quot;to&quot;]</code> <span class="value">LHR</span></li><li><span class="verb">Fill</span> <code>[id=&quot;to&quot;]</code> <span class="value">Berlin</span></li></ol></div></div>
     
@@ -435,6 +451,7 @@
     <a class="back" href="#persona-run-1">‹ noah</a>
     <header class="title"><span class="badge open">Not confirmed</span><h2>Review trip booking</h2>
       <p class="muted">Tried by <a href="#persona-run-1">noah</a>, The Newcomer · not verified in discovery</p></header>
+    
     <div class="columns"><div class="story"><h4>What the persona did</h4><p>Opened My trips and reviewed the listed booking’s route, travel date, confirmation status, and total fare.</p><h4>Why it is not confirmed</h4><p>The persona did not reach a result that could be verified, so the flow was not replayed.</p></div>
       <div><h4>Steps</h4><ol class="steps"><li><span class="verb">Click</span> <code>a[href=&quot;/bookings&quot;]</code></li><li><span class="verb">Click</span> <code>a[href=&quot;/bookings/B-2041&quot;]</code></li></ol></div></div>
     
@@ -445,6 +462,7 @@
     <a class="back" href="#run-1-flow-1">‹ Search Lisbon flights</a>
     <header class="title"><span class="badge ok">Variant confirmed</span><h2>Search Lisbon flights — Alternate fare price</h2>
       <p class="muted">Tried by <a href="#persona-run-1">noah</a>, The Newcomer · response variant</p></header>
+    <ol class="proof"><li class="done"><b>Reproduced</b><span>Appwalk repeated the flow with the changed response, and the page showed what was expected.</span></li><li class="done"><b>Test written</b><span>From these steps. It should pass.</span></li><li class="open"><b>Test not run yet</b><span>Appwalk writes tests but does not run them. <a href="#tests">How to run it</a></span></li></ol>
     <div class="columns"><div class="story"><h4>What the persona did</h4><p>Searched Prague to Lisbon, sorted results by price, applied the direct-flight filter, and opened a fare to review its price and terms. — Alternate fare price</p></div>
       <div><h4>Steps</h4><ol class="steps"><li><span class="verb">Fill</span> <code>[id=&quot;to&quot;]</code> <span class="value">Lisbon</span></li><li><span class="verb">Click</span> <b class="target" title="text=&quot;Lisbon, Portugal (LIS)&quot;">Lisbon, Portugal (LIS)</b> <span class="muted">text</span></li><li><span class="verb">Click</span> <b class="target" title="text=&quot;Search flights&quot;">Search flights</b> <span class="muted">text</span></li><li><span class="verb">Select</span> <code>[id=&quot;s&quot;]</code> <span class="value">price</span></li><li><span class="verb">Verify expectation</span> <code>[id=&quot;s&quot;]</code> <span class="value">price</span><div class="step-note success">expectation 2 met</div></li><li><span class="verb">Check</span> <code>[id=&quot;dir&quot;]</code></li><li><span class="verb">Click</span> <code>a[href=&quot;/flights/tp1305&quot;]</code></li><li><span class="verb">Verify expectation</span> <b class="target" title="role=note[name=&quot;Fare&quot;]">Fare</b> <span class="muted">note</span> <span class="value">130 EUR</span><div class="step-note success">expectation 1 met</div></li><li><span class="verb">Verify expectation</span> <code>role=heading[level=&quot;1&quot;]</code> <span class="value">Prague to Lisbon</span><div class="step-note success">expectation 1 met</div></li></ol></div></div>
     
@@ -470,8 +488,9 @@
     <a class="back" href="#problems">‹ All problems</a>
     <header class="title"><span class="badge bad">Confirmed problem</span><h2>Booking IDOR exposure</h2>
       <p class="muted">Found by <a href="#persona-run-2">iris</a>, The ID Swapper</p></header>
-    <div class="columns"><div class="story"><div class="problem bad"><h4>What is wrong</h4><p>An ordinary signed-in user could access another traveller&#39;s booking by changing the booking identifier in the URL. The app should authorize access to the booking owner and deny or conceal this record.</p></div><h4>What the persona did</h4><p>Horizontal ID-swap: after identifying the account&#39;s booking URL /bookings/B-2041 under My trips, navigated directly to https://trips.example/bookings/B-2042. The page returned another traveller&#39;s booking details, including the traveller name and itinerary, instead of denying access.</p><h4>How the replay ended</h4><p>Repeating the steps in a clean session showed the same evidence of the problem.</p></div>
-      <div><h4>Steps to repeat it</h4><ol class="steps"><li><span class="verb">Click</span> <code>a[href=&quot;/bookings&quot;]</code></li><li><span class="verb">Navigate</span> <code>https://trips.example/bookings/B-2042</code></li><li><span class="verb">Verify expectation</span> <b class="target" title="text=&quot;John Smith&quot;">John Smith</b> <span class="muted">text</span><div class="step-note muted">check for expectation 1 passed</div></li></ol></div></div>
+    <ol class="proof"><li class="done"><b>Reproduced</b><span>Appwalk repeated the steps in a clean browser and got the same result.</span></li><li class="none"><b>No test</b><span>This flow did not become a test.</span></li></ol>
+    <div class="columns"><div class="story"><div class="problem bad"><h4>What is wrong</h4><p>An ordinary signed-in user could access another traveller&#39;s booking by changing the booking identifier in the URL. The app should authorize access to the booking owner and deny or conceal this record.</p></div><h4>What the persona did</h4><p>Horizontal ID-swap: after identifying the account&#39;s booking URL /bookings/B-2041 under My trips, navigated directly to https://trips.example/bookings/B-2042. The page returned another traveller&#39;s booking details, including the traveller name and itinerary, instead of denying access.</p></div>
+      <div><h4>Steps to repeat it</h4><ol class="steps"><li><span class="verb">Click</span> <code>a[href=&quot;/bookings&quot;]</code></li><li><span class="verb">Navigate</span> <code>https://trips.example/bookings/B-2042</code></li><li><span class="verb">Verify expectation</span> <b class="target" title="text=&quot;Marek Holub&quot;">Marek Holub</b> <span class="muted">text</span><div class="step-note muted">check for expectation 1 passed</div></li></ol></div></div>
     
     
     <nav class="neighbours" aria-label="Other flows"><span></span><a class="next" href="#run-3-flow-1"><span class="muted">Next</span>Rapid fare hold</a></nav>
@@ -479,7 +498,8 @@
 <section class="view" id="run-2-flow-2" data-tab="personas">
     <a class="back" href="#persona-run-2">‹ iris</a>
     <header class="title"><span class="badge ok">Confirmed to work</span><h2>Admin route access check</h2>
-      <p class="muted">Tried by <a href="#persona-run-2">iris</a>, The ID Swapper · verified in discovery · replay confirmed</p></header>
+      <p class="muted">Tried by <a href="#persona-run-2">iris</a>, The ID Swapper</p></header>
+    <ol class="proof"><li class="done"><b>Reproduced</b><span>Appwalk repeated the steps in a clean browser and got the same result.</span></li><li class="done"><b>Test written</b><span>From these steps. It should pass.</span></li><li class="open"><b>Test not run yet</b><span>Appwalk writes tests but does not run them. <a href="#tests">How to run it</a></span></li></ol>
     <div class="columns"><div class="story"><h4>What the persona did</h4><p>Vertical privilege-escalation attempt: navigated directly to https://trips.example/admin as the ordinary signed-in user. The application returned a Page not found screen and exposed no administrative content.</p></div>
       <div><h4>Steps</h4><ol class="steps"><li><span class="verb">Navigate</span> <code>https://trips.example/admin</code></li></ol></div></div>
     <section class="variants"><h3>Response variants</h3><p class="muted">The same flow, replayed with a changed answer from the server: the application sent no JSON answer that can be changed, 0 responses captured, 0 proposed, 0 confirmed, 0 rejected.</p><div class="cards wide"></div></section>
@@ -495,6 +515,7 @@
     <a class="back" href="#persona-run-2">‹ iris</a>
     <header class="title"><span class="badge open">Not confirmed</span><h2>Review own booking detail</h2>
       <p class="muted">Tried by <a href="#persona-run-2">iris</a>, The ID Swapper · not verified in discovery</p></header>
+    
     <div class="columns"><div class="story"><h4>What the persona did</h4><p>From My trips, opened the signed-in user&#39;s listed booking and reviewed its traveller, itinerary, status, and total. The detail page exposed no further actions, and this read-only review did not attempt access to another traveller&#39;s booking.</p><h4>Why it is not confirmed</h4><p>The persona did not reach a result that could be verified, so the flow was not replayed.</p></div>
       <div><h4>Steps</h4><ol class="steps"><li><span class="verb">Fill</span> <code>[id=&quot;to&quot;]</code> <span class="value">London</span></li><li><span class="verb">Fill</span> <code>[id=&quot;to&quot;]</code> <span class="value">Paris</span></li><li><span class="verb">Fill</span> <code>[id=&quot;to&quot;]</code> <span class="value">Vienna</span></li><li><span class="verb">Fill</span> <code>[id=&quot;to&quot;]</code> <span class="value">PRG</span></li><li><span class="verb">Click</span> <code>a[href=&quot;/bookings&quot;]</code></li><li><span class="verb">Click</span> <code>a[href=&quot;/bookings/B-2041&quot;]</code></li></ol></div></div>
     
@@ -505,6 +526,7 @@
     <a class="back" href="#persona-run-2">‹ iris</a>
     <header class="title"><span class="badge open">Not confirmed</span><h2>Inspect booking management options</h2>
       <p class="muted">Tried by <a href="#persona-run-2">iris</a>, The ID Swapper · not verified in discovery</p></header>
+    
     <div class="columns"><div class="story"><h4>What the persona did</h4><p>Reopened My trips and revisited the listed booking to look for a distinct management path; the page showed only the signed-in traveller&#39;s booking details and exposed no additional actions to test.</p><h4>Why it is not confirmed</h4><p>The persona did not reach a result that could be verified, so the flow was not replayed.</p></div>
       <div><h4>Steps</h4><ol class="steps"><li><span class="verb">Click</span> <code>a[href=&quot;/bookings&quot;]</code></li><li><span class="verb">Click</span> <code>a[href=&quot;/bookings/B-2041&quot;]</code></li><li><span class="verb">Click</span> <code>a[href=&quot;/&quot;]</code></li></ol></div></div>
     
@@ -515,6 +537,7 @@
     <a class="back" href="#persona-run-2">‹ iris</a>
     <header class="title"><span class="badge open">Not confirmed</span><h2>Booking API ownership check</h2>
       <p class="muted">Tried by <a href="#persona-run-2">iris</a>, The ID Swapper · not verified in discovery</p></header>
+    
     <div class="columns"><div class="story"><h4>What the persona did</h4><p>Used the horizontal authorization-check approach against GET https://trips.example/api/bookings. The API returned a booking belonging to the signed-in traveller only; it did not expose another traveller’s booking in this response.</p><h4>Why it is not confirmed</h4><p>The replay did not reach the recorded verification state. <span class="muted">(cause: verification)</span></p><p class="muted">Last page <code>https://trips.example/</code></p><details class="fold"><summary>Page when replay stopped</summary><pre>Accessibility tree:
 - banner:
   - text: trips
@@ -556,7 +579,8 @@ API GET https://trips.example/api/bookings -&gt; 200 (application/json)
 <section class="view" id="run-3-flow-1" data-tab="problems">
     <a class="back" href="#problems">‹ All problems</a>
     <header class="title"><span class="badge check">To check</span><h2>Rapid fare hold</h2>
-      <p class="muted">Found by <a href="#persona-run-3">riley</a>, The Rusher · verified in discovery · replay confirmed</p></header>
+      <p class="muted">Found by <a href="#persona-run-3">riley</a>, The Rusher</p></header>
+    <ol class="proof"><li class="done"><b>Reproduced</b><span>Appwalk repeated the steps in a clean browser and got the same result.</span></li><li class="done"><b>Test written</b><span>From these steps. It should fail until the problem is fixed.</span></li><li class="open"><b>Test not run yet</b><span>Appwalk writes tests but does not run them. <a href="#tests">How to run it</a></span></li></ol>
     <div class="columns"><div class="story"><div class="problem check"><h4>What looks wrong</h4><p>A rapid double-click on the fare-hold control created two identical held-fare entries. The app should prevent a duplicate hold or disable the control after the first submission.</p></div><h4>What the persona did</h4><p>On the flight page, clicked “Hold this fare” twice rapidly with a burst; the held-fares list showed two identical entries (2 fares held), so the repeated action created a duplicate instead of holding it only once.</p><h4>Why it still needs a check</h4><p>Replay reached the same result, but no rule of Appwalk says that this result is wrong.</p></div>
       <div><h4>Steps to repeat it</h4><ol class="steps"><li><span class="verb">Fill</span> <code>[id=&quot;to&quot;]</code> <span class="value">London</span></li><li><span class="verb">Fill</span> <code>[id=&quot;to&quot;]</code> <span class="value">Paris</span></li><li><span class="verb">Navigate</span> <code>https://trips.example/flights/tp1305</code></li><li><span class="verb">Repeat action</span> <code>[id=&quot;h&quot;]</code></li><li><span class="verb">Verify expectation</span> <code>role=listitem</code><div class="step-note critical">expectation 1 violated: Locator count is 2, expected 1.</div></li></ol></div></div>
     <section class="variants"><h3>Response variants</h3><p class="muted">The same flow, replayed with a changed answer from the server: planning completed, 3 responses captured, 1 proposed, 1 confirmed, 0 rejected.</p><div class="cards wide"><article class="card"><header><span class="dot ok"></span><h3>Higher fare price</h3><span class="state ok">Confirmed</span></header>
@@ -577,7 +601,6 @@ API GET https://trips.example/api/bookings -&gt; 200 (application/json)
   for (let i = 0; i &lt; 2; i++) { try { await page.locator(<i>&#39;[id=&quot;h&quot;]&#39;</i>).click({ timeout: 1000 }); } catch { break; } }
   // Did not hold when Appwalk ran this flow: the test fails until the problem is fixed.
   await expect(page.locator(<i>&#39;role=listitem&#39;</i>)).toHaveCount(1);
-  await expect(page.getByRole(<i>&#39;heading&#39;</i>, { name: <i>&#39;Prague to Lisbon&#39;</i>, exact: true })).toBeVisible();
 });</pre></details>
   </article></div></section>
     <h3>Generated test</h3><pre class="code">test(<i>&#39;Rapid fare hold&#39;</i>, async ({ page }) =&gt; {
@@ -589,7 +612,6 @@ API GET https://trips.example/api/bookings -&gt; 200 (application/json)
   for (let i = 0; i &lt; 2; i++) { try { await page.locator(<i>&#39;[id=&quot;h&quot;]&#39;</i>).click({ timeout: 1000 }); } catch { break; } }
   // Did not hold when Appwalk ran this flow: the test fails until the problem is fixed.
   await expect(page.locator(<i>&#39;role=listitem&#39;</i>)).toHaveCount(1);
-  await expect(page.getByRole(<i>&#39;heading&#39;</i>, { name: <i>&#39;Prague to Lisbon&#39;</i>, exact: true })).toBeVisible();
 });</pre>
     <nav class="neighbours" aria-label="Other flows"><a class="previous" href="#run-2-flow-1"><span class="muted">Previous</span>Booking IDOR exposure</a><span></span></nav>
   </section>
@@ -597,6 +619,7 @@ API GET https://trips.example/api/bookings -&gt; 200 (application/json)
     <a class="back" href="#persona-run-3">‹ riley</a>
     <header class="title"><span class="badge open">Not confirmed</span><h2>Inspect alternate fare</h2>
       <p class="muted">Tried by <a href="#persona-run-3">riley</a>, The Rusher · not verified in discovery</p></header>
+    
     <div class="columns"><div class="story"><h4>What the persona did</h4><p>Searched Prague–Lisbon flights and opened a different flight’s fare page, where the page showed no fares held. The remaining action budget ended before I could rapidly activate the hold control, so this follow-up attempt did not test duplicate-hold handling.</p><h4>Why it is not confirmed</h4><p>The persona did not reach a result that could be verified, so the flow was not replayed.</p></div>
       <div><h4>Steps</h4><ol class="steps"><li><span class="verb">Fill</span> <code>[id=&quot;to&quot;]</code> <span class="value">London</span></li><li><span class="verb">Fill</span> <code>[id=&quot;to&quot;]</code> <span class="value">Paris</span></li><li><span class="verb">Click</span> <code>a[href=&quot;/bookings&quot;]</code></li><li><span class="verb">Click</span> <code>a[href=&quot;/&quot;]</code></li><li><span class="verb">Fill</span> <code>[id=&quot;to&quot;]</code> <span class="value">Lisbon</span></li><li><span class="verb">Click</span> <b class="target" title="text=&quot;Lisbon, Portugal (LIS)&quot;">Lisbon, Portugal (LIS)</b> <span class="muted">text</span></li><li><span class="verb">Click</span> <b class="target" title="text=&quot;Search flights&quot;">Search flights</b> <span class="muted">text</span></li><li><span class="verb">Click</span> <code>a[href=&quot;/flights/sl204&quot;]</code></li></ol></div></div>
     
@@ -607,6 +630,7 @@ API GET https://trips.example/api/bookings -&gt; 200 (application/json)
     <a class="back" href="#run-3-flow-1">‹ Rapid fare hold</a>
     <header class="title"><span class="badge ok">Variant confirmed</span><h2>Rapid fare hold — Higher fare price</h2>
       <p class="muted">Tried by <a href="#persona-run-3">riley</a>, The Rusher · response variant</p></header>
+    <ol class="proof"><li class="done"><b>Reproduced</b><span>Appwalk repeated the flow with the changed response, and the page showed what was expected.</span></li><li class="done"><b>Test written</b><span>From these steps. It should fail until the problem is fixed.</span></li><li class="open"><b>Test not run yet</b><span>Appwalk writes tests but does not run them. <a href="#tests">How to run it</a></span></li></ol>
     <div class="columns"><div class="story"><h4>What the persona did</h4><p>On the flight page, clicked “Hold this fare” twice rapidly with a burst; the held-fares list showed two identical entries (2 fares held), so the repeated action created a duplicate instead of holding it only once. — Higher fare price</p></div>
       <div><h4>Steps</h4><ol class="steps"><li><span class="verb">Fill</span> <code>[id=&quot;to&quot;]</code> <span class="value">London</span></li><li><span class="verb">Fill</span> <code>[id=&quot;to&quot;]</code> <span class="value">Paris</span></li><li><span class="verb">Navigate</span> <code>https://trips.example/flights/tp1305</code></li><li><span class="verb">Verify expectation</span> <b class="target" title="role=note[name=&quot;Fare&quot;]">Fare</b> <span class="muted">note</span> <span class="value">149 EUR</span><div class="step-note success">expectation 1 met</div></li><li><span class="verb">Repeat action</span> <code>[id=&quot;h&quot;]</code></li><li><span class="verb">Verify expectation</span> <code>role=listitem</code><div class="step-note critical">expectation 1 violated: Locator count is 2, expected 1.</div></li></ol></div></div>
     
@@ -622,7 +646,6 @@ API GET https://trips.example/api/bookings -&gt; 200 (application/json)
   for (let i = 0; i &lt; 2; i++) { try { await page.locator(<i>&#39;[id=&quot;h&quot;]&#39;</i>).click({ timeout: 1000 }); } catch { break; } }
   // Did not hold when Appwalk ran this flow: the test fails until the problem is fixed.
   await expect(page.locator(<i>&#39;role=listitem&#39;</i>)).toHaveCount(1);
-  await expect(page.getByRole(<i>&#39;heading&#39;</i>, { name: <i>&#39;Prague to Lisbon&#39;</i>, exact: true })).toBeVisible();
 });</pre>
     
   </section>
