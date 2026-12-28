@@ -357,6 +357,7 @@
   .start-way { margin: 56px auto 0; max-width: 860px; text-align: left; }
   .start-way h3 { font-size: 19px; font-weight: 600; letter-spacing: -0.3px; }
   .start-way > p { margin-top: 4px; font-size: 14.5px; color: var(--muted); }
+  .start-way > p.after { margin-top: 14px; }
   .prompt { display: flex; align-items: flex-end; gap: 14px; margin-top: 18px; padding: 18px 20px; border-radius: 16px; border: 1px solid var(--line-2); background: var(--panel); }
   .prompt span { flex: 1; min-width: 0; white-space: pre-line; overflow-wrap: anywhere; font-size: 16px; line-height: 1.6; }
   .step { display: grid; grid-template-columns: 44px 1fr; gap: 18px; align-items: center; padding: 18px 20px; border-radius: 16px; border: 1px solid var(--line-2); background: var(--panel); backdrop-filter: blur(10px); }
@@ -733,6 +734,7 @@
       <p>Without an API key. Just send:</p>
       <div class="prompt"><span data-copy-src>Test https://your-app.example with the npm package @kubstack/appwalk.
 Start by running: npx -y @kubstack/appwalk chat</span><button class="copy" type="button" data-copy>Copy</button></div>
+      <p class="after">At the end you get the problems it found, with the steps to repeat them, and the whole report as an HTML file. If the file is missing, ask for it.</p>
     </div>
     <div class="start-way reveal">
       <h3>In your terminal</h3>
