@@ -101,6 +101,9 @@
   .row b{ flex:1; font-weight:500; }
   .row .state{ font-size:14.5px; }
   .rows{ margin-top:28px; }
+  .unrecorded{ margin-top:28px; padding-top:22px; border-top:1px solid var(--line); }
+  .unrecorded h3{ margin-top:0; }
+  .unrecorded > p{ max-width:62ch; margin:4px 0 16px; color:var(--muted); }
 
   .cards{ display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr)); gap:14px; margin-top:18px; }
   .cards.wide{ grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr)); align-items:start; }
@@ -370,6 +373,7 @@
     <h4>Expectations</h4><ol class="expectations"><li>The fare page shows the route as its heading <span class="chip success">met</span></li><li>Results can be sorted by price <span class="chip success">met</span></li></ol>
     <div class="rows"><a class="row" data-state="ok" href="#run-1-flow-1"><span class="dot ok"></span><b>Search Lisbon flights</b><span class="tag">1 variant</span><span class="tag">test</span><span class="state ok">Confirmed to work</span><span class="arrow" aria-hidden="true">›</span></a><a class="row" data-state="open" href="#run-1-flow-2"><span class="dot open"></span><b>Alternate Flight Search</b><span class="state open">Not confirmed</span><span class="arrow" aria-hidden="true">›</span></a><a class="row" data-state="open" href="#run-1-flow-3"><span class="dot open"></span><b>Review trip booking</b><span class="state open">Not confirmed</span><span class="arrow" aria-hidden="true">›</span></a></div>
     
+    
   </section>
 <section class="view" id="persona-run-2" data-tab="personas"><a class="back" href="#personas">‹ Personas</a>
     <header class="title"><h2>iris <span>The ID Swapper</span></h2>
@@ -380,6 +384,7 @@
     <h4>Expectations</h4><ol class="expectations"><li>Another traveller&#39;s booking cannot be opened <a class="chip warning" href="#run-2-flow-1">see the problem</a></li></ol>
     <div class="rows"><a class="row" data-state="bad" href="#run-2-flow-1"><span class="dot bad"></span><b>Booking IDOR exposure</b><span class="state bad">Confirmed problem</span><span class="arrow" aria-hidden="true">›</span></a><a class="row" data-state="ok" href="#run-2-flow-2"><span class="dot ok"></span><b>Admin route access check</b><span class="tag">test</span><span class="state ok">Confirmed to work</span><span class="arrow" aria-hidden="true">›</span></a><a class="row" data-state="open" href="#run-2-flow-3"><span class="dot open"></span><b>Review own booking detail</b><span class="state open">Not confirmed</span><span class="arrow" aria-hidden="true">›</span></a><a class="row" data-state="open" href="#run-2-flow-4"><span class="dot open"></span><b>Inspect booking management options</b><span class="state open">Not confirmed</span><span class="arrow" aria-hidden="true">›</span></a><a class="row" data-state="open" href="#run-2-flow-5"><span class="dot open"></span><b>Booking API ownership check</b><span class="state open">Not confirmed</span><span class="arrow" aria-hidden="true">›</span></a></div>
     
+    
   </section>
 <section class="view" id="persona-run-3" data-tab="personas"><a class="back" href="#personas">‹ Personas</a>
     <header class="title"><h2>riley <span>The Rusher</span></h2>
@@ -389,6 +394,7 @@
     <h4>Scope</h4><p>Holding a fare on the flight page /flights/tp1305</p>
     <h4>Expectations</h4><ol class="expectations"><li>Holding a fare twice quickly holds it only once <span class="chip critical">violated</span></li></ol>
     <div class="rows"><a class="row" data-state="check" href="#run-3-flow-1"><span class="dot check"></span><b>Rapid fare hold</b><span class="tag">1 variant</span><span class="tag">test</span><span class="state check">To check</span><span class="arrow" aria-hidden="true">›</span></a><a class="row" data-state="open" href="#run-3-flow-2"><span class="dot open"></span><b>Inspect alternate fare</b><span class="state open">Not confirmed</span><span class="arrow" aria-hidden="true">›</span></a></div>
+    
     
   </section>
 <section class="view" id="run-1-flow-1" data-tab="personas">
@@ -490,7 +496,7 @@
       <p class="muted">Found by <a href="#persona-run-2">iris</a>, The ID Swapper</p></header>
     <ol class="proof"><li class="done"><b>Reproduced</b><span>Appwalk repeated the steps in a clean browser and got the same result.</span></li><li class="none"><b>No test</b><span>This flow did not become a test.</span></li></ol>
     <div class="columns"><div class="story"><div class="problem bad"><h4>What is wrong</h4><p>An ordinary signed-in user could access another traveller&#39;s booking by changing the booking identifier in the URL. The app should authorize access to the booking owner and deny or conceal this record.</p></div><h4>What the persona did</h4><p>Horizontal ID-swap: after identifying the account&#39;s booking URL /bookings/B-2041 under My trips, navigated directly to https://trips.example/bookings/B-2042. The page returned another traveller&#39;s booking details, including the traveller name and itinerary, instead of denying access.</p></div>
-      <div><h4>Steps to repeat it</h4><ol class="steps"><li><span class="verb">Click</span> <code>a[href=&quot;/bookings&quot;]</code></li><li><span class="verb">Navigate</span> <code>https://trips.example/bookings/B-2042</code></li><li><span class="verb">Verify expectation</span> <b class="target" title="text=&quot;Marek Holub&quot;">Marek Holub</b> <span class="muted">text</span><div class="step-note muted">check for expectation 1 passed</div></li></ol></div></div>
+      <div><h4>Steps to repeat it</h4><ol class="steps"><li><span class="verb">Click</span> <code>a[href=&quot;/bookings&quot;]</code></li><li><span class="verb">Navigate</span> <code>https://trips.example/bookings/B-2042</code></li><li><span class="verb">Verify expectation</span> <b class="target" title="text=&quot;John Smith&quot;">John Smith</b> <span class="muted">text</span><div class="step-note muted">check for expectation 1 passed</div></li></ol></div></div>
     
     
     <nav class="neighbours" aria-label="Other flows"><span></span><a class="next" href="#run-3-flow-1"><span class="muted">Next</span>Rapid fare hold</a></nav>
