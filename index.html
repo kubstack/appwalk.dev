@@ -525,7 +525,7 @@
               </div>
               <h3>Booking B-2042</h3>
               <dl class="booking">
-                <div><dt>Traveller</dt><dd data-stranger>Marek Holub</dd></div>
+                <div><dt>Traveller</dt><dd data-stranger>John Smith</dd></div>
                 <div><dt>Route</dt><dd>Prague to Dublin</dd></div>
                 <div><dt>Date</dt><dd>2 April 2027</dd></div>
                 <div><dt>Total</dt><dd>€76</dd></div>
@@ -536,7 +536,7 @@
               <div class="h2">Open another traveller's booking</div>
               <div class="r"><span class="s"></span>Open My trips</div>
               <div class="r"><span class="s"></span>Go to booking B-2042</div>
-              <div class="r"><span class="s"></span>Marek Holub is visible</div>
+              <div class="r"><span class="s"></span>John Smith is visible</div>
             </div>
           </div>
           <div class="cursor" id="d-cursor"><svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M2 1.5 18 10l-7 1.6-3.3 7.4z" stroke="white" stroke-width="1.4" stroke-linejoin="round"/></svg><span class="tagc" id="d-tag">iris</span></div>
@@ -556,7 +556,7 @@
               <ol>
                 <li>Open My trips</li>
                 <li><span>Go to <code>/bookings/B-2042</code></span></li>
-                <li>See Marek Holub's booking</li>
+                <li>See John Smith's booking</li>
               </ol>
               <div class="proof">✓ Same result in a clean session</div>
             </div>
@@ -581,7 +581,7 @@
           <div class="ai">Who should walk it? <b>iris</b> tries to open what belongs to someone else, <b>noah</b> is there for the first time.</div>
           <div class="me">iris, here is a test login</div>
           <div class="ai">I found <b>1 confirmed problem</b>. Any signed-in user can open another traveller's booking:
-            <ol><li>Open My trips</li><li>Change the address to /bookings/B-2042</li><li>See Marek Holub's booking</li></ol>
+            <ol><li>Open My trips</li><li>Change the address to /bookings/B-2042</li><li>See John Smith's booking</li></ol>
             <span class="file">report.html</span>
           </div>
         </div>
@@ -938,7 +938,7 @@ Start by running: npx -y @kubstack/appwalk chat</span><button class="copy" type=
       actions: [
         'Click role=link[name="My trips"]',
         'Navigate https://trips.example/bookings/B-2042',
-        'Verify expectation text="Marek Holub"'
+        'Verify expectation text="John Smith"'
       ],
       found: "Flow 1 discovered: Open another traveller's booking",
       confirmed: 'Flow 1 replay confirmed'
