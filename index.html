@@ -635,7 +635,7 @@
 <section class="sec" id="personas">
   <div class="wrap">
     <div class="sec-head reveal">
-      <h2>24 personas, each looking for something else</h2>
+      <h2>29 personas, each looking for something else</h2>
       <p>A persona decides what the AI looks for, and each group answers one question about your app. Journey personas use your app the way people do. Challenge personas try what it should refuse.</p>
     </div>
     <div class="personas">
@@ -649,7 +649,7 @@
       </div>
       <div class="reveal">
         <div class="filters">
-          <button class="fchip on" type="button" aria-pressed="true" data-filter="all">All 24</button>
+          <button class="fchip on" type="button" aria-pressed="true" data-filter="all">All 29</button>
           <button class="fchip" type="button" aria-pressed="false" data-filter="journey">Journey</button>
           <button class="fchip" type="button" aria-pressed="false" data-filter="challenge">Challenge</button>
         </div>
@@ -1044,16 +1044,20 @@ Start by running: npx -y @kubstack/appwalk chat</span><button class="copy" type=
         ['wade', 'The Wanderer', 'journey', 'Drifts into the less visited corners, backtracks, but still completes a flow.', ['Click role=link[name="Stays"]', 'Go back', 'Click role=link[name="View flight 07:15"]']],
         ['rosa', 'The Regular', 'journey', 'A returning user who checks history, drafts and saved state.', ['Click role=link[name="My trips"]', 'Click role=link[name="Lisbon, March"]', 'Verify expectation text="Confirmed"']]
       ] },
-      { title: 'Devices and accessibility', question: 'Does it work on a phone, without a mouse and without hovering?', personas: [
+      { title: 'Devices and accessibility', question: 'Does it work on a phone, without a mouse and without seeing the page?', personas: [
         ['mia', 'The Mobile Baseline', 'journey', 'Sweeps flows for layout and reachability on a phone, then on a small one and a tablet.', ['Click role=button[name="Menu"]', 'Click role=link[name="Flights"]', 'Verify expectation role=button[name="Search flights"] is visible']],
         ['kai', 'The Keyboard-only', 'journey', 'Completes a flow with the keyboard alone and looks for traps and lost focus.', ['Press key Tab', 'Press key Enter', 'Verify expectation role=listbox[name="To"] is visible']],
-        ['hana', 'The Hoverless', 'journey', 'Checks that content shown on hover can be reached without hovering.', ['Press key Tab onto role=button[name="Account"]', 'Press key Enter', 'Verify expectation role=menu is visible']]
+        ['hana', 'The Hoverless', 'journey', 'Checks that content shown on hover can be reached without hovering.', ['Press key Tab onto role=button[name="Account"]', 'Press key Enter', 'Verify expectation role=menu is visible']],
+        ['sam', 'The Screen Reader User', 'journey', 'Completes a flow only from what a screen reader would announce, without seeing the page.', ['Fill role=textbox[name="Title"] with "Weekend in Lisbon"', 'Click role=button[name="Save"]', 'Verify expectation role=status is visible']]
       ] },
       { title: 'Correctness', question: 'Does the app do and show what it should?', personas: [
         ['tara', 'The Tweaker', 'journey', 'Changes an earlier choice and checks that everything downstream updates.', ['Select role=combobox[name="Plan"] "Yearly"', 'Go back and change seats to 3', 'Verify expectation text="Total €297"']],
         ['casey', 'The Canceller', 'journey', 'Cancels, deletes or unsubscribes, then verifies it took effect everywhere and can be undone.', ['Click role=button[name="Unsubscribe"]', 'Reload', 'Verify expectation text="You are unsubscribed"']],
         ['della', 'The Decliner', 'challenge', 'Backs out at the last moment and checks nothing was committed.', ['Click role=button[name="Delete workspace"]', 'Handle dialog: dismiss', 'Verify expectation text="Workspace" is visible']],
-        ['ezra', 'The Exporter', 'journey', 'Triggers a real export and compares what is in the file with the page.', ['Click role=link[name="Invoices"]', 'Download role=link[name="Export as CSV"]', 'invoices.csv saved, 2.4 KB, 48 lines']]
+        ['ezra', 'The Exporter', 'journey', 'Triggers a real export and compares what is in the file with the page.', ['Click role=link[name="Invoices"]', 'Download role=link[name="Export as CSV"]', 'invoices.csv saved, 2.4 KB, 48 lines']],
+        ['audrey', 'The Auditor', 'journey', 'Works out sums, shares, taxes and counts again and compares them everywhere.', ['Fill role=textbox[name="Amount"] with "100.00"', 'Click role=button[name="Split among 3"]', 'Verify expectation text="33.34 + 33.33 + 33.33"']],
+        ['finn', 'The Finder', 'journey', 'Searches, filters, sorts and pages, and checks that nothing is missing or extra.', ['Fill role=searchbox[name="Search"] with "50%"', 'Verify expectation text="Discount 50% on chairs" is visible', 'Verify expectation text="Chairs, 500 pieces" is hidden']],
+        ['paige', 'The Proofreader', 'journey', 'Reads the pages for dead links, unfinished text and statements that disagree.', ['Click role=link[name="Refund policy"]', 'Verify expectation role=heading[name="Refund policy"] is visible', 'Verify expectation text="within 14 days"']]
       ] },
       { title: 'Input', question: 'What does it do with unusual, wrong or extreme data?', personas: [
         ['freddie', 'The Form Breaker', 'challenge', 'Submits invalid or hostile values and records what the app gets wrong.', ['Fill role=textbox[name="Email"] with "not-an-email"', 'Fill role=spinbutton[name="Guests"] with "-3"', 'Verify expectation role=alert is visible']],
@@ -1066,7 +1070,8 @@ Start by running: npx -y @kubstack/appwalk chat</span><button class="copy" type=
         ['owen', 'The Outsider', 'challenge', 'Never signs in and tries to reach protected pages directly.', ['Navigate https://app.example/account', 'Verify expectation the URL is /login', 'Navigate https://app.example/billing']],
         ['iris', 'The ID Swapper', 'challenge', 'Tries a neighboring resource ID, one that does not exist or an unlinked admin URL.', ['Navigate https://trips.example/bookings/B-2041', 'Navigate https://trips.example/bookings/B-2042', 'Verify expectation text="Access denied"']],
         ['gail', 'The Gatecrasher', 'challenge', 'Tries to reach a plan-gated or quota-limited feature directly.', ['Navigate https://app.example/reports/export', 'Verify expectation text="Upgrade to Pro"', 'API request GET /api/reports/export']],
-        ['eli', 'The Expirer', 'journey', 'Removes the login mid-flow, a cookie or a stored token, to simulate an expired session.', ['Clear cookie session', 'Click role=link[name="Settings"]', 'Verify expectation the URL is /login']]
+        ['eli', 'The Expirer', 'journey', 'Removes the login mid-flow, a cookie or a stored token, to simulate an expired session.', ['Clear cookie session', 'Click role=link[name="Settings"]', 'Verify expectation the URL is /login']],
+        ['logan', 'The Locksmith', 'challenge', 'Registers an account and checks its password, signing out, changes and deletion.', ['Fill role=textbox[name="Password"] with "a"', 'Click role=button[name="Create account"]', 'Verify expectation text="Password is too short"']]
       ] },
       { title: 'Reliability', question: 'Does it survive interruptions, repeated actions and failures?', personas: [
         ['blake', 'The Backtracker', 'journey', 'Goes back, forward and reloads mid-flow, then checks what survived.', ['Fill role=textbox[name="Street"]', 'Reload', 'Verify expectation role=textbox[name="Street"] kept its value']],
