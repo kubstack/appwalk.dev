@@ -295,17 +295,19 @@
   .fchip { height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line-2); background: none; cursor: pointer; font-size: 13.5px; color: var(--muted); transition: all .2s; }
   .fchip:hover { color: var(--text); }
   .fchip.on { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .pgroups { display: grid; gap: 26px; }
+  .pgroup h3 { font-size: 15px; font-weight: 600; }
+  .pgroup p { font-size: 13.5px; color: var(--muted); margin: 2px 0 12px; }
   .pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 10px; }
   .pcard { text-align: left; padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: oklch(1 0 0 / 0.025); cursor: pointer; transition: border-color .2s, background .2s, transform .2s; }
   .pcard:hover { border-color: var(--line-2); background: oklch(1 0 0 / 0.05); transform: translateY(-2px); }
   .pcard.on { border-color: oklch(1 0 0 / 0.35); background: oklch(1 0 0 / 0.06); }
-  .pcard.hide { display: none; }
+  .pcard.hide, .pgroup.hide { display: none; }
   .pcard .r1 { display: flex; align-items: center; gap: 7px; }
   .pcard .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); flex: none; }
   .pcard.challenge .dot { background: var(--amber); }
   .pcard b { font-family: var(--mono); font-size: 14px; font-weight: 600; }
   .pcard .nk { font-size: 12.5px; color: var(--muted); margin-top: 4px; display: block; }
-  .pcard .gp { font-size: 11px; color: var(--faint); margin-top: 8px; display: block; font-family: var(--mono); }
 
   /* Safety */
   .safety { display: grid; grid-template-columns: 1fr 1.2fr; gap: 64px; align-items: center; }
@@ -634,7 +636,7 @@
   <div class="wrap">
     <div class="sec-head reveal">
       <h2>24 personas, each looking for something else</h2>
-      <p>A persona decides what the AI looks for. Journey personas use your app the way people do. Challenge personas try what it should refuse.</p>
+      <p>A persona decides what the AI looks for, and each group answers one question about your app. Journey personas use your app the way people do. Challenge personas try what it should refuse.</p>
     </div>
     <div class="personas">
       <div class="pdetail reveal" id="pdetail" aria-live="polite">
@@ -651,7 +653,7 @@
           <button class="fchip" type="button" aria-pressed="false" data-filter="journey">Journey</button>
           <button class="fchip" type="button" aria-pressed="false" data-filter="challenge">Challenge</button>
         </div>
-        <div class="pgrid" id="pgrid"></div>
+        <div class="pgroups" id="pgroups"></div>
       </div>
     </div>
   </div>
@@ -1035,37 +1037,55 @@ Start by running: npx -y @kubstack/appwalk chat</span><button class="copy" type=
 
   /* ============ Personas ============ */
   (function personas() {
-    var P = [
-      ['noah', 'The Newcomer', 'journey', 'Everyday users', 'A first-time visitor taking the most direct, obvious path to a goal.', ['Fill role=combobox[name="To"] with "Lis"', 'Click role=button[name="Search flights"]', 'Verify expectation role=heading[name="Prague to Lisbon"] is visible']],
-      ['wade', 'The Wanderer', 'journey', 'Everyday users', 'Clicks around, backtracks and takes detours, but still completes the flow.', ['Click role=link[name="Stays"]', 'Go back', 'Click role=link[name="View flight 07:15"]']],
-      ['rosa', 'The Regular', 'journey', 'Everyday users', 'A returning user who checks history, drafts and saved state.', ['Click role=link[name="My trips"]', 'Click role=link[name="Lisbon, March"]', 'Verify expectation text="Confirmed"']],
-      ['mia', 'The Mobile Baseline', 'journey', 'Everyday users', 'Runs on a real phone profile and sweeps flows for layout and reachability.', ['Click role=button[name="Menu"]', 'Click role=link[name="Flights"]', 'Verify expectation role=button[name="Search flights"] is visible']],
-      ['kai', 'The Keyboard-only', 'journey', 'Everyday users', 'Completes a flow with the keyboard alone. The click tools are taken away.', ['Press key Tab', 'Press key Enter', 'Verify expectation role=listbox[name="To"] is visible']],
-      ['hana', 'The Hoverless', 'journey', 'Everyday users', 'Checks that content shown on hover can be reached without hovering.', ['Press key Tab onto role=button[name="Account"]', 'Press key Enter', 'Verify expectation role=menu is visible']],
-      ['priya', 'The Polyglot', 'journey', 'Everyday users', 'Enters non-Latin scripts, right-to-left text and locale formats.', ['Fill role=textbox[name="Name"] with "Zoë Ångström 李雷"', 'Fill role=textbox[name="City"] with "القاهرة"', 'Verify expectation text="Zoë Ångström 李雷"']],
-      ['blake', 'The Backtracker', 'journey', 'Stateful flows', 'Goes back, forward and reloads mid-flow, then checks what survived.', ['Fill role=textbox[name="Street"]', 'Reload', 'Verify expectation role=textbox[name="Street"] kept its value']],
-      ['tara', 'The Tweaker', 'journey', 'Stateful flows', 'Changes an earlier choice and checks that everything downstream updates.', ['Select role=combobox[name="Plan"] "Yearly"', 'Go back and change seats to 3', 'Verify expectation text="Total €297"']],
-      ['eli', 'The Expirer', 'journey', 'Stateful flows', 'Clears cookies mid-flow to simulate an expired session.', ['Clear cookie session', 'Click role=link[name="Settings"]', 'Verify expectation the URL is /login']],
-      ['casey', 'The Canceller', 'journey', 'Stateful flows', 'Cancels, deletes or unsubscribes, then verifies it really took effect.', ['Click role=button[name="Unsubscribe"]', 'Reload', 'Verify expectation text="You are unsubscribed"']],
-      ['max', 'The Maximalist', 'journey', 'Scale & perf', 'Pushes long text and large data sets, looking for broken layout.', ['Fill role=textbox[name="Comment"] with 5,000 characters', 'Click role=button[name="Preview"]', 'Verify expectation role=button[name="Post"] is visible']],
-      ['lena', 'The Laggard', 'journey', 'Scale & perf', 'Adds network latency and checks for duplicate submissions.', ['Simulate latency 3 s on /api/cart', 'Click role=button[name="Add to cart"] twice', 'Verify expectation text="1 item"']],
-      ['ezra', 'The Exporter', 'journey', 'Scale & perf', 'Triggers a real export and confirms a real, non-empty file was produced.', ['Click role=link[name="Invoices"]', 'Download role=link[name="Export as CSV"]', 'invoices.csv saved, 2.4 KB']],
-      ['freddie', 'The Form Breaker', 'challenge', 'Data integrity', 'Submits invalid or hostile values and records what got through.', ['Fill role=textbox[name="Email"] with "not-an-email"', 'Fill role=spinbutton[name="Guests"] with "-3"', 'Verify expectation role=alert is visible']],
-      ['dana', 'The Duplicator', 'challenge', 'Data integrity', 'Creates the same thing twice and checks for duplicate detection.', ['Fill role=textbox[name="Project name"] with "Launch"', 'Click role=button[name="Create"] again', 'Verify expectation text="Name already used"']],
-      ['uma', 'The Uploader', 'challenge', 'Data integrity', 'Uploads wrong-type, empty or oversized files.', ['Upload file empty.png (0 B)', 'Upload file huge.png (30 MB)', 'Verify expectation role=alert is visible']],
-      ['owen', 'The Outsider', 'challenge', 'Access control', 'Never signs in and tries to reach protected pages directly.', ['Navigate https://app.example/account', 'Verify expectation the URL is /login', 'Navigate https://app.example/billing']],
-      ['iris', 'The ID Swapper', 'challenge', 'Access control', 'Tries a neighboring resource ID, one that does not exist or an unlinked admin URL.', ['Navigate https://trips.example/bookings/B-2041', 'Navigate https://trips.example/bookings/B-2042', 'Verify expectation text="Access denied"']],
-      ['gail', 'The Gatecrasher', 'challenge', 'Access control', 'Tries to reach a plan-gated or quota-limited feature directly.', ['Navigate https://app.example/reports/export', 'Verify expectation text="Upgrade to Pro"', 'API request GET /api/reports/export']],
-      ['riley', 'The Rusher', 'challenge', 'Concurrency', 'Fires the same action rapidly and checks for duplicate submission.', ['Repeat action Click role=button[name="Apply coupon"] 10 times', 'Verify expectation text="Coupon applied" count is 1']],
-      ['talia', 'The Two-Tabber', 'challenge', 'Concurrency', 'Edits the same record from two open tabs at once.', ['Open tab https://app.example/profile', 'Fill role=textbox[name="Name"] in both tabs', 'Verify expectation text="Changed in another tab"']],
-      ['della', 'The Decliner', 'challenge', 'Concurrency', 'Backs out at the last moment and checks nothing was committed.', ['Click role=button[name="Delete workspace"]', 'Handle dialog: dismiss', 'Verify expectation text="Workspace" is visible']],
-      ['gabe', 'The Glitch', 'challenge', 'Resilience', 'Injects a network failure and checks the app recovers cleanly.', ['Simulate failure 503 on /api/search', 'Click role=button[name="Search flights"]', 'Verify expectation role=button[name="Try again"] is visible']]
+    // The same groups, in the same order, as PERSONA_GROUPS in kubstack/appwalk.
+    var GROUPS = [
+      { title: 'Everyday use', question: 'Can people do what they came for?', personas: [
+        ['noah', 'The Newcomer', 'journey', 'A first-time visitor taking the most direct, obvious path to a goal.', ['Fill role=combobox[name="To"] with "Lis"', 'Click role=button[name="Search flights"]', 'Verify expectation role=heading[name="Prague to Lisbon"] is visible']],
+        ['wade', 'The Wanderer', 'journey', 'Clicks around, backtracks and takes detours, but still completes the flow.', ['Click role=link[name="Stays"]', 'Go back', 'Click role=link[name="View flight 07:15"]']],
+        ['rosa', 'The Regular', 'journey', 'A returning user who checks history, drafts and saved state.', ['Click role=link[name="My trips"]', 'Click role=link[name="Lisbon, March"]', 'Verify expectation text="Confirmed"']]
+      ] },
+      { title: 'Devices and accessibility', question: 'Does it work on a phone, without a mouse and without hovering?', personas: [
+        ['mia', 'The Mobile Baseline', 'journey', 'Runs on a real phone profile and sweeps flows for layout and reachability.', ['Click role=button[name="Menu"]', 'Click role=link[name="Flights"]', 'Verify expectation role=button[name="Search flights"] is visible']],
+        ['kai', 'The Keyboard-only', 'journey', 'Completes a flow with the keyboard alone. The click tools are taken away.', ['Press key Tab', 'Press key Enter', 'Verify expectation role=listbox[name="To"] is visible']],
+        ['hana', 'The Hoverless', 'journey', 'Checks that content shown on hover can be reached without hovering.', ['Press key Tab onto role=button[name="Account"]', 'Press key Enter', 'Verify expectation role=menu is visible']]
+      ] },
+      { title: 'Correctness', question: 'Does the app do and show what it should?', personas: [
+        ['tara', 'The Tweaker', 'journey', 'Changes an earlier choice and checks that everything downstream updates.', ['Select role=combobox[name="Plan"] "Yearly"', 'Go back and change seats to 3', 'Verify expectation text="Total €297"']],
+        ['casey', 'The Canceller', 'journey', 'Cancels, deletes or unsubscribes, then verifies it really took effect.', ['Click role=button[name="Unsubscribe"]', 'Reload', 'Verify expectation text="You are unsubscribed"']],
+        ['della', 'The Decliner', 'challenge', 'Backs out at the last moment and checks nothing was committed.', ['Click role=button[name="Delete workspace"]', 'Handle dialog: dismiss', 'Verify expectation text="Workspace" is visible']],
+        ['ezra', 'The Exporter', 'journey', 'Triggers a real export and confirms a real, non-empty file was produced.', ['Click role=link[name="Invoices"]', 'Download role=link[name="Export as CSV"]', 'invoices.csv saved, 2.4 KB']]
+      ] },
+      { title: 'Input', question: 'What does it do with unusual, wrong or extreme data?', personas: [
+        ['freddie', 'The Form Breaker', 'challenge', 'Submits invalid or hostile values and records what got through.', ['Fill role=textbox[name="Email"] with "not-an-email"', 'Fill role=spinbutton[name="Guests"] with "-3"', 'Verify expectation role=alert is visible']],
+        ['max', 'The Maximalist', 'journey', 'Pushes long text and large data sets, looking for broken layout.', ['Fill role=textbox[name="Comment"] with 5,000 characters', 'Click role=button[name="Preview"]', 'Verify expectation role=button[name="Post"] is visible']],
+        ['priya', 'The Polyglot', 'journey', 'Enters non-Latin scripts, right-to-left text and locale formats.', ['Fill role=textbox[name="Name"] with "Zoë Ångström 李雷"', 'Fill role=textbox[name="City"] with "القاهرة"', 'Verify expectation text="Zoë Ångström 李雷"']],
+        ['dana', 'The Duplicator', 'challenge', 'Creates the same thing twice and checks for duplicate detection.', ['Fill role=textbox[name="Project name"] with "Launch"', 'Click role=button[name="Create"] again', 'Verify expectation text="Name already used"']],
+        ['uma', 'The Uploader', 'challenge', 'Uploads wrong-type, empty or oversized files.', ['Upload file empty.png (0 B)', 'Upload file huge.png (30 MB)', 'Verify expectation role=alert is visible']]
+      ] },
+      { title: 'Access', question: 'Who can reach what, and for how long?', personas: [
+        ['owen', 'The Outsider', 'challenge', 'Never signs in and tries to reach protected pages directly.', ['Navigate https://app.example/account', 'Verify expectation the URL is /login', 'Navigate https://app.example/billing']],
+        ['iris', 'The ID Swapper', 'challenge', 'Tries a neighboring resource ID, one that does not exist or an unlinked admin URL.', ['Navigate https://trips.example/bookings/B-2041', 'Navigate https://trips.example/bookings/B-2042', 'Verify expectation text="Access denied"']],
+        ['gail', 'The Gatecrasher', 'challenge', 'Tries to reach a plan-gated or quota-limited feature directly.', ['Navigate https://app.example/reports/export', 'Verify expectation text="Upgrade to Pro"', 'API request GET /api/reports/export']],
+        ['eli', 'The Expirer', 'journey', 'Clears cookies mid-flow to simulate an expired session.', ['Clear cookie session', 'Click role=link[name="Settings"]', 'Verify expectation the URL is /login']]
+      ] },
+      { title: 'Reliability', question: 'Does it survive interruptions, repeated actions and failures?', personas: [
+        ['blake', 'The Backtracker', 'journey', 'Goes back, forward and reloads mid-flow, then checks what survived.', ['Fill role=textbox[name="Street"]', 'Reload', 'Verify expectation role=textbox[name="Street"] kept its value']],
+        ['riley', 'The Rusher', 'challenge', 'Fires the same action rapidly and checks for duplicate submission.', ['Repeat action Click role=button[name="Apply coupon"] 10 times', 'Verify expectation text="Coupon applied" count is 1']],
+        ['talia', 'The Two-Tabber', 'challenge', 'Edits the same record from two open tabs at once.', ['Open tab https://app.example/profile', 'Fill role=textbox[name="Name"] in both tabs', 'Verify expectation text="Changed in another tab"']],
+        ['gabe', 'The Glitch', 'challenge', 'Injects a network failure and checks the app recovers cleanly.', ['Simulate failure 503 on /api/search', 'Click role=button[name="Search flights"]', 'Verify expectation role=button[name="Try again"] is visible']],
+        ['lena', 'The Laggard', 'journey', 'Adds network latency and checks for duplicate submissions.', ['Simulate latency 3 s on /api/cart', 'Click role=button[name="Add to cart"] twice', 'Verify expectation text="1 item"']]
+      ] }
     ];
-    var grid = $('#pgrid'), termEl = $('#pd-term');
+    var P = GROUPS.flatMap(function (g) { return g.personas; });
+    var grid = $('#pgroups'), termEl = $('#pd-term');
     var token = 0;
-    grid.innerHTML = P.map(function (p, i) {
+    function card(p) {
+      var i = P.indexOf(p);
       return '<button type="button" class="pcard ' + p[2] + (i === 0 ? ' on' : '') + '" data-i="' + i + '" data-kind="' + p[2] + '">' +
-        '<span class="r1"><span class="dot"></span><b>' + p[0] + '</b></span><span class="nk">' + p[1] + '</span><span class="gp">' + esc(p[3]) + '</span></button>';
+        '<span class="r1"><span class="dot"></span><b>' + p[0] + '</b></span><span class="nk">' + p[1] + '</span></button>';
+    }
+    grid.innerHTML = GROUPS.map(function (g) {
+      return '<div class="pgroup"><h3>' + esc(g.title) + '</h3><p>' + esc(g.question) + '</p><div class="pgrid">' + g.personas.map(card).join('') + '</div></div>';
     }).join('');
     function show(i, animate) {
       var p = P[i], my = ++token, animated = animate && !reduced;
@@ -1073,8 +1093,8 @@ Start by running: npx -y @kubstack/appwalk chat</span><button class="copy" type=
       $('#pd-name').textContent = p[0];
       var kind = $('#pd-kind'); kind.textContent = p[2]; kind.className = 'kind ' + p[2];
       $('#pd-nick').textContent = p[1];
-      $('#pd-desc').textContent = p[4];
-      var lines = ['$ appwalk run --persona ' + p[0]].concat(p[5].map(function (s, k) { return '[' + p[0] + '] Action ' + (k + 1) + '/20: ' + s; }));
+      $('#pd-desc').textContent = p[3];
+      var lines = ['$ appwalk run --persona ' + p[0]].concat(p[4].map(function (s, k) { return '[' + p[0] + '] Action ' + (k + 1) + '/20: ' + s; }));
       lines.push(p[2] === 'journey' ? '→ replayed and confirmed, written as a test' : '→ what gets through is replayed and reported as a problem');
       termEl.innerHTML = '';
       function add(text, k) {
@@ -1108,6 +1128,7 @@ Start by running: npx -y @kubstack/appwalk chat</span><button class="copy" type=
         $$('.fchip').forEach(function (x) { x.classList.toggle('on', x === f); x.setAttribute('aria-pressed', x === f); });
         var k = f.dataset.filter;
         $$('.pcard', grid).forEach(function (c) { c.classList.toggle('hide', k !== 'all' && c.dataset.kind !== k); });
+        $$('.pgroup', grid).forEach(function (g) { g.classList.toggle('hide', !g.querySelector('.pcard:not(.hide)')); });
       });
     });
     show(0, false);
