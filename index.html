@@ -667,7 +667,7 @@
 <section class="sec" id="personas">
   <div class="wrap">
     <div class="sec-head reveal">
-      <h2>30 personas, each looking for something else</h2>
+      <h2>31 personas, each looking for something else</h2>
       <p>A persona decides what the AI looks for, and each group answers one question about your app. Journey personas use your app the way people do. Challenge personas try what it should refuse.</p>
     </div>
     <div class="personas">
@@ -681,7 +681,7 @@
       </div>
       <div class="reveal">
         <div class="filters">
-          <button class="fchip on" type="button" aria-pressed="true" data-filter="all">All 30</button>
+          <button class="fchip on" type="button" aria-pressed="true" data-filter="all">All 31</button>
           <button class="fchip" type="button" aria-pressed="false" data-filter="journey">Journey</button>
           <button class="fchip" type="button" aria-pressed="false" data-filter="challenge">Challenge</button>
         </div>
@@ -1107,6 +1107,7 @@ Start by running: npx -y @kubstack/appwalk chat</span><button class="copy" type=
         ['ezra', 'The Exporter', 'journey', 'Triggers a real export and compares what is in the file with the page.', ['Click role=link[name="Invoices"]', 'Download role=link[name="Export as CSV"]', 'invoices.csv saved, 2.4 KB, 48 lines']],
         ['audrey', 'The Auditor', 'journey', 'Works out sums, shares, taxes and counts again and compares them everywhere.', ['Fill role=textbox[name="Amount"] with "100.00"', 'Click role=button[name="Split among 3"]', 'Verify expectation text="33.34 + 33.33 + 33.33"']],
         ['finn', 'The Finder', 'journey', 'Searches, filters, sorts and pages, and checks that nothing is missing or extra.', ['Fill role=searchbox[name="Search"] with "50%"', 'Verify expectation text="Discount 50% on chairs" is visible', 'Verify expectation text="Chairs, 500 pieces" is hidden']],
+        ['theo', 'The Timekeeper', 'journey', 'Works from Los Angeles and checks that a date stays the same day and hour everywhere.', ['Fill role=textbox[name="Weekly from"] with "Mar 10, 10:00"', 'Click role=button[name="Next week"]', 'Verify expectation text="Mar 17, 10:00"']],
         ['paige', 'The Proofreader', 'journey', 'Reads the pages for dead links, unfinished text and statements that disagree.', ['Click role=link[name="Refund policy"]', 'Verify expectation role=heading[name="Refund policy"] is visible', 'Verify expectation text="within 14 days"']]
       ] },
       { title: 'Input', question: 'What does it do with unusual, wrong or extreme data?', personas: [
