@@ -5,10 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>appwalk: let AI walk your app, find the bugs before your users do</title>
 <meta name="description" content="appwalk sends AI personas through your web app like real users. It reports the problems they find, with the steps to repeat them, and turns the journeys that hold up into plain Playwright tests.">
+<link rel="canonical" href="https://appwalk.dev/">
 <meta property="og:title" content="Let AI walk your app. Find the bugs before your users do.">
 <meta property="og:description" content="appwalk sends AI personas through your web app like real users. It reports the problems they find, with the steps to repeat them, and turns the journeys that hold up into plain Playwright tests.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://appwalk.dev">
+<meta property="og:url" content="https://appwalk.dev/">
+<meta property="og:image" content="https://appwalk.dev/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The persona iris opens another traveller’s booking and appwalk reports a confirmed problem.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b0b12">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
@@ -370,6 +376,8 @@
   .step > div { min-width: 0; }
   .step .cmd { box-shadow: none; padding: 5px 5px 5px 14px; }
   .step .cmd code { font-size: 13px; white-space: normal; overflow-wrap: anywhere; }
+
+  .about-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
 
   footer { border-top: 1px solid var(--line); padding: 40px 0 48px; margin-top: 60px; }
   .foot { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
@@ -748,6 +756,21 @@ Start by running: npx -y @kubstack/appwalk chat</span><button class="copy" type=
     </div>
     <p class="docs-line reveal">Test only apps you own or have permission to test. Appwalk has no telemetry: what it reads in your app goes to the AI you chose, and <a href="https://github.com/kubstack/appwalk/blob/main/docs/reports.md#where-your-data-goes" target="_blank" rel="noopener">nothing comes to us</a>.</p>
     <p class="docs-line reveal">Logins, configs and everything else are in the <a href="https://github.com/kubstack/appwalk/tree/main/docs" target="_blank" rel="noopener">documentation</a>.</p>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <h2>Who's behind it</h2>
+      <p>Hi, I'm Jakub from Prague. I care about apps that simply work well, for everyone who uses them. That's why I build Appwalk, in my free time, free and open source.</p>
+      <p>If you try it, tell me how it went. The things you didn't like help me the most.</p>
+      <div class="about-links">
+        <a class="btn btn-ghost" href="https://github.com/kubstack/appwalk/discussions" target="_blank" rel="noopener">Share feedback</a>
+        <a class="btn btn-ghost" href="https://github.com/kubstack/appwalk/issues" target="_blank" rel="noopener">Report a bug</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/jakub-mares" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
   </div>
 </section>
 
