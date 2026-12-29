@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>appwalk: let AI walk your app, find the bugs before your users do</title>
-<meta name="description" content="AI personas walk your web app like real users and find its bugs. Run it in a Claude or ChatGPT chat without an API key, or in your terminal with your own.">
+<meta name="description" content="AI personas walk your web app like real users and find its bugs. Run it in a Claude or ChatGPT chat with your subscription, or in your terminal with an API key.">
 <link rel="canonical" href="https://appwalk.dev/">
 <meta property="og:title" content="Let AI walk your app. Find the bugs before your users do.">
-<meta property="og:description" content="AI personas walk your web app like real users and find its bugs. Run it in a Claude or ChatGPT chat without an API key, or in your terminal with your own.">
+<meta property="og:description" content="AI personas walk your web app like real users and find its bugs. Run it in a Claude or ChatGPT chat with your subscription, or in your terminal with an API key.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://appwalk.dev/">
 <meta property="og:image" content="https://appwalk.dev/og-image.png">
@@ -699,7 +699,7 @@
         <p>Every request the browser makes passes a guard first. Reads go through; anything that could change data is stopped unless you allow it.</p>
       </div>
       <div class="sgrid">
-        <div class="scard"><h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Reads only</h3><p>Only GET, HEAD, OPTIONS and QUERY pass. What may change data is up to you.</p></div>
+        <div class="scard"><h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Reads only</h3><p>Only GET, HEAD, OPTIONS and QUERY pass. The report names what was stopped.</p></div>
         <div class="scard"><h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 7h16M4 12h10M4 17h6"/></svg>URL rules</h3><p>Allow or block exact addresses, WebSockets included.</p></div>
         <div class="scard"><h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Stays on your origins</h3><p>The AI opens only your app and the addresses you allow.</p></div>
         <div class="scard"><h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Secrets redacted</h3><p>Logins, tokens and session values are left out of reports and test code.</p></div>
