@@ -636,7 +636,7 @@
 <section class="sec" id="personas">
   <div class="wrap">
     <div class="sec-head reveal">
-      <h2>29 personas, each looking for something else</h2>
+      <h2>30 personas, each looking for something else</h2>
       <p>A persona decides what the AI looks for, and each group answers one question about your app. Journey personas use your app the way people do. Challenge personas try what it should refuse.</p>
     </div>
     <div class="personas">
@@ -650,7 +650,7 @@
       </div>
       <div class="reveal">
         <div class="filters">
-          <button class="fchip on" type="button" aria-pressed="true" data-filter="all">All 29</button>
+          <button class="fchip on" type="button" aria-pressed="true" data-filter="all">All 30</button>
           <button class="fchip" type="button" aria-pressed="false" data-filter="journey">Journey</button>
           <button class="fchip" type="button" aria-pressed="false" data-filter="challenge">Challenge</button>
         </div>
@@ -1045,6 +1045,7 @@ Start by running: npx -y @kubstack/appwalk chat</span><button class="copy" type=
       { title: 'Everyday use', question: 'Can people do what they came for?', personas: [
         ['noah', 'The Newcomer', 'journey', 'A first-time visitor taking the most direct, obvious path to a goal.', ['Fill role=combobox[name="To"] with "Lis"', 'Click role=button[name="Search flights"]', 'Verify expectation role=heading[name="Prague to Lisbon"] is visible']],
         ['wade', 'The Wanderer', 'journey', 'Drifts into the less visited corners, backtracks, but still completes a flow.', ['Click role=link[name="Stays"]', 'Go back', 'Click role=link[name="View flight 07:15"]']],
+        ['clara', 'The Critic', 'journey', 'Judges how the app is built to be used: unreadable text, one button in three looks, clicks without an answer.', ['Click role=link[name="My trips"]', 'Scroll', 'Verify expectation text="Departs 07:15" lacks low-contrast']],
         ['rosa', 'The Regular', 'journey', 'A returning user who checks history, drafts and saved state.', ['Click role=link[name="My trips"]', 'Click role=link[name="Lisbon, March"]', 'Verify expectation text="Confirmed"']]
       ] },
       { title: 'Devices and accessibility', question: 'Does it work on a phone, without a mouse and without seeing the page?', personas: [
