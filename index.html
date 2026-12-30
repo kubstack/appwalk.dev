@@ -385,6 +385,7 @@
   .step .num { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-family: var(--mono); font-weight: 600; color: var(--brand-text); background: var(--brand-tint); }
   .step h4 { margin: 0; font-size: 15px; font-weight: 600; padding-bottom: 8px; }
   .step .note { font-size: 13.5px; color: var(--muted); margin-top: 8px; }
+  .step .note a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-2); }
   .step .note code { color: var(--text-2); font-size: 12.5px; }
   .docs-line { margin-top: 28px; font-size: 14.5px; color: var(--muted); }
   .docs-line a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-2); }
@@ -761,11 +762,20 @@
       <h2>Get started</h2>
     </div>
     <div class="start-way reveal" id="start-chat">
-      <h3>In Claude or ChatGPT</h3>
+      <h3>In Claude</h3>
+      <p>With your subscription, without an API key. Add Appwalk once, then just ask.</p>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><div><h4>Add the Appwalk plugin</h4><div class="cmd"><code><span data-copy-src>kubstack/appwalk</span></code><button class="copy" type="button" data-copy>Copy</button></div><p class="note">Open <a href="https://claude.ai/customize/plugins" target="_blank" rel="noopener">Plugins</a> in Claude, choose Add, then Add marketplace, and paste this. Then add Appwalk.</p></div></div>
+        <div class="step"><div class="num">2</div><div><h4>Ask in a new chat, in your own words</h4><div class="cmd"><code><span data-copy-src>Find bugs on https://your-app.example</span></code><button class="copy" type="button" data-copy>Copy</button></div><p class="note">If Claude can't open your app, allow its address in Claude under Settings, Capabilities, and start a new chat.</p></div></div>
+      </div>
+      <p class="after">At the end you get the problems it found, with the steps to repeat them, the whole report as an HTML file, and Playwright tests.</p>
+    </div>
+    <div class="start-way reveal" id="start-chatgpt">
+      <h3>In ChatGPT</h3>
       <p>With your subscription, without an API key. Just send:</p>
       <div class="prompt"><span data-copy-src>Test https://your-app.example with the npm package @kubstack/appwalk.
 Start by running: npx -y @kubstack/appwalk chat</span><button class="copy" type="button" data-copy>Copy</button></div>
-      <p class="after">At the end you get the problems it found, with the steps to repeat them, and the whole report as an HTML file. If the file is missing, ask for it.</p>
+      <p class="after">You get the same at the end. If the report file is missing, ask for it.</p>
     </div>
     <div class="start-way reveal" id="start-terminal">
       <h3>In your terminal</h3>
@@ -804,6 +814,7 @@ Start by running: npx -y @kubstack/appwalk chat</span><button class="copy" type=
       <a href="https://github.com/kubstack/appwalk" target="_blank" rel="noopener">GitHub</a>
       <a href="https://www.npmjs.com/package/@kubstack/appwalk" target="_blank" rel="noopener">npm</a>
       <a href="https://github.com/kubstack/appwalk/tree/main/docs" target="_blank" rel="noopener">Docs</a>
+      <a href="/privacy">Privacy</a>
     </div>
     <div class="foot-meta"><span>MIT licensed</span><span>Built by Jakub Mareš</span></div>
   </div>
