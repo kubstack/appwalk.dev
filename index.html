@@ -733,9 +733,9 @@
         <button class="otab" type="button" role="tab" id="o-tab-evidence" aria-controls="o-pane-evidence">evidence.jsonl</button>
       </div>
       <div class="opanel" role="tabpanel" id="o-pane-report" aria-labelledby="o-tab-report">
-        <div class="cap"><span>A real report from a run on our demo travel app: three personas, one confirmed problem, one to check.</span><a href="sample-report.html" target="_blank" rel="noopener">Open full screen ↗</a></div>
+        <div class="cap"><span>A real report from a run on our demo travel app: three personas, two confirmed problems.</span><a href="sample-report.html" target="_blank" rel="noopener">Open full screen ↗</a></div>
         <div class="rep-frame">
-          <div class="win-bar"><div class="dots"><i></i><i></i><i></i></div><div class="addr"><span>appwalk-output/2026-12-27T23-43-24-558Z-dc75e850/report.html</span></div></div>
+          <div class="win-bar"><div class="dots"><i></i><i></i><i></i></div><div class="addr"><span>appwalk-output/2026-12-30T09-09-14-543Z-7bc807ad/report.html</span></div></div>
           <iframe src="sample-report.html" title="Sample appwalk report" loading="lazy"></iframe>
         </div>
       </div>
@@ -1253,11 +1253,11 @@ Start by running: npx -y @kubstack/appwalk chat</span><button class="copy" type=
       '  "summary": {',
       '    "runs": 3,',
       '    "flowsFound": 10,',
-      '    "replayConfirmed": 3,',
-      '    "generatedTests": 5,',
-      '    "confirmedFindings": 1,',
-      '    "suspectedFindings": 1,',
-      '    "needsReview": 7,',
+      '    "replayConfirmed": 5,',
+      '    "generatedTests": 10,',
+      '    "confirmedFindings": 2,',
+      '    "suspectedFindings": 0,',
+      '    "needsReview": 4,',
       '    "safetyBlockedRequests": 0,',
       '    "coverageIncomplete": false',
       '  },',
@@ -1266,10 +1266,10 @@ Start by running: npx -y @kubstack/appwalk chat</span><button class="copy" type=
       '}'
     ].map(hl).join('\n');
     $('#o-ev').innerHTML = [
-      '{"index":0,"flowIndex":0,"runId":"run-1","timestamp":"2026-12-27T23:43:26.578Z","toolCall":{"name":"fill","input":{"locator":"[id=\\"to\\"]","value":"Lisbon"}},"network":[{"method":"GET","url":"https://trips.example/api/airports?q=Lisbon","status":200}],"console":[]}',
-      '{"index":1,"flowIndex":0,"runId":"run-1","timestamp":"2026-12-27T23:43:27.877Z","toolCall":{"name":"click","input":{"locator":"text=\\"Lisbon, Portugal (LIS)\\""}},"network":[],"console":[]}',
-      '{"index":2,"flowIndex":0,"runId":"run-1","timestamp":"2026-12-27T23:43:29.268Z","toolCall":{"name":"click","input":{"locator":"text=\\"Search flights\\""}},"network":[{"method":"GET","url":"https://trips.example/api/search?from=PRG&to=LIS&date=2027-03-14","status":200}],"console":[]}',
-      '{"index":1,"flowIndex":0,"runId":"run-2","timestamp":"2026-12-27T23:43:27.672Z","toolCall":{"name":"navigate","input":{"url":"https://trips.example/bookings/B-2042"}},"network":[{"method":"GET","url":"https://trips.example/api/bookings/B-2042","status":200}],"console":[]}'
+      '{"index":0,"flowIndex":0,"runId":"run-1","timestamp":"2026-12-30T09:09:17.326Z","toolCall":{"name":"fill","input":{"locator":"[id=\\"to\\"]","value":"Lisbon"}},"network":[{"method":"GET","url":"https://trips.example/api/airports?q=Lisbon","status":200}],"console":[]}',
+      '{"index":1,"flowIndex":0,"runId":"run-1","timestamp":"2026-12-30T09:09:18.869Z","toolCall":{"name":"click","input":{"locator":"text=\\"Lisbon, Portugal (LIS)\\""}},"network":[],"console":[]}',
+      '{"index":2,"flowIndex":0,"runId":"run-1","timestamp":"2026-12-30T09:09:20.397Z","toolCall":{"name":"click","input":{"locator":"text=\\"Search flights\\""}},"network":[{"method":"GET","url":"https://trips.example/api/search?from=PRG&to=LIS&date=2027-03-14","status":200}],"console":[]}',
+      '{"index":2,"flowIndex":0,"runId":"run-2","timestamp":"2026-12-30T09:09:22.088Z","toolCall":{"name":"navigate","input":{"url":"https://trips.example/bookings/B-2042"}},"network":[{"method":"GET","url":"https://trips.example/api/bookings/B-2042","status":200}],"console":[]}'
     ].map(hl).join('\n');
     tablist($('#o-tabs'));
   })();
