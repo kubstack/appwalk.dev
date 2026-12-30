@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>appwalk: let AI walk your app, find the bugs before your users do</title>
-<meta name="description" content="appwalk sends AI personas through your web app like real users. It reports the problems they find, with the steps to repeat them, and turns the journeys that hold up into plain Playwright tests.">
+<meta name="description" content="AI personas walk your web app like real users and find its bugs. Run it in a Claude or ChatGPT chat with your subscription, or in your terminal with an API key.">
 <link rel="canonical" href="https://appwalk.dev/">
 <meta property="og:title" content="Let AI walk your app. Find the bugs before your users do.">
-<meta property="og:description" content="appwalk sends AI personas through your web app like real users. It reports the problems they find, with the steps to repeat them, and turns the journeys that hold up into plain Playwright tests.">
+<meta property="og:description" content="AI personas walk your web app like real users and find its bugs. Run it in a Claude or ChatGPT chat with your subscription, or in your terminal with an API key.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://appwalk.dev/">
 <meta property="og:image" content="https://appwalk.dev/og-image.png">
@@ -36,6 +36,11 @@
     --faint: oklch(0.52 0.015 285);
     --violet: oklch(0.72 0.17 295);
     --violet-strong: oklch(0.64 0.21 295);
+    --brand: #8350f5;
+    --brand-hover: #7440e6;
+    --brand-text: #d9caff;
+    --brand-tint: rgb(131 80 245 / 0.16);
+    --brand-line: rgb(150 108 255 / 0.5);
     --green: oklch(0.8 0.17 155);
     --green-deep: oklch(0.62 0.15 155);
     --amber: oklch(0.82 0.14 80);
@@ -65,14 +70,14 @@
 
   /* Logo */
   .logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; letter-spacing: -0.4px; }
-  .logo svg { width: 24px; height: 24px; flex: none; }
+  .logo svg { width: 30px; height: 30px; flex: none; }
 
   /* Nav */
   .nav { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%); background: oklch(0.14 0.012 285 / 0.6); border-bottom: 1px solid transparent; transition: border-color .3s; }
   .nav.scrolled { border-bottom-color: var(--line); }
   .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 66px; gap: 20px; }
   .nav-links { display: flex; align-items: center; gap: 26px; font-size: 14.5px; color: var(--text-2); }
-  .nav-links a:hover { color: var(--text); }
+  .nav-links a:hover { color: var(--brand-text); }
   .nav-right { display: flex; align-items: center; gap: 10px; }
   .chip-link { display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line-2); font-size: 13.5px; color: var(--text-2); transition: border-color .2s, color .2s; }
   .chip-link:hover { color: var(--text); border-color: oklch(1 0 0 / 0.28); }
@@ -80,8 +85,8 @@
   .menu-btn { display: none; width: 36px; height: 36px; padding: 0; border-radius: 10px; border: 1px solid var(--line-2); background: none; color: var(--text-2); cursor: pointer; place-items: center; }
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 12px; font-weight: 600; font-size: 15px; border: none; cursor: pointer; white-space: nowrap; transition: transform .15s, box-shadow .2s, background .2s; }
   .btn:active { transform: translateY(1px); }
-  .btn-primary { background: var(--text); color: var(--bg); }
-  .btn-primary:hover { background: oklch(0.88 0.005 285); }
+  .btn-primary { background: var(--brand); color: white; }
+  .btn-primary:hover { background: var(--brand-hover); }
   .btn-ghost { background: oklch(1 0 0 / 0.05); color: var(--text); border: 1px solid var(--line-2); }
   .btn-ghost:hover { background: oklch(1 0 0 / 0.09); }
 
@@ -89,13 +94,13 @@
   .hero { padding: 56px 0 40px; text-align: center; }
   .pill { display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 6px; border-radius: 999px; background: oklch(1 0 0 / 0.04); border: 1px solid var(--line-2); font-size: 13px; color: var(--text-2); transition: border-color .2s, background .2s; }
   .pill:hover { border-color: oklch(1 0 0 / 0.28); background: oklch(1 0 0 / 0.07); }
-  .pill .tag { font-family: var(--mono); font-size: 11.5px; font-weight: 600; color: var(--text); background: oklch(1 0 0 / 0.1); padding: 3px 9px; border-radius: 999px; }
+  .pill .tag { font-family: var(--mono); font-size: 11.5px; font-weight: 600; color: var(--brand-text); background: var(--brand-tint); padding: 3px 9px; border-radius: 999px; }
   .pill .arr { color: var(--muted); transition: transform .2s; }
   .pill:hover .arr { transform: translateX(2px); }
   .hero h1 { margin: 22px auto 0; max-width: 1100px; text-wrap: balance; font-size: clamp(38px, 5.6vw, 66px); line-height: 1.05; letter-spacing: -0.04em; font-weight: 700; }
   .hero h1 .soft { color: var(--muted); }
-  .hero .lead { margin: 20px auto 0; max-width: 660px; font-size: clamp(17px, 2vw, 20px); color: var(--text-2); line-height: 1.6; }
-  .hero-cta { margin-top: 30px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .hero .lead { margin: 20px auto 0; max-width: 660px; text-wrap: balance; font-size: clamp(17px, 2vw, 20px); color: var(--text-2); line-height: 1.6; }
+  .hero-cta { position: relative; margin-top: 30px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
   .cmd { display: flex; align-items: center; gap: 12px; max-width: 100%; padding: 7px 7px 7px 18px; border-radius: 14px; background: oklch(0.11 0.012 285 / 0.85); border: 1px solid var(--line-2); }
   .cmd code { flex: 1; min-width: 0; font-size: 14px; color: var(--text-2); white-space: nowrap; overflow-x: auto; scrollbar-width: none; }
   .cmd code::-webkit-scrollbar { display: none; }
@@ -104,8 +109,16 @@
   .copy:hover { background: oklch(1 0 0 / 0.12); }
   .copy.failed { color: var(--amber); }
   .copy.done { color: var(--green); border-color: color-mix(in oklch, var(--green) 50%, transparent); }
+  .trail { position: absolute; right: calc(50% + 280px); top: 4px; width: 504px; height: 72px; color: var(--brand); -webkit-mask-image: linear-gradient(90deg, transparent, black); mask-image: linear-gradient(90deg, transparent, black); }
+  .where { margin-top: 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .where a { display: flex; align-items: center; gap: 12px; padding: 12px 20px 12px 12px; border: 1px solid var(--line-2); border-radius: 14px; background: var(--panel); text-align: left; font-size: 13px; line-height: 1.45; color: var(--muted); transition: border-color 0.2s; }
+  .where a:hover { border-color: var(--brand); }
+  .where i { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: color-mix(in oklch, var(--brand) 20%, transparent); color: var(--violet); }
+  .where b { display: block; font-size: 15px; font-weight: 600; color: var(--text); white-space: nowrap; }
+  .where a:first-child { background: var(--brand); border-color: var(--brand); color: oklch(1 0 0 / 0.92); }
+  .where a:first-child:hover { background: var(--brand-hover); }
+  .where a:first-child i { background: oklch(1 0 0 / 0.16); color: #fff; }
   .hero-links { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
-  .hero-note { font-size: 13px; color: var(--faint); }
 
   /* Demo stage */
   .stage-wrap { margin-top: 48px; position: relative; scroll-margin-top: 96px; }
@@ -116,6 +129,8 @@
   .phase.on { color: var(--text); border-color: oklch(1 0 0 / 0.3); }
   .phase.done { color: var(--text-2); }
   .phase.done .bar { width: 100%; background: var(--green-deep); }
+  .phase[data-phase="explore"].on { border-color: var(--brand-line); }
+  .phase[data-phase="explore"] .bar { background: var(--violet); }
   .phase[data-phase="replay"].on { border-color: color-mix(in oklch, var(--green) 55%, transparent); }
   .phase[data-phase="replay"] .bar { background: var(--green); }
   .phase[data-phase="found"].on { border-color: color-mix(in oklch, var(--red) 60%, transparent); }
@@ -243,7 +258,7 @@
   .way-head h3 { font-size: 19px; font-weight: 600; letter-spacing: -0.3px; }
   .way-head p { margin-top: 4px; font-size: 14.5px; color: var(--muted); }
   .chat { flex: 1; padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 14px; font-size: 14px; line-height: 1.55; color: var(--text-2); }
-  .chat .me { align-self: flex-end; max-width: 88%; padding: 10px 14px; border-radius: 16px 16px 4px 16px; background: oklch(1 0 0 / 0.09); color: var(--text); overflow-wrap: anywhere; }
+  .chat .me { align-self: flex-end; max-width: 88%; padding: 10px 14px; border-radius: 16px 16px 4px 16px; background: var(--brand); color: white; overflow-wrap: anywhere; }
   .chat .ai { max-width: 92%; }
   .chat .ai b { color: var(--text); font-weight: 600; }
   .chat ol { margin: 8px 0 0; padding-left: 20px; }
@@ -257,7 +272,7 @@
   .trust { display: grid; grid-template-columns: 1fr 1.15fr; gap: 64px; align-items: center; }
   .trust-points { margin-top: 32px; display: grid; gap: 18px; }
   .tp { display: flex; gap: 14px; align-items: flex-start; }
-  .tp .ic { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: oklch(1 0 0 / 0.05); border: 1px solid var(--line-2); color: var(--text-2); }
+  .tp .ic { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--brand-tint); color: var(--violet); }
   .tp h3 { font-size: 16px; font-weight: 600; }
   .tp p { font-size: 14.5px; color: var(--muted); margin-top: 3px; line-height: 1.55; }
   .funnel { border-radius: var(--radius); border: 1px solid var(--line-2); background: var(--panel); backdrop-filter: blur(10px); overflow: hidden; }
@@ -289,7 +304,7 @@
   .pd-name { display: flex; align-items: center; gap: 10px; }
   .pd-name b { font-family: var(--mono); font-size: 22px; font-weight: 600; }
   .kind { font-family: var(--mono); font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px; }
-  .kind.journey { color: var(--text-2); background: oklch(1 0 0 / 0.08); }
+  .kind.journey { color: var(--brand-text); background: var(--brand-tint); }
   .kind.challenge { color: var(--amber); background: oklch(0.82 0.14 80 / 0.12); }
   .pd-nick { font-size: 15px; color: var(--text-2); margin-top: 6px; }
   .pd-desc { font-size: 14px; color: var(--muted); margin-top: 10px; line-height: 1.55; }
@@ -300,14 +315,14 @@
   .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
   .fchip { height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line-2); background: none; cursor: pointer; font-size: 13.5px; color: var(--muted); transition: all .2s; }
   .fchip:hover { color: var(--text); }
-  .fchip.on { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .fchip.on { background: var(--brand); color: white; border-color: var(--brand); }
   .pgroups { display: grid; gap: 26px; }
   .pgroup h3 { font-size: 15px; font-weight: 600; }
   .pgroup p { font-size: 13.5px; color: var(--muted); margin: 2px 0 12px; }
   .pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 10px; }
   .pcard { text-align: left; padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: oklch(1 0 0 / 0.025); cursor: pointer; transition: border-color .2s, background .2s, transform .2s; }
   .pcard:hover { border-color: var(--line-2); background: oklch(1 0 0 / 0.05); transform: translateY(-2px); }
-  .pcard.on { border-color: oklch(1 0 0 / 0.35); background: oklch(1 0 0 / 0.06); }
+  .pcard.on { border-color: var(--brand-line); background: var(--brand-tint); }
   .pcard.hide, .pgroup.hide { display: none; }
   .pcard .r1 { display: flex; align-items: center; gap: 7px; }
   .pcard .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); flex: none; }
@@ -320,14 +335,14 @@
   .sgrid { margin-top: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   .scard { padding: 18px; border-radius: 14px; border: 1px solid var(--line); background: oklch(1 0 0 / 0.025); }
   .scard h3 { font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
-  .scard h3 svg { color: var(--text-2); flex: none; }
+  .scard h3 svg { color: var(--violet); flex: none; }
   .scard p { font-size: 13.5px; color: var(--muted); margin-top: 6px; line-height: 1.55; }
   .lane-box { border-radius: var(--radius); border: 1px solid var(--line-2); background: var(--panel); backdrop-filter: blur(10px); padding: 18px; }
   .lane-head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11.5px; color: var(--faint); margin-bottom: 12px; }
   .track { position: relative; height: 290px; overflow: hidden; border-radius: 12px; background: oklch(0.12 0.012 285 / 0.7); }
   .track::before { content: ""; position: absolute; inset: 0 0 40px; background: repeating-linear-gradient(180deg, transparent 0 49px, var(--line) 49px 50px); }
-  .shield { position: absolute; top: 0; bottom: 0; left: 58%; width: 2px; z-index: 2; background: oklch(1 0 0 / 0.25); }
-  .shield-lbl { position: absolute; bottom: 10px; left: 58%; transform: translateX(-50%); z-index: 3; font-family: var(--mono); font-size: 10.5px; font-weight: 600; padding: 4px 9px; border-radius: 999px; background: oklch(0.22 0.01 285); color: var(--text-2); border: 1px solid var(--line-2); white-space: nowrap; }
+  .shield { position: absolute; top: 0; bottom: 0; left: 58%; width: 2px; z-index: 2; background: var(--brand); }
+  .shield-lbl { position: absolute; bottom: 10px; left: 58%; transform: translateX(-50%); z-index: 3; font-family: var(--mono); font-size: 10.5px; font-weight: 600; padding: 4px 9px; border-radius: 999px; background: var(--brand); color: white; white-space: nowrap; }
   .app-zone { position: absolute; top: 0; bottom: 0; right: 0; width: 22%; z-index: 1; display: grid; place-items: center; border-left: 1px dashed var(--line-2); font-family: var(--mono); font-size: 11px; color: var(--faint); background: oklch(0.8 0.17 155 / 0.03); }
   .rq { position: absolute; left: 0; z-index: 4; height: 30px; display: inline-flex; align-items: center; gap: 7px; padding: 0 11px; border-radius: 8px; font-family: var(--mono); font-size: 11.5px; white-space: nowrap; background: oklch(0.26 0.02 285); border: 1px solid var(--line-2); color: var(--text-2); transition: background .25s, border-color .25s, color .25s; }
   .rq .m { font-weight: 600; }
@@ -360,13 +375,14 @@
   /* Get started */
   .start { text-align: center; }
   .steps { margin-top: 18px; display: grid; gap: 14px; text-align: left; }
-  .start-way { margin: 56px auto 0; max-width: 860px; text-align: left; }
+  .start-way { scroll-margin-top: 96px; margin: 56px auto 0; max-width: 860px; text-align: left; }
   .start-way h3 { font-size: 19px; font-weight: 600; letter-spacing: -0.3px; }
   .start-way > p { margin-top: 4px; font-size: 14.5px; color: var(--muted); }
+  .start-way > p.after { margin-top: 14px; }
   .prompt { display: flex; align-items: flex-end; gap: 14px; margin-top: 18px; padding: 18px 20px; border-radius: 16px; border: 1px solid var(--line-2); background: var(--panel); }
   .prompt span { flex: 1; min-width: 0; white-space: pre-line; overflow-wrap: anywhere; font-size: 16px; line-height: 1.6; }
   .step { display: grid; grid-template-columns: 44px 1fr; gap: 18px; align-items: center; padding: 18px 20px; border-radius: 16px; border: 1px solid var(--line-2); background: var(--panel); backdrop-filter: blur(10px); }
-  .step .num { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-family: var(--mono); font-weight: 600; color: var(--text-2); background: oklch(1 0 0 / 0.06); border: 1px solid var(--line); }
+  .step .num { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-family: var(--mono); font-weight: 600; color: var(--brand-text); background: var(--brand-tint); }
   .step h4 { margin: 0; font-size: 15px; font-weight: 600; padding-bottom: 8px; }
   .step .note { font-size: 13.5px; color: var(--muted); margin-top: 8px; }
   .step .note code { color: var(--text-2); font-size: 12.5px; }
@@ -381,7 +397,7 @@
   footer { border-top: 1px solid var(--line); padding: 40px 0 48px; margin-top: 60px; }
   .foot { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
   .foot-links { display: flex; gap: 24px; flex-wrap: wrap; }
-  .foot-links a:hover { color: var(--text); }
+  .foot-links a:hover { color: var(--brand-text); }
   .foot-meta { display: flex; gap: 18px; flex-wrap: wrap; }
 
   /* Responsive */
@@ -418,6 +434,8 @@
     .dest { grid-template-columns: repeat(2, 1fr); }
     .dest .dcard:nth-child(3) { display: none; }
     .replay-list { width: 210px; right: 8px; bottom: 8px; }
+    .trail { display: none; }
+    .where { grid-template-columns: 1fr; }
     section.sec { padding: 84px 0; }
     .sgrid { grid-template-columns: 1fr; }
     .app-zone { writing-mode: vertical-rl; }
@@ -442,12 +460,15 @@
 
 <svg width="0" height="0" style="position: absolute" aria-hidden="true">
   <defs>
-    <symbol id="mark" viewBox="0 0 32 32">
-      <rect width="32" height="32" rx="8" fill="#f2f2f5"/>
-      <path d="M10.5 21.5 21.5 10.5" stroke="#111118" stroke-width="2.4" stroke-linecap="round"/>
-      <circle cx="10.5" cy="21.5" r="3" fill="#111118"/>
-      <circle cx="21.5" cy="10.5" r="3" fill="#111118"/>
+    <symbol id="mark" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="16" fill="#fff"/>
+      <g stroke-linejoin="round" stroke-width="3.5">
+        <path d="M32 8 56.5 48.5 47.5 48 43.5 56 32 18 20.5 56 16.5 48 7.5 48.5Z" fill="#8350f5" stroke="#8350f5"/>
+        <svg x="32" width="32" height="64" viewBox="32 0 32 64"><path d="M32 8 56.5 48.5 47.5 48 43.5 56 32 18 20.5 56 16.5 48 7.5 48.5Z" fill="#ab86ff" stroke="#ab86ff"/></svg>
+        <path transform="translate(32.6 47) rotate(90) scale(.33)" d="M0-13 10.5 11 0 6-10.5 11Z" fill="#cdb8ff" stroke="#cdb8ff"/>
+      </g>
     </symbol>
+    <path id="footstep" transform="rotate(90) scale(.72)" d="M0-13 10.5 11 0 6-10.5 11Z" fill="currentColor" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/>
     <symbol id="plane" viewBox="0 0 24 24"><path fill="currentColor" d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8.5l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></symbol>
   </defs>
 </svg>
@@ -476,10 +497,13 @@
   <div class="wrap">
     <a class="pill reveal" href="https://www.npmjs.com/package/@kubstack/appwalk" target="_blank" rel="noopener"><span class="tag" id="npm-version">npm</span>Free and open source, on npm<span class="arr">→</span></a>
     <h1 class="reveal">Let AI walk your app.<br><span class="soft">Find the bugs before your users do.</span></h1>
-    <p class="lead reveal">appwalk sends AI personas through your web app like real users. It reports the problems they find, with the steps to repeat them, and turns the journeys that hold up into plain Playwright tests.</p>
+    <p class="lead reveal">AI personas use your web app like real users, report the problems they find and write Playwright tests.</p>
     <div class="hero-cta reveal">
-      <a class="btn btn-primary" href="#start">Get started</a>
-      <div class="hero-note">In Claude, in ChatGPT or in your terminal.</div>
+      <svg class="trail" viewBox="0 0 504 72" aria-hidden="true"><use href="#footstep" transform="translate(24 52)"/><use href="#footstep" transform="translate(80 20)"/><use href="#footstep" transform="translate(136 52)"/><use href="#footstep" transform="translate(192 20)"/><use href="#footstep" transform="translate(248 52)"/><use href="#footstep" transform="translate(304 20)"/><use href="#footstep" transform="translate(360 52)"/><use href="#footstep" transform="translate(416 20)"/><use href="#footstep" transform="translate(472 52)"/></svg>
+      <div class="where">
+        <a href="#start-chat"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.6-3A7.5 7.5 0 1 1 20 11.5z"/><path d="M9.5 11.5h.01M12.5 11.5h.01M15.5 11.5h.01"/></svg></i><span><b>Claude or ChatGPT chat</b>Your subscription, no API key</span></a>
+        <a href="#start-terminal"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="m7 9.5 3 2.5-3 2.5M12.5 14.5H17"/></svg></i><span><b>Terminal</b>Your own API key</span></a>
+      </div>
     </div>
 
     <div class="stage-wrap reveal" id="how">
@@ -585,7 +609,7 @@
     </div>
     <div class="ways reveal">
       <div class="way">
-        <div class="way-head"><h3>In Claude or ChatGPT</h3><p>Without an API key, also from your phone.</p></div>
+        <div class="way-head"><h3>In Claude or ChatGPT</h3><p>With your subscription, without an API key, also from your phone.</p></div>
         <div class="chat">
           <div class="me">Test https://trips.example with the npm package @kubstack/appwalk.</div>
           <div class="ai">Who should walk it? <b>iris</b> tries to open what belongs to someone else, <b>noah</b> is there for the first time.</div>
@@ -643,7 +667,7 @@
 <section class="sec" id="personas">
   <div class="wrap">
     <div class="sec-head reveal">
-      <h2>29 personas, each looking for something else</h2>
+      <h2>31 personas, each looking for something else</h2>
       <p>A persona decides what the AI looks for, and each group answers one question about your app. Journey personas use your app the way people do. Challenge personas try what it should refuse.</p>
     </div>
     <div class="personas">
@@ -657,7 +681,7 @@
       </div>
       <div class="reveal">
         <div class="filters">
-          <button class="fchip on" type="button" aria-pressed="true" data-filter="all">All 29</button>
+          <button class="fchip on" type="button" aria-pressed="true" data-filter="all">All 31</button>
           <button class="fchip" type="button" aria-pressed="false" data-filter="journey">Journey</button>
           <button class="fchip" type="button" aria-pressed="false" data-filter="challenge">Challenge</button>
         </div>
@@ -675,7 +699,7 @@
         <p>Every request the browser makes passes a guard first. Reads go through; anything that could change data is stopped unless you allow it.</p>
       </div>
       <div class="sgrid">
-        <div class="scard"><h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Reads only</h3><p>Only GET, HEAD, OPTIONS and QUERY pass. What may change data is up to you.</p></div>
+        <div class="scard"><h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Reads only</h3><p>Only GET, HEAD, OPTIONS and QUERY pass. The report names what was stopped.</p></div>
         <div class="scard"><h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 7h16M4 12h10M4 17h6"/></svg>URL rules</h3><p>Allow or block exact addresses, WebSockets included.</p></div>
         <div class="scard"><h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Stays on your origins</h3><p>The AI opens only your app and the addresses you allow.</p></div>
         <div class="scard"><h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Secrets redacted</h3><p>Logins, tokens and session values are left out of reports and test code.</p></div>
@@ -709,9 +733,9 @@
         <button class="otab" type="button" role="tab" id="o-tab-evidence" aria-controls="o-pane-evidence">evidence.jsonl</button>
       </div>
       <div class="opanel" role="tabpanel" id="o-pane-report" aria-labelledby="o-tab-report">
-        <div class="cap"><span>A real report from a run on our demo travel app: three personas, one confirmed problem, one to check.</span><a href="sample-report.html" target="_blank" rel="noopener">Open full screen ↗</a></div>
+        <div class="cap"><span>A real report from a run on our demo travel app: three personas, two confirmed problems.</span><a href="sample-report.html" target="_blank" rel="noopener">Open full screen ↗</a></div>
         <div class="rep-frame">
-          <div class="win-bar"><div class="dots"><i></i><i></i><i></i></div><div class="addr"><span>appwalk-output/2026-12-27T23-43-24-558Z-dc75e850/report.html</span></div></div>
+          <div class="win-bar"><div class="dots"><i></i><i></i><i></i></div><div class="addr"><span>appwalk-output/2026-12-30T09-09-14-543Z-7bc807ad/report.html</span></div></div>
           <iframe src="sample-report.html" title="Sample appwalk report" loading="lazy"></iframe>
         </div>
       </div>
@@ -736,13 +760,14 @@
     <div class="sec-head center reveal">
       <h2>Get started</h2>
     </div>
-    <div class="start-way reveal">
+    <div class="start-way reveal" id="start-chat">
       <h3>In Claude or ChatGPT</h3>
-      <p>Without an API key. Just send:</p>
+      <p>With your subscription, without an API key. Just send:</p>
       <div class="prompt"><span data-copy-src>Test https://your-app.example with the npm package @kubstack/appwalk.
 Start by running: npx -y @kubstack/appwalk chat</span><button class="copy" type="button" data-copy>Copy</button></div>
+      <p class="after">At the end you get the problems it found, with the steps to repeat them, and the whole report as an HTML file. If the file is missing, ask for it.</p>
     </div>
-    <div class="start-way reveal">
+    <div class="start-way reveal" id="start-terminal">
       <h3>In your terminal</h3>
       <p>With Node 24 and OpenAI, Anthropic, Gemini, Grok or Ollama.</p>
       <div class="steps">
@@ -752,6 +777,7 @@ Start by running: npx -y @kubstack/appwalk chat</span><button class="copy" type=
         <div class="step"><div class="num">4</div><div><h4>Run the tests it wrote</h4><div class="cmd"><code><span class="p">$</span><span data-copy-src>npx playwright test appwalk-output/&lt;execution-id&gt;/discovered.spec.ts</span></code><button class="copy" type="button" data-copy>Copy</button></div></div></div>
       </div>
     </div>
+    <p class="docs-line reveal">Test only apps you own or have permission to test. Appwalk has no telemetry: what it reads in your app goes to the AI you chose, and <a href="https://github.com/kubstack/appwalk/blob/main/docs/reports.md#where-your-data-goes" target="_blank" rel="noopener">nothing comes to us</a>.</p>
     <p class="docs-line reveal">Logins, configs and everything else are in the <a href="https://github.com/kubstack/appwalk/tree/main/docs" target="_blank" rel="noopener">documentation</a>.</p>
   </div>
 </section>
@@ -1065,6 +1091,7 @@ Start by running: npx -y @kubstack/appwalk chat</span><button class="copy" type=
       { title: 'Everyday use', question: 'Can people do what they came for?', personas: [
         ['noah', 'The Newcomer', 'journey', 'A first-time visitor taking the most direct, obvious path to a goal.', ['Fill role=combobox[name="To"] with "Lis"', 'Click role=button[name="Search flights"]', 'Verify expectation role=heading[name="Prague to Lisbon"] is visible']],
         ['wade', 'The Wanderer', 'journey', 'Drifts into the less visited corners, backtracks, but still completes a flow.', ['Click role=link[name="Stays"]', 'Go back', 'Click role=link[name="View flight 07:15"]']],
+        ['clara', 'The Critic', 'journey', 'Judges how the app is built to be used: unreadable text, one button in three looks, clicks without an answer.', ['Click role=link[name="My trips"]', 'Scroll', 'Verify expectation text="Departs 07:15" lacks low-contrast']],
         ['rosa', 'The Regular', 'journey', 'A returning user who checks history, drafts and saved state.', ['Click role=link[name="My trips"]', 'Click role=link[name="Lisbon, March"]', 'Verify expectation text="Confirmed"']]
       ] },
       { title: 'Devices and accessibility', question: 'Does it work on a phone, without a mouse and without seeing the page?', personas: [
@@ -1080,6 +1107,7 @@ Start by running: npx -y @kubstack/appwalk chat</span><button class="copy" type=
         ['ezra', 'The Exporter', 'journey', 'Triggers a real export and compares what is in the file with the page.', ['Click role=link[name="Invoices"]', 'Download role=link[name="Export as CSV"]', 'invoices.csv saved, 2.4 KB, 48 lines']],
         ['audrey', 'The Auditor', 'journey', 'Works out sums, shares, taxes and counts again and compares them everywhere.', ['Fill role=textbox[name="Amount"] with "100.00"', 'Click role=button[name="Split among 3"]', 'Verify expectation text="33.34 + 33.33 + 33.33"']],
         ['finn', 'The Finder', 'journey', 'Searches, filters, sorts and pages, and checks that nothing is missing or extra.', ['Fill role=searchbox[name="Search"] with "50%"', 'Verify expectation text="Discount 50% on chairs" is visible', 'Verify expectation text="Chairs, 500 pieces" is hidden']],
+        ['theo', 'The Timekeeper', 'journey', 'Works from Los Angeles and checks that a date stays the same day and hour everywhere.', ['Fill role=textbox[name="Weekly from"] with "Mar 10, 10:00"', 'Click role=button[name="Next week"]', 'Verify expectation text="Mar 17, 10:00"']],
         ['paige', 'The Proofreader', 'journey', 'Reads the pages for dead links, unfinished text and statements that disagree.', ['Click role=link[name="Refund policy"]', 'Verify expectation role=heading[name="Refund policy"] is visible', 'Verify expectation text="within 14 days"']]
       ] },
       { title: 'Input', question: 'What does it do with unusual, wrong or extreme data?', personas: [
@@ -1225,11 +1253,11 @@ Start by running: npx -y @kubstack/appwalk chat</span><button class="copy" type=
       '  "summary": {',
       '    "runs": 3,',
       '    "flowsFound": 10,',
-      '    "replayConfirmed": 3,',
-      '    "generatedTests": 5,',
-      '    "confirmedFindings": 1,',
-      '    "suspectedFindings": 1,',
-      '    "needsReview": 7,',
+      '    "replayConfirmed": 5,',
+      '    "generatedTests": 10,',
+      '    "confirmedFindings": 2,',
+      '    "suspectedFindings": 0,',
+      '    "needsReview": 4,',
       '    "safetyBlockedRequests": 0,',
       '    "coverageIncomplete": false',
       '  },',
@@ -1238,10 +1266,10 @@ Start by running: npx -y @kubstack/appwalk chat</span><button class="copy" type=
       '}'
     ].map(hl).join('\n');
     $('#o-ev').innerHTML = [
-      '{"index":0,"flowIndex":0,"runId":"run-1","timestamp":"2026-12-27T23:43:26.578Z","toolCall":{"name":"fill","input":{"locator":"[id=\\"to\\"]","value":"Lisbon"}},"network":[{"method":"GET","url":"https://trips.example/api/airports?q=Lisbon","status":200}],"console":[]}',
-      '{"index":1,"flowIndex":0,"runId":"run-1","timestamp":"2026-12-27T23:43:27.877Z","toolCall":{"name":"click","input":{"locator":"text=\\"Lisbon, Portugal (LIS)\\""}},"network":[],"console":[]}',
-      '{"index":2,"flowIndex":0,"runId":"run-1","timestamp":"2026-12-27T23:43:29.268Z","toolCall":{"name":"click","input":{"locator":"text=\\"Search flights\\""}},"network":[{"method":"GET","url":"https://trips.example/api/search?from=PRG&to=LIS&date=2027-03-14","status":200}],"console":[]}',
-      '{"index":1,"flowIndex":0,"runId":"run-2","timestamp":"2026-12-27T23:43:27.672Z","toolCall":{"name":"navigate","input":{"url":"https://trips.example/bookings/B-2042"}},"network":[{"method":"GET","url":"https://trips.example/api/bookings/B-2042","status":200}],"console":[]}'
+      '{"index":0,"flowIndex":0,"runId":"run-1","timestamp":"2026-12-30T09:09:17.326Z","toolCall":{"name":"fill","input":{"locator":"[id=\\"to\\"]","value":"Lisbon"}},"network":[{"method":"GET","url":"https://trips.example/api/airports?q=Lisbon","status":200}],"console":[]}',
+      '{"index":1,"flowIndex":0,"runId":"run-1","timestamp":"2026-12-30T09:09:18.869Z","toolCall":{"name":"click","input":{"locator":"text=\\"Lisbon, Portugal (LIS)\\""}},"network":[],"console":[]}',
+      '{"index":2,"flowIndex":0,"runId":"run-1","timestamp":"2026-12-30T09:09:20.397Z","toolCall":{"name":"click","input":{"locator":"text=\\"Search flights\\""}},"network":[{"method":"GET","url":"https://trips.example/api/search?from=PRG&to=LIS&date=2027-03-14","status":200}],"console":[]}',
+      '{"index":2,"flowIndex":0,"runId":"run-2","timestamp":"2026-12-30T09:09:22.088Z","toolCall":{"name":"navigate","input":{"url":"https://trips.example/bookings/B-2042"}},"network":[{"method":"GET","url":"https://trips.example/api/bookings/B-2042","status":200}],"console":[]}'
     ].map(hl).join('\n');
     tablist($('#o-tabs'));
   })();
