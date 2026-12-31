@@ -384,6 +384,8 @@
   .step { display: grid; grid-template-columns: 44px 1fr; gap: 18px; align-items: center; padding: 18px 20px; border-radius: 16px; border: 1px solid var(--line-2); background: var(--panel); backdrop-filter: blur(10px); }
   .step .num { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-family: var(--mono); font-weight: 600; color: var(--brand-text); background: var(--brand-tint); }
   .step h4 { margin: 0; font-size: 15px; font-weight: 600; padding-bottom: 8px; }
+  .step .ask { font-size: 13.5px; color: var(--muted); margin-bottom: 6px; }
+  .step .cmd + .ask { margin-top: 14px; }
   .step .note { font-size: 13.5px; color: var(--muted); margin-top: 8px; }
   .step .note a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-2); }
   .step .note code { color: var(--text-2); font-size: 12.5px; }
@@ -766,7 +768,7 @@
       <p>With your subscription, without an API key. Add Appwalk once, then just ask.</p>
       <div class="steps">
         <div class="step"><div class="num">1</div><div><h4>Add the Appwalk plugin</h4><div class="cmd"><code><span data-copy-src>kubstack/appwalk</span></code><button class="copy" type="button" data-copy>Copy</button></div><p class="note">Open <a href="https://claude.ai/customize/plugins" target="_blank" rel="noopener">Plugins</a> in Claude, choose Add, then Add marketplace, and paste this. Then open Appwalk in the list and click Add once more, and it’s ready.</p></div></div>
-        <div class="step"><div class="num">2</div><div><h4>Ask in a new chat, in your own words</h4><div class="cmd"><code><span data-copy-src>Find bugs on https://your-app.example</span></code><button class="copy" type="button" data-copy>Copy</button></div><p class="note">If Claude can't open your app, allow its address in Claude under Settings, Capabilities, and start a new chat.</p></div></div>
+        <div class="step"><div class="num">2</div><div><h4>Ask in a new chat, in your own words</h4><p class="ask">The whole app</p><div class="cmd"><code><span data-copy-src>Find bugs in the whole app at https://your-app.example</span></code><button class="copy" type="button" data-copy>Copy</button></div><p class="ask">Only one part, with what should be true</p><div class="cmd"><code><span data-copy-src>Test only the checkout at https://your-app.example/cart. The total should include shipping.</span></code><button class="copy" type="button" data-copy>Copy</button></div><p class="note">If Claude can't open your app, allow its address in Claude under Settings, Capabilities, and start a new chat.</p></div></div>
       </div>
       <p class="after">At the end you get the problems it found, with the steps to repeat them, the whole report as an HTML file, and Playwright tests.</p>
     </div>
@@ -775,6 +777,7 @@
       <p>With your subscription, without an API key. Just send:</p>
       <div class="prompt"><span data-copy-src>Test https://your-app.example with the npm package @kubstack/appwalk.
 Start by running: npx -y @kubstack/appwalk chat</span><button class="copy" type="button" data-copy>Copy</button></div>
+      <p class="after">This tests the whole app. For only one part, add for example: “Test only the checkout. The total should include shipping.”</p>
       <p class="after">If ChatGPT can't open your app, turn on Allow public internet access in ChatGPT under Settings, Data controls, Work network access.</p>
       <p class="after">You get the same at the end. If the report file is missing, ask for it.</p>
     </div>
