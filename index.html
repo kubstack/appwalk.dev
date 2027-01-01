@@ -737,7 +737,7 @@
     <div class="out reveal">
       <div class="out-tabs" id="o-tabs" role="tablist" aria-label="Output files">
         <button class="otab" type="button" role="tab" id="o-tab-report" aria-controls="o-pane-report">report.html <span class="hint">open first</span></button>
-        <button class="otab" type="button" role="tab" id="o-tab-spec" aria-controls="o-pane-spec">discovered.spec.ts</button>
+        <button class="otab" type="button" role="tab" id="o-tab-spec" aria-controls="o-pane-spec">working.spec.ts</button>
         <button class="otab" type="button" role="tab" id="o-tab-json" aria-controls="o-pane-json">report.json</button>
         <button class="otab" type="button" role="tab" id="o-tab-evidence" aria-controls="o-pane-evidence">evidence.jsonl</button>
       </div>
@@ -810,7 +810,7 @@ Start by running: npx -y @kubstack/appwalk chat</span></code><button class="copy
         <div class="step"><div class="num">1</div><div><h4>Install the browser</h4><div class="cmd"><code><span class="p">$</span><span data-copy-src>npx -p @kubstack/appwalk -- playwright install chromium</span></code><button class="copy" type="button" data-copy>Copy</button></div></div></div>
         <div class="step"><div class="num">2</div><div><h4>Set your model's API key</h4><div class="cmd"><code><span class="p">$</span><span data-copy-src>export OPENAI_API_KEY="..."</span></code><button class="copy" type="button" data-copy>Copy</button></div></div></div>
         <div class="step"><div class="num">3</div><div><h4>Send noah through your app</h4><div class="cmd"><code><span class="p">$</span><span data-copy-src>npx @kubstack/appwalk run https://your-app.example --provider openai --model your-model --persona noah</span></code><button class="copy" type="button" data-copy>Copy</button></div><p class="note">Then open <code>report.html</code> in <code>appwalk-output/&lt;execution-id&gt;/</code>.</p></div></div>
-        <div class="step"><div class="num">4</div><div><h4>Run the tests it wrote</h4><div class="cmd"><code><span class="p">$</span><span data-copy-src>npx playwright test appwalk-output/&lt;execution-id&gt;/discovered.spec.ts</span></code><button class="copy" type="button" data-copy>Copy</button></div></div></div>
+        <div class="step"><div class="num">4</div><div><h4>Run the tests it wrote</h4><div class="cmd"><code><span class="p">$</span><span data-copy-src>npx playwright test appwalk-output/&lt;execution-id&gt;/working.spec.ts</span></code><button class="copy" type="button" data-copy>Copy</button></div></div></div>
       </div>
     </div>
     <p class="docs-line reveal">Test only apps you own or have permission to test. Appwalk has no telemetry: what it reads in your app goes to the AI you chose, and <a href="https://github.com/kubstack/appwalk/blob/main/docs/reports.md#where-your-data-goes" target="_blank" rel="noopener">nothing comes to us</a>.</p>
