@@ -118,7 +118,7 @@
     <li><strong>The tested app</strong>, and the sites its pages load from, get what any browser sends them.</li>
     <li><strong>Downloads</strong> of Appwalk and its browser come from npm and Playwright, which see the request.</li>
     <li><strong>Reports and tests</strong> are files on the computer where Appwalk runs. You decide who gets them and when to delete them. An opened report loads its font from Google Fonts, so Google sees your IP address, but nothing from the report.</li>
-    <li><strong>The setup of a walk in a chat</strong>, with a login if you gave one, is kept in the folder <code>~/.appwalk</code> on that computer. If nobody uses it for a day, the next new walk removes it. You can also delete the folder yourself.</li>
+    <li><strong>The setup of a walk in a chat</strong>, with a login if you gave one, is kept in the folder <code>~/.appwalk</code> on that computer. The login is deleted as soon as the walk finishes with a result. After a walk that was stopped or interrupted it stays, so that you can go on. What nobody uses for a day, the next new walk removes. You can also delete the folder yourself.</li>
     <li><strong>A login for the generated tests</strong> is saved in the file <code>.secrets.json</code> beside them, so that they can sign in. Don't share that file.</li>
   </ul>
   <p>Appwalk takes the passwords and keys it was given out of reports and out of what it sends to the AI. What you write into a chat yourself stays in that chat, so use an account made only for testing. The details are in the <a href="https://github.com/kubstack/appwalk/blob/main/docs/reports.md#where-your-data-goes" target="_blank" rel="noopener">documentation</a>.</p>
@@ -133,7 +133,7 @@
 
   <h2>Contact</h2>
   <p>Questions about privacy: <a href="mailto:kubzej8@gmail.com">kubzej8@gmail.com</a>. If you write to us there, we use your address only to answer you. What you write on GitHub is public.</p>
-  <p>Last changed on 30 December 2026.</p>
+  <p>Last changed on 1 January 2027.</p>
 </main>
 
 <footer>

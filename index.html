@@ -379,19 +379,36 @@
   .start-way h3 { font-size: 19px; font-weight: 600; letter-spacing: -0.3px; }
   .start-way > p { margin-top: 4px; font-size: 14.5px; color: var(--muted); }
   .start-way > p.after { margin-top: 14px; }
-  .prompt { display: flex; align-items: flex-end; gap: 14px; margin-top: 18px; padding: 18px 20px; border-radius: 16px; border: 1px solid var(--line-2); background: var(--panel); }
-  .prompt span { flex: 1; min-width: 0; white-space: pre-line; overflow-wrap: anywhere; font-size: 16px; line-height: 1.6; }
   .step { display: grid; grid-template-columns: 44px 1fr; gap: 18px; align-items: center; padding: 18px 20px; border-radius: 16px; border: 1px solid var(--line-2); background: var(--panel); backdrop-filter: blur(10px); }
   .step .num { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-family: var(--mono); font-weight: 600; color: var(--brand-text); background: var(--brand-tint); }
   .step h4 { margin: 0; font-size: 15px; font-weight: 600; padding-bottom: 8px; }
+  .step .ask { font-size: 13.5px; color: var(--muted); margin-bottom: 6px; }
+  .step .cmd + .ask, .step .ask.gap { margin-top: 14px; }
+  .step .ask a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-2); }
+  .step .path { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; }
+  .step .path b { padding: 4px 10px; border-radius: 8px; border: 1px solid var(--line-2); background: oklch(1 0 0 / 0.06); font-weight: 500; }
+  .step .path i { font-style: normal; color: var(--muted); }
   .step .note { font-size: 13.5px; color: var(--muted); margin-top: 8px; }
+  .step .note.flat { margin-top: 0; }
   .step .note a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-2); }
   .step .note code { color: var(--text-2); font-size: 12.5px; }
   .docs-line { margin-top: 28px; font-size: 14.5px; color: var(--muted); }
   .docs-line a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-2); }
   .step > div { min-width: 0; }
+  .step.with-pic { grid-template-columns: 44px 1fr 232px; }
+  .pic { padding: 12px; border-radius: 12px; border: 1px solid var(--line-2); background: oklch(0.24 0.005 285); font-size: 12px; }
+  .pic .pt { font-weight: 600; margin-bottom: 9px; }
+  .pic .pt.url { margin: 14px 0 6px; padding-top: 12px; border-top: 1px solid var(--line-2); }
+  .pic .po { display: flex; align-items: center; gap: 9px; padding: 9px 10px; border-radius: 8px; background: oklch(1 0 0 / 0.06); }
+  .pic .po + .po { margin-top: 7px; }
+  .pic .po.dim { color: var(--muted); }
+  .pic .po.hit { outline: 2px solid var(--violet); }
+  .pic .po svg { flex: none; width: 24px; height: 24px; }
+  .pic small { display: block; font-size: 11px; color: var(--muted); }
+  .pic .pb { margin-top: 9px; text-align: right; }
+  .pic .pb span { display: inline-block; padding: 4px 14px; border-radius: 7px; background: oklch(1 0 0 / 0.12); font-weight: 600; outline: 2px solid var(--violet); }
   .step .cmd { box-shadow: none; padding: 5px 5px 5px 14px; }
-  .step .cmd code { font-size: 13px; white-space: normal; overflow-wrap: anywhere; }
+  .step .cmd code { font-size: 13px; white-space: pre-line; overflow-wrap: anywhere; }
 
   .about-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
 
@@ -442,9 +459,8 @@
     .app-zone { writing-mode: vertical-rl; }
     .opanel { padding: 14px; }
     .rep-frame iframe { height: 520px; }
-    .step { grid-template-columns: 1fr; gap: 10px; }
-    .prompt { flex-direction: column; align-items: stretch; }
-    .prompt .copy { align-self: flex-start; }
+    .step, .step.with-pic { grid-template-columns: 1fr; gap: 10px; }
+    .step .cmd.tall { flex-direction: column; align-items: flex-start; padding: 12px 14px; }
     .ff .v { font-size: 26px; }
   }
   @media (max-width: 360px) {
@@ -765,18 +781,23 @@
       <h3>In Claude</h3>
       <p>With your subscription, without an API key. Add Appwalk once, then just ask.</p>
       <div class="steps">
-        <div class="step"><div class="num">1</div><div><h4>Add the Appwalk plugin</h4><div class="cmd"><code><span data-copy-src>kubstack/appwalk</span></code><button class="copy" type="button" data-copy>Copy</button></div><p class="note">Open <a href="https://claude.ai/customize/plugins" target="_blank" rel="noopener">Plugins</a> in Claude, choose Add, then Add marketplace, and paste this. Then open Appwalk in the list and click Add once more, and it’s ready.</p></div></div>
-        <div class="step"><div class="num">2</div><div><h4>Ask in a new chat, in your own words</h4><div class="cmd"><code><span data-copy-src>Find bugs on https://your-app.example</span></code><button class="copy" type="button" data-copy>Copy</button></div><p class="note">If Claude can't open your app, allow its address in Claude under Settings, Capabilities, and start a new chat.</p></div></div>
+        <div class="step with-pic"><div class="num">1</div><div><h4>Add the marketplace</h4><p class="ask">Open <a href="https://claude.ai/customize/plugins" target="_blank" rel="noopener">Plugins</a> in Claude and choose</p><p class="path"><b>Add</b><i aria-hidden="true">›</i><b>Add marketplace</b><i aria-hidden="true">›</i><b>Add from a repository</b></p><p class="ask gap">Paste this as the URL and choose Sync</p><div class="cmd"><code><span data-copy-src>kubstack/appwalk</span></code><button class="copy" type="button" data-copy>Copy</button></div></div><div class="pic" aria-hidden="true"><div class="pt">Add marketplace</div><div class="po dim">Browse Anthropic sources</div><div class="po hit">Add from a repository</div><div class="pt url">URL</div><div class="po">kubstack/appwalk</div><div class="pb"><span>Sync</span></div></div></div>
+        <div class="step with-pic"><div class="num">2</div><div><h4>Add Appwalk</h4><p class="ask">Appwalk is now in Plugins under From your marketplaces. Open it and choose</p><p class="path"><b>Add</b></p></div><div class="pic" aria-hidden="true"><div class="pt">From your marketplaces</div><div class="po"><svg><use href="#mark"/></svg><span>Appwalk<small>kubstack/appwalk</small></span></div><div class="pb"><span>Add</span></div></div></div>
+        <div class="step"><div class="num">3</div><div><h4>Ask in a new chat, in your own words</h4><p class="ask">The whole app</p><div class="cmd"><code><span data-copy-src>Find bugs in the whole app at https://your-app.example</span></code><button class="copy" type="button" data-copy>Copy</button></div><p class="ask">Only one part, with what should be true</p><div class="cmd"><code><span data-copy-src>Test only the checkout at https://your-app.example/cart. The total should include shipping.</span></code><button class="copy" type="button" data-copy>Copy</button></div><p class="note">If Claude can't open your app, allow its address in Claude under Settings, Capabilities, and start a new chat.</p></div></div>
+        <div class="step"><div class="num">4</div><div><h4>Say yes to the plan</h4><p class="note flat">Claude shows you what it will test and which personas it sends, and starts after your yes.</p></div></div>
       </div>
       <p class="after">At the end you get the problems it found, with the steps to repeat them, the whole report as an HTML file, and Playwright tests.</p>
     </div>
     <div class="start-way reveal" id="start-chatgpt">
       <h3>In ChatGPT</h3>
-      <p>With your subscription, without an API key. Just send:</p>
-      <div class="prompt"><span data-copy-src>Test https://your-app.example with the npm package @kubstack/appwalk.
-Start by running: npx -y @kubstack/appwalk chat</span><button class="copy" type="button" data-copy>Copy</button></div>
-      <p class="after">If ChatGPT can't open your app, turn on Allow public internet access in ChatGPT under Settings, Data controls, Work network access.</p>
-      <p class="after">You get the same at the end. If the report file is missing, ask for it.</p>
+      <p>With your subscription, without an API key. Nothing to add, just ask.</p>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><div><h4>Ask in a new chat</h4><p class="ask">The whole app</p><div class="cmd tall"><code><span data-copy-src>Test https://your-app.example with the npm package @kubstack/appwalk.
+Start by running: npx -y @kubstack/appwalk chat</span></code><button class="copy" type="button" data-copy>Copy</button></div><p class="ask">Only one part, with what should be true</p><div class="cmd tall"><code><span data-copy-src>Test only the checkout at https://your-app.example/cart with the npm package @kubstack/appwalk. The total should include shipping.
+Start by running: npx -y @kubstack/appwalk chat</span></code><button class="copy" type="button" data-copy>Copy</button></div><p class="note">If ChatGPT can't open your app, turn on Allow public internet access in ChatGPT under Settings, Data controls, Work network access.</p></div></div>
+        <div class="step"><div class="num">2</div><div><h4>Say yes to the plan</h4><p class="note flat">ChatGPT shows you what it will test and which personas it sends, and starts after your yes.</p></div></div>
+      </div>
+      <p class="after">At the end you get the problems it found, with the steps to repeat them, the whole report as an HTML file, and Playwright tests. If the report file is missing, ask for it.</p>
     </div>
     <div class="start-way reveal" id="start-terminal">
       <h3>In your terminal</h3>
