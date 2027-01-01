@@ -409,6 +409,8 @@
   .pic .pb span { display: inline-block; padding: 4px 14px; border-radius: 7px; background: oklch(1 0 0 / 0.12); font-weight: 600; outline: 2px solid var(--violet); }
   .step .cmd { box-shadow: none; padding: 5px 5px 5px 14px; }
   .step .cmd code { font-size: 13px; white-space: pre-line; overflow-wrap: anywhere; }
+  /* A command wraps between its words, never at a hyphen inside one. Only a word longer than the line breaks. */
+  .step .cmd .word { display: inline-block; max-width: 100%; }
 
   .about-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
 
@@ -941,6 +943,19 @@ Start by running: npx -y @kubstack/appwalk chat</span></code><button class="copy
     show(0);
     return show;
   }
+
+  /* Each word of a command in its own box, so that a line ends between words */
+  $$('.step .cmd [data-copy-src]').forEach(function (src) {
+    var parts = src.textContent.split(/(\s+)/);
+    src.textContent = '';
+    parts.forEach(function (part) {
+      if (!part.trim()) return src.append(part);
+      var word = document.createElement('span');
+      word.className = 'word';
+      word.textContent = part;
+      src.append(word);
+    });
+  });
 
   /* Copy buttons */
   $$('[data-copy]').forEach(function (btn) {
