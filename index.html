@@ -379,28 +379,33 @@
   .start-way h3 { font-size: 19px; font-weight: 600; letter-spacing: -0.3px; }
   .start-way > p { margin-top: 4px; font-size: 14.5px; color: var(--muted); }
   .start-way > p.after { margin-top: 14px; }
-  .step { display: grid; grid-template-columns: 44px 1fr; gap: 18px; align-items: center; padding: 18px 20px; border-radius: 16px; border: 1px solid var(--line-2); background: var(--panel); backdrop-filter: blur(10px); }
-  .step .num { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-family: var(--mono); font-weight: 600; color: var(--brand-text); background: var(--brand-tint); }
+  .start-way > h4 { margin: 30px 0 0; font-size: 16px; font-weight: 600; }
+  .start-way code { color: var(--text-2); font-size: 12.5px; }
+  .step, .more { min-width: 0; border-radius: 16px; border: 1px solid var(--line-2); background: var(--panel); backdrop-filter: blur(10px); }
+  .step { padding: 18px 20px; }
   .step h4 { margin: 0; font-size: 15px; font-weight: 600; padding-bottom: 8px; }
+  .more { padding: 0 20px; }
+  .more summary { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin: 0 -20px; padding: 16px 20px; border-radius: 16px; font-size: 15px; font-weight: 600; cursor: pointer; list-style: none; }
+  .more summary::-webkit-details-marker { display: none; }
+  .more summary::after { content: ""; flex: none; width: 8px; height: 8px; margin: -4px 4px 0 0; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .more[open] { padding-bottom: 20px; }
+  .more[open] summary::after { margin-top: 4px; transform: rotate(225deg); }
   .step .ask { font-size: 13.5px; color: var(--muted); margin-bottom: 6px; }
-  .step .cmd + .ask, .step .ask.gap { margin-top: 14px; }
-  .step .ask a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-2); }
-  .step .how { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6; color: var(--muted); }
-  .step .how li + li { margin-top: 8px; }
-  .step .how b { font-weight: 600; color: var(--text); }
-  .step .how a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-2); }
-  .step .how .cmd { margin-top: 8px; }
-  .step .how button { color: var(--text); }
-  .step .note { font-size: 13.5px; color: var(--muted); margin-top: 8px; }
-  .step .note a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-2); }
-  .step .note code { color: var(--text-2); font-size: 12.5px; }
+  .step .cmd + .ask { margin-top: 14px; }
+  .how { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6; color: var(--muted); }
+  ul.how { padding-left: 0; list-style: none; }
+  .how li + li { margin-top: 8px; }
+  .how b { font-weight: 600; color: var(--text); }
+  .how a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-2); }
+  .how .cmd { margin-top: 8px; }
+  .how button { color: var(--text); }
+  .start-way .note { font-size: 13.5px; color: var(--muted); margin-top: 8px; }
   .docs-line { margin-top: 28px; font-size: 14.5px; color: var(--muted); }
   .docs-line a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-2); }
-  .step > div { min-width: 0; }
-  .step .cmd { box-shadow: none; padding: 5px 5px 5px 14px; }
-  .step .cmd code { font-size: 13px; white-space: pre-line; overflow-wrap: anywhere; }
+  .start-way .cmd { box-shadow: none; padding: 5px 5px 5px 14px; }
+  .start-way .cmd code { font-size: 13px; white-space: pre-line; overflow-wrap: anywhere; }
   /* A command wraps between its words, never at a hyphen inside one. Only a word longer than the line breaks. */
-  .step .cmd .word { display: inline-block; max-width: 100%; }
+  .start-way .cmd .word { display: inline-block; max-width: 100%; }
 
   .about-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
 
@@ -451,7 +456,6 @@
     .app-zone { writing-mode: vertical-rl; }
     .opanel { padding: 14px; }
     .rep-frame iframe { height: 520px; }
-    .step { grid-template-columns: 1fr; gap: 10px; }
     .step .cmd.tall { flex-direction: column; align-items: flex-start; padding: 12px 14px; }
     .ff .v { font-size: 26px; }
   }
@@ -737,14 +741,14 @@
     <div class="out reveal">
       <div class="out-tabs" id="o-tabs" role="tablist" aria-label="Output files">
         <button class="otab" type="button" role="tab" id="o-tab-report" aria-controls="o-pane-report">report.html <span class="hint">open first</span></button>
-        <button class="otab" type="button" role="tab" id="o-tab-spec" aria-controls="o-pane-spec">discovered.spec.ts</button>
+        <button class="otab" type="button" role="tab" id="o-tab-spec" aria-controls="o-pane-spec">working.spec.ts</button>
         <button class="otab" type="button" role="tab" id="o-tab-json" aria-controls="o-pane-json">report.json</button>
         <button class="otab" type="button" role="tab" id="o-tab-evidence" aria-controls="o-pane-evidence">evidence.jsonl</button>
       </div>
       <div class="opanel" role="tabpanel" id="o-pane-report" aria-labelledby="o-tab-report">
         <div class="cap"><span>A real report from a run on our demo travel app: three personas, two confirmed problems.</span><a href="sample-report.html" target="_blank" rel="noopener">Open full screen ↗</a></div>
         <div class="rep-frame">
-          <div class="win-bar"><div class="dots"><i></i><i></i><i></i></div><div class="addr"><span>appwalk-output/2026-12-31T00-14-20-049Z-a17593e7/report.html</span></div></div>
+          <div class="win-bar"><div class="dots"><i></i><i></i><i></i></div><div class="addr"><span>appwalk-output/2027-01-02T10-46-33-607Z-95919c42/report.html</span></div></div>
           <iframe src="sample-report.html" title="Sample appwalk report" loading="lazy"></iframe>
         </div>
       </div>
@@ -785,33 +789,66 @@
       <h2>Get started</h2>
     </div>
     <div class="start-way reveal" id="start-chat">
-      <h3>In Claude</h3>
-      <p>With your subscription, without an API key. Add it once, then just ask.</p>
+      <h3>In Claude or ChatGPT</h3>
+      <p>With your subscription, without an API key. Nothing to install, just send a message.</p>
       <div class="steps">
-        <div class="step"><div class="num">1</div><div><h4>Add Appwalk, only once</h4><ol class="how"><li>Open <a href="https://claude.ai/customize/plugins" target="_blank" rel="noopener">Plugins</a> in Claude</li><li>Choose <b>Add</b>, <b>Add marketplace</b>, <b>Add from a repository</b></li><li>Paste the address below and choose <b>Sync</b><div class="cmd"><code><span data-copy-src>kubstack/appwalk</span></code><button class="copy" type="button" data-copy>Copy</button></div></li><li>Open <b>Appwalk</b> under From your marketplaces and choose <b>Add</b></li></ol></div></div>
-        <div class="step"><div class="num">2</div><div><h4>Ask in a new chat</h4><p class="ask">The whole app</p><div class="cmd"><code><span data-copy-src>Find bugs in the whole app at https://your-app.example</span></code><button class="copy" type="button" data-copy>Copy</button></div><p class="ask">Or only one part, with what should be true</p><div class="cmd"><code><span data-copy-src>Test only the checkout at https://your-app.example/cart. The total should include shipping.</span></code><button class="copy" type="button" data-copy>Copy</button></div><p class="note">If Claude can't open your app, allow its address in Claude under Settings, Capabilities, and start a new chat.</p></div></div>
+        <div class="step">
+          <h4>Send this in a new chat</h4>
+          <div class="cmd tall"><code><span data-copy-src>Test https://your-app.example with the npm package @kubstack/appwalk.
+Start by running: npx -y @kubstack/appwalk chat</span></code><button class="copy" type="button" data-copy>Copy</button></div>
+          <p class="note">Only one part? Add it to the message, such as: Test only the checkout. The total should include shipping.</p>
+        </div>
+        <details class="more">
+          <summary>If it can't open your app</summary>
+          <ul class="how">
+            <li><b>Claude:</b> allow the address of your app under Settings, Capabilities, and start a new chat.</li>
+            <li><b>ChatGPT:</b> turn on Allow public internet access under Settings, Data controls, Work network access.</li>
+          </ul>
+        </details>
       </div>
-      <p class="after">Claude first shows you the plan and starts after your yes. At the end you get the problems it found, with the steps to repeat them, the whole report as an HTML file, and Playwright tests.</p>
-    </div>
-    <div class="start-way reveal" id="start-chatgpt">
-      <h3>In ChatGPT</h3>
-      <p>With your subscription, without an API key. Nothing to add, just ask.</p>
+      <p class="after">The assistant first shows you the plan and starts after your yes. At the end you get the problems it found, with the steps to repeat them, the whole report as an HTML file, and Playwright tests. If the report file is missing, ask for it.</p>
+      <h4>Testing more often? Add the plugin</h4>
+      <p>Add it once. Then just ask in your own words, such as "Find bugs on https://your-app.example".</p>
       <div class="steps">
-        <div class="step"><div class="num">1</div><div><h4>Ask in a new chat</h4><p class="ask">The whole app</p><div class="cmd tall"><code><span data-copy-src>Test https://your-app.example with the npm package @kubstack/appwalk.
-Start by running: npx -y @kubstack/appwalk chat</span></code><button class="copy" type="button" data-copy>Copy</button></div><p class="ask">Only one part, with what should be true</p><div class="cmd tall"><code><span data-copy-src>Test only the checkout at https://your-app.example/cart with the npm package @kubstack/appwalk. The total should include shipping.
-Start by running: npx -y @kubstack/appwalk chat</span></code><button class="copy" type="button" data-copy>Copy</button></div><p class="note">If ChatGPT can't open your app, turn on Allow public internet access in ChatGPT under Settings, Data controls, Work network access.</p></div></div>
+        <details class="more">
+          <summary>Add it to Claude</summary>
+          <ol class="how">
+            <li>Open <a href="https://claude.ai/customize/plugins" target="_blank" rel="noopener">Plugins</a> in Claude</li>
+            <li>Choose <b>Add</b>, <b>Add marketplace</b>, <b>Add from a repository</b></li>
+            <li>Paste the address below, turn on <b>Sync automatically</b> and choose <b>Sync</b><div class="cmd"><code><span data-copy-src>kubstack/appwalk</span></code><button class="copy" type="button" data-copy>Copy</button></div></li>
+            <li>Open <b>Appwalk</b> under From your marketplaces and choose <b>Add</b></li>
+          </ol>
+        </details>
+        <details class="more">
+          <summary>Add it to ChatGPT</summary>
+          <ol class="how">
+            <li>On a computer, open the <a href="https://github.com/kubstack/appwalk/releases/latest" target="_blank" rel="noopener">latest release</a> on GitHub and download <b>appwalk-plugin.zip</b> under Assets</li>
+            <li>Open <a href="https://chatgpt.com/plugins" target="_blank" rel="noopener">Plugins</a> in ChatGPT and choose <b>Add</b>, <b>Upload plugin archive</b></li>
+            <li>Select the zip, choose <b>Add plugin</b> and connect it</li>
+          </ol>
+          <p class="note">It isn't in ChatGPT's own directory, so it doesn't update by itself. For a new version, download and upload it again.</p>
+        </details>
       </div>
-      <p class="after">ChatGPT first shows you the plan and starts after your yes. At the end you get the problems it found, with the steps to repeat them, the whole report as an HTML file, and Playwright tests. If the report file is missing, ask for it.</p>
     </div>
     <div class="start-way reveal" id="start-terminal">
       <h3>In your terminal</h3>
-      <p>With Node 24 and OpenAI, Anthropic, Gemini, Grok or Ollama.</p>
+      <p>For developers, with Node 24 and OpenAI, Anthropic, Gemini, Grok or Ollama.</p>
       <div class="steps">
-        <div class="step"><div class="num">1</div><div><h4>Install the browser</h4><div class="cmd"><code><span class="p">$</span><span data-copy-src>npx -p @kubstack/appwalk -- playwright install chromium</span></code><button class="copy" type="button" data-copy>Copy</button></div></div></div>
-        <div class="step"><div class="num">2</div><div><h4>Set your model's API key</h4><div class="cmd"><code><span class="p">$</span><span data-copy-src>export OPENAI_API_KEY="..."</span></code><button class="copy" type="button" data-copy>Copy</button></div></div></div>
-        <div class="step"><div class="num">3</div><div><h4>Send noah through your app</h4><div class="cmd"><code><span class="p">$</span><span data-copy-src>npx @kubstack/appwalk run https://your-app.example --provider openai --model your-model --persona noah</span></code><button class="copy" type="button" data-copy>Copy</button></div><p class="note">Then open <code>report.html</code> in <code>appwalk-output/&lt;execution-id&gt;/</code>.</p></div></div>
-        <div class="step"><div class="num">4</div><div><h4>Run the tests it wrote</h4><div class="cmd"><code><span class="p">$</span><span data-copy-src>npx playwright test appwalk-output/&lt;execution-id&gt;/discovered.spec.ts</span></code><button class="copy" type="button" data-copy>Copy</button></div></div></div>
+        <div class="step">
+          <h4>Run these in your terminal</h4>
+          <p class="ask">Install the browser, only once</p>
+          <div class="cmd"><code><span class="p">$</span><span data-copy-src>npx -p @kubstack/appwalk -- playwright install chromium</span></code><button class="copy" type="button" data-copy>Copy</button></div>
+          <p class="ask">Set your model's API key</p>
+          <div class="cmd"><code><span class="p">$</span><span data-copy-src>export OPENAI_API_KEY="..."</span></code><button class="copy" type="button" data-copy>Copy</button></div>
+          <p class="ask">Send noah through your app</p>
+          <div class="cmd"><code><span class="p">$</span><span data-copy-src>npx @kubstack/appwalk run https://your-app.example --provider openai --model your-model --persona noah</span></code><button class="copy" type="button" data-copy>Copy</button></div>
+        </div>
+        <details class="more">
+          <summary>Run the tests it wrote</summary>
+          <div class="cmd"><code><span class="p">$</span><span data-copy-src>npx playwright test appwalk-output/&lt;execution-id&gt;/working.spec.ts</span></code><button class="copy" type="button" data-copy>Copy</button></div>
+        </details>
       </div>
+      <p class="after">At the end, open <code>report.html</code> in <code>appwalk-output/&lt;execution-id&gt;/</code>.</p>
     </div>
     <p class="docs-line reveal">Test only apps you own or have permission to test. Appwalk has no telemetry: what it reads in your app goes to the AI you chose, and <a href="https://github.com/kubstack/appwalk/blob/main/docs/reports.md#where-your-data-goes" target="_blank" rel="noopener">nothing comes to us</a>.</p>
     <p class="docs-line reveal">Logins, configs and everything else are in the <a href="https://github.com/kubstack/appwalk/tree/main/docs" target="_blank" rel="noopener">documentation</a>.</p>
@@ -932,7 +969,7 @@ Start by running: npx -y @kubstack/appwalk chat</span></code><button class="copy
   }
 
   /* Each word of a command in its own box, so that a line ends between words */
-  $$('.step .cmd [data-copy-src]').forEach(function (src) {
+  $$('.start-way .cmd [data-copy-src]').forEach(function (src) {
     var parts = src.textContent.split(/(\s+)/);
     src.textContent = '';
     parts.forEach(function (part) {
@@ -1302,12 +1339,12 @@ Start by running: npx -y @kubstack/appwalk chat</span></code><button class="copy
       '  "exitCode": 1,',
       '  "summary": {',
       '    "runs": 3,',
-      '    "flowsFound": 8,',
-      '    "replayConfirmed": 5,',
-      '    "generatedTests": 10,',
+      '    "flowsFound": 6,',
+      '    "replayConfirmed": 6,',
+      '    "generatedTests": 9,',
       '    "confirmedFindings": 2,',
       '    "suspectedFindings": 0,',
-      '    "needsReview": 2,',
+      '    "needsReview": 0,',
       '    "safetyBlockedRequests": 0,',
       '    "coverageIncomplete": false',
       '  },',
@@ -1316,10 +1353,10 @@ Start by running: npx -y @kubstack/appwalk chat</span></code><button class="copy
       '}'
     ].map(hl).join('\n');
     $('#o-ev').innerHTML = [
-      '{"index":0,"flowIndex":0,"runId":"run-1","timestamp":"2026-12-31T00:14:23.172Z","toolCall":{"name":"fill","input":{"locator":"[id=\\"to\\"]","value":"Lisbon"}},"network":[{"method":"GET","url":"https://trips.example/api/airports?q=Lisbon","status":200}],"console":[]}',
-      '{"index":1,"flowIndex":0,"runId":"run-1","timestamp":"2026-12-31T00:14:24.764Z","toolCall":{"name":"click","input":{"locator":"text=\\"Lisbon, Portugal (LIS)\\""}},"network":[],"console":[]}',
-      '{"index":2,"flowIndex":0,"runId":"run-1","timestamp":"2026-12-31T00:14:26.233Z","toolCall":{"name":"click","input":{"locator":"text=\\"Search flights\\""}},"network":[{"method":"GET","url":"https://trips.example/api/search?from=PRG&to=LIS&date=2027-03-14","status":200}],"console":[]}',
-      '{"index":1,"flowIndex":0,"runId":"run-2","timestamp":"2026-12-31T00:14:26.443Z","toolCall":{"name":"navigate","input":{"url":"https://trips.example/bookings/B-2042"}},"network":[{"method":"GET","url":"https://trips.example/api/bookings/B-2042","status":200}],"console":[]}'
+      '{"index":0,"flowIndex":0,"runId":"run-1","timestamp":"2027-01-02T10:47:03.264Z","toolCall":{"name":"fill","input":{"locator":"[id=\\"to\\"]","value":"Lisbon"}},"network":[{"method":"GET","url":"https://trips.example/api/airports?q=Lisbon","status":200}],"console":[]}',
+      '{"index":1,"flowIndex":0,"runId":"run-1","timestamp":"2027-01-02T10:47:04.882Z","toolCall":{"name":"click","input":{"locator":"text=\\"Lisbon, Portugal (LIS)\\""}},"network":[],"console":[]}',
+      '{"index":2,"flowIndex":0,"runId":"run-1","timestamp":"2027-01-02T10:47:06.480Z","toolCall":{"name":"click","input":{"locator":"text=\\"Search flights\\""}},"network":[{"method":"GET","url":"https://trips.example/api/search?from=PRG&to=LIS&date=2027-03-14","status":200}],"console":[]}',
+      '{"index":1,"flowIndex":0,"runId":"run-2","timestamp":"2027-01-02T10:46:41.950Z","toolCall":{"name":"navigate","input":{"url":"https://trips.example/bookings/B-2042"}},"network":[{"method":"GET","url":"https://trips.example/api/bookings/B-2042","status":200}],"console":[]}'
     ].map(hl).join('\n');
     tablist($('#o-tabs'));
   })();
